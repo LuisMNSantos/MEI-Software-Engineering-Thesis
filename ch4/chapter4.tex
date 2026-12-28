@@ -6,6 +6,176 @@
 \label{sec:metodologia_dsr}
 % TODO: aplicação da metodologia
 
+%----------------------------------------------------------------------------------------
+\section{Planeamento do Projeto}
+\label{sec:planeamento}
+%----------------------------------------------------------------------------------------
+
+Esta secção apresenta o planeamento do projeto ao longo dos dois semestres: Preparação para Dissertação (PREPD), dedicado ao estado da arte e ao planeamento, e Dissertação (DIMEI), dedicado ao trabalho prático e à escrita. Reúne os elementos do \textit{Project Charter} que não constam de outras secções, o âmbito do trabalho, o cronograma, os procedimentos de monitorização e controlo e a gestão dos riscos.
+
+\subsection{Elementos do \textit{Project Charter}}
+\label{sec:planeamento_charter}
+
+O problema, as questões de investigação e os objetivos estão descritos no Capítulo~\ref{chap:introducao}. A Tabela~\ref{tab:stakeholders} identifica as principais partes interessadas e o seu poder e interesse no projeto.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Principais partes interessadas do projeto}
+  \label{tab:stakeholders}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.2cm} c c@{}}
+    \toprule
+    \textbf{Parte interessada} & \textbf{Papel} & \textbf{Poder} & \textbf{Interesse} \\
+    \midrule
+    Equipa de \gls{id} da VirtualCare & Utilizadores dos agentes; participantes no levantamento e nos ensaios & Alto & Alto \\
+    \addlinespace
+    Supervisores da VirtualCare (Cláudia Dias e Daniel Rodrigues) & Acompanhamento na empresa; validação dos processos e das metas & Alto & Alto \\
+    \addlinespace
+    Orientadora (Prof.\ Dra.\ Elsa Gomes) e coorientador (Prof.\ Diogo Nogueira) & Orientação científica e validação dos entregáveis & Alto & Médio \\
+    \addlinespace
+    Autor & Execução do projeto & Médio & Alto \\
+    \addlinespace
+    Júri de PREPD e de DIMEI & Avaliação do trabalho & Alto & Baixo \\
+    \addlinespace
+    Utilizadores das plataformas da VirtualCare & Impacto indireto, através da qualidade da documentação de \gls{id} & Baixo & Médio \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Para a VirtualCare, os benefícios esperados são a redução do tempo que a equipa de \gls{id} dedica a tarefas documentais repetitivas, uma documentação mais consistente e uma base replicável para introduzir agentes noutros processos internos. Para o autor, o projeto consolida competências em sistemas baseados em \glspl{llm}, em governação de \gls{ai} e em avaliação com utilizadores.
+
+O planeamento assenta em três pressupostos:
+\begin{itemize}
+  \item a VirtualCare disponibiliza exemplos representativos dos processos a automatizar, reais, anonimizados ou sintéticos;
+  \item a equipa de \gls{id} está disponível para as entrevistas de levantamento e para os ensaios de avaliação;
+  \item é possível aceder a um \gls{llm} adequado, através de uma \gls{api} ou de um modelo local, com custos compatíveis com o projeto.
+\end{itemize}
+
+O projeto está sujeito às seguintes restrições:
+\begin{itemize}
+  \item o calendário institucional de PREPD e de DIMEI, com datas de entrega fixas;
+  \item o trabalho prático (levantamento, conceção, implementação e avaliação) só começa no segundo semestre, durante o estágio na empresa;
+  \item os exemplos de documentos internos não podem ser publicados e são substituídos por exemplos sintéticos;
+  \item o código e os resultados do protótipo pertencem à VirtualCare, pelo que o código não é incluído em repositórios públicos.
+\end{itemize}
+
+\subsection{Âmbito e estrutura de decomposição do trabalho}
+\label{sec:planeamento_wbs}
+
+O âmbito do projeto está organizado numa estrutura de decomposição do trabalho (WBS) orientada para o ciclo de vida. A WBS tem sete fases e 32 elementos de trabalho, entre entregáveis e pacotes de trabalho (Tabela~\ref{tab:wbs}). A fase 1.1 agrupa a gestão do projeto e a fase 1.2 a revisão sistemática da literatura. As fases 1.3 a 1.7 correspondem às atividades da \gls{dsr} descritas na Tabela~\ref{tab:dsr_atividades}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estrutura de decomposição do trabalho (WBS)}
+  \label{tab:wbs}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}X c@{}}
+    \toprule
+    \textbf{Fase} & \textbf{Entregáveis e pacotes de trabalho} & \textbf{Semestre} \\
+    \midrule
+    1.1 Gestão do projeto & 1.1.1 \textit{Project Charter}; 1.1.2 WBS e cronograma; 1.1.3 Registo de riscos; 1.1.4 Monitorização e controlo; 1.1.5 Plano de competências & 1.º e 2.º \\
+    \addlinespace
+    1.2 Revisão da literatura & 1.2.1 Protocolo; 1.2.2 Pesquisa e triagem; 1.2.3 Qualidade e extração; 1.2.4 Síntese (Capítulo~\ref{chap:estado_arte}) & 1.º \\
+    \addlinespace
+    1.3 Problema e objetivos & 1.3.1 Ética e acordos; 1.3.2 Levantamento dos processos; 1.3.3 Seleção dos processos (O1); 1.3.4 Requisitos e metas & 2.º \\
+    \addlinespace
+    1.4 Conceção & 1.4.1 Modelo de autonomia (O2); 1.4.2 Arquitetura dos agentes; 1.4.3 Protocolo de avaliação & 2.º \\
+    \addlinespace
+    1.5 Desenvolvimento e demonstração & 1.5.1 Protótipo do processo A; 1.5.2 Protótipo do processo B; 1.5.3 Auditoria e salvaguardas (O3); 1.5.4 Configurações de comparação; 1.5.5 Demonstração com a equipa & 2.º \\
+    \addlinespace
+    1.6 Avaliação & 1.6.1 Medição do processo manual; 1.6.2 Ensaios comparativos; 1.6.3 Questionários \gls{sus} e de utilidade; 1.6.4 Análise de resultados (O4 a O6) & 2.º \\
+    \addlinespace
+    1.7 Comunicação & 1.7.1 \textit{Extended Abstract}; 1.7.2 Documento de PREPD; 1.7.3 Prova de PREPD; 1.7.4 Orientações para a empresa (O7); 1.7.5 Dissertação; 1.7.6 Defesa & 1.º e 2.º \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cada elemento da WBS tem uma entrada no dicionário da WBS, com a descrição, os critérios de aceitação e os critérios de progresso. Os critérios de progresso atribuem uma percentagem a cada etapa intermédia. Por exemplo, o pacote 1.2.2 (pesquisa e triagem) está a 25\% quando as pesquisas estão concluídas, a 50\% depois da primeira triagem, a 85\% depois da segunda e a 100\% com o cálculo da concordância. Estes critérios permitem medir o progresso de forma objetiva nas reuniões de acompanhamento.
+
+\subsection{Cronograma, marcos e custos}
+\label{sec:planeamento_cronograma}
+
+% TODO: inserir o diagrama de Gantt (durações, dependências e marcos até ao fim de DIMEI), feito a partir dos pacotes da WBS.
+A Tabela~\ref{tab:marcos} apresenta os principais marcos do projeto. Os marcos de PREPD decorrem do calendário da unidade curricular.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Principais marcos do projeto}
+  \label{tab:marcos}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+    \toprule
+    \textbf{Data} & \textbf{Marco} & \textbf{Estado} \\
+    \midrule
+    14 out 2026 & Formalização do projeto & Concluído \\
+    10 dez 2026 & Protocolo da revisão sistemática validado pela orientadora & Concluído \\
+    16 dez 2026 & Entrega do \textit{Extended Abstract} & Concluído \\ % [confirmar] submetido no Moodle
+    28 dez 2026 & Rascunho completo do documento de PREPD (marco interno) & Em curso \\
+    6 jan 2027 & Entrega do documento de PREPD & Previsto \\
+    4 a 9 jan 2027 & Prova de PREPD & Previsto \\
+    2.º semestre & Processos selecionados e metas validadas (O1) & Previsto \\
+    2.º semestre & Modelo de autonomia e protocolo de avaliação aprovados (O2) & Previsto \\
+    2.º semestre & Protótipo dos dois processos concluído (O3) & Previsto \\
+    2.º semestre & Ensaios e análise de resultados concluídos (O4 a O6) & Previsto \\
+    2.º semestre & Entrega e defesa da dissertação & Previsto \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Não estão previstos custos diretos significativos. O principal recurso é o esforço do autor, a que se soma o tempo da equipa de \gls{id} nas entrevistas e nos ensaios. O único custo direto previsto é a utilização de \glspl{api} de \glspl{llm} durante o desenvolvimento e os ensaios. A forma de suportar este custo é acordada com a empresa no início do estágio, com um orçamento de utilização definido à partida.
+% [confirmar] Quem suporta o custo das APIs e qual o orçamento.
+
+\subsection{Monitorização e controlo}
+\label{sec:planeamento_monitorizacao}
+
+O desempenho do projeto é acompanhado em três níveis:
+\begin{itemize}
+  \item \textbf{Semanal:} o quadro de tarefas do projeto (GitHub Projects) é revisto no início da semana, para planear as tarefas, e no fim, para registar o que foi concluído e o que atrasou. Uma tarefa por concluir passa para a semana seguinte com a causa registada.
+  \item \textbf{Reuniões de acompanhamento:} reuniões regulares com a orientação, para validar os entregáveis e rever o progresso. No segundo semestre há também reuniões com os supervisores da VirtualCare. Cada reunião tem notas com as decisões e as ações acordadas.
+  % [confirmar] Frequência e formato das reuniões com a orientadora e com os supervisores (ex.: quinzenais, presenciais ou online).
+  \item \textbf{Marcos:} cada entrega tem um rascunho interno cinco dias antes da data oficial, que serve de ponto de controlo.
+\end{itemize}
+
+Os indicadores usados são o progresso de cada elemento da WBS, medido pelos critérios de progresso do dicionário, a percentagem de tarefas semanais concluídas na semana prevista e o desvio, em dias, de cada marco. O registo de riscos é revisto em cada reunião de acompanhamento. Quando um desvio afeta o método, como uma alteração ao protocolo da revisão, é registado e justificado no próprio documento, para que o desvio seja visível na avaliação.
+
+O plano de desenvolvimento de competências faz parte deste controlo. O autodiagnóstico identificou três competências a desenvolver: a escrita técnico-científica, a gestão do tempo e a comunicação oral. Cada uma tem um objetivo mensurável e um indicador. Na escrita, o indicador é a percentagem de frases com mais de 30 palavras e o número de comentários de escrita da orientação em cada ronda. Na gestão do tempo, é a percentagem de tarefas semanais concluídas, com uma meta de pelo menos 80\%. Na comunicação oral, são pelo menos três ensaios cronometrados da apresentação e respostas preparadas às perguntas prováveis do júri. As tarefas associadas estão incluídas no cronograma.
+
+\subsection{Gestão dos riscos}
+\label{sec:planeamento_riscos}
+
+Os riscos foram identificados no início do projeto e são registados num registo de riscos com a causa, o efeito, a probabilidade, o impacto, a resposta e o gatilho que ativa essa resposta. A probabilidade e o impacto são estimados numa escala de 1 a 5, e a criticidade é o produto dos dois. Valores até 4 são baixos, de 5 a 9 moderados, de 10 a 14 elevados e a partir de 15 críticos. Para os riscos negativos, as respostas possíveis são evitar, transferir, mitigar ou aceitar. Para as oportunidades, são explorar, partilhar, potenciar ou aceitar. A Tabela~\ref{tab:riscos} resume o registo na sua versão atual.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Registo de riscos do projeto (P: probabilidade; I: impacto)}
+  \label{tab:riscos}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.3cm} c c c >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    & \textbf{Risco} & \textbf{P} & \textbf{I} & \textbf{P$\times$I} & \textbf{Resposta} \\
+    \midrule
+    R01 & Validação do protocolo da revisão chega tarde & 3 & 3 & 9 & Mitigar: avançar com as bases disponíveis e rever só as decisões afetadas. \textit{Encerrado: protocolo validado a 10 dez} \\
+    R02 & Sem acesso ao Scopus e ao Web of Science a tempo & 3 & 3 & 9 & Mitigar: pedir acesso por VPN ou pesquisar no ISEP; se falhar, declarar a limitação e reforçar o \textit{snowballing}. \textit{Ocorreu em parte: Web of Science pesquisado por VPN; Scopus sem acesso, retirado (desvio registado no protocolo)} \\
+    R03 & Volume de triagem e extração maior do que o previsto & 3 & 4 & 12 & Mitigar: triagem em blocos diários; extração priorizada pela qualidade dos estudos \\
+    R04 & Parecer de comissão de ética com prazo longo & 3 & 4 & 12 & Mitigar: decidir cedo com a orientação. \textit{Encerrado: parecer não exigido (Secção~\ref{sec:etica})} \\
+    R05 & Acordo de confidencialidade e propriedade intelectual atrasado ou restritivo & 2 & 5 & 10 & Mitigar: formalizar antes do estágio; usar dados anonimizados ou sintéticos \\
+    R06 & Pouca disponibilidade da equipa para entrevistas e ensaios & 3 & 4 & 12 & Mitigar: agendar com antecedência, sessões curtas; complementar com \textit{benchmarks} públicos \\
+    R07 & Processos selecionados inadequados para automação & 2 & 4 & 8 & Mitigar: critérios de seleção explícitos (O1) e um processo suplente \\
+    R08 & Metas de O4 a O6 irrealistas ou não validadas & 3 & 3 & 9 & Mitigar: validar as metas depois do levantamento e justificar ajustes antes dos ensaios \\
+    R09 & Limitações do \gls{llm}: alucinações, custo ou latência & 3 & 4 & 12 & Mitigar: confirmar cedo o modelo a usar; \gls{rag}, testes de qualidade e orçamento de \gls{api} \\
+    R10 & Atraso no desenvolvimento do protótipo & 3 & 4 & 12 & Mitigar: protótipo do processo A primeiro; simular integrações quando necessário \\
+    R11 & Sobrecarga de trabalho e prazos sobrepostos & 4 & 3 & 12 & Mitigar: blocos de trabalho fixos e rascunho interno antes de cada entrega \\
+    R12 & Conflito de interesses enviesa a avaliação & 2 & 4 & 8 & Mitigar: declaração de conflito de interesses; protocolo de avaliação fixado antes dos ensaios \\
+    R13 & Incumprimento do \gls{rgpd} com os dados dos participantes & 2 & 4 & 8 & Evitar: consentimento, minimização e pseudonimização; armazenamento institucional \\
+    R14 & Literatura desatualizada na entrega final & 4 & 2 & 8 & Mitigar: repetir as pesquisas dois meses antes da entrega da dissertação \\
+    R15 & Oportunidade: a VirtualCare adotar o protótipo & 3 & 3 & 9 & Explorar: alinhar as orientações (O7) com as necessidades da empresa \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Os riscos mais críticos têm criticidade 12 e concentram-se em três áreas: o volume da revisão (R03), a disponibilidade da equipa (R06) e o desenvolvimento do protótipo (R09 a R11). Dois riscos já foram encerrados e um ocorreu. O R02 concretizou-se em parte: o Web of Science foi pesquisado pela VPN do ISEP, mas o Scopus continuou sem acesso e foi retirado das fontes, o que foi registado como desvio ao protocolo e é discutido como limitação no Capítulo~\ref{chap:estado_arte}.
+
+%----------------------------------------------------------------------------------------
 \section{Levantamento de Processos na VirtualCare}
 \label{sec:metodologia_levantamento}
 % TODO: resultados do levantamento
