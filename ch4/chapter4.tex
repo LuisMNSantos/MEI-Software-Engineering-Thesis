@@ -176,6 +176,44 @@ Os riscos foram identificados no início do projeto e são registados num regist
 Os riscos mais críticos têm criticidade 12 e concentram-se em três áreas: o volume da revisão (R03), a disponibilidade da equipa (R06) e o desenvolvimento do protótipo (R09 a R11). Dois riscos já foram encerrados e um ocorreu. O R02 concretizou-se em parte: o Web of Science foi pesquisado pela VPN do ISEP, mas o Scopus continuou sem acesso e foi retirado das fontes, o que foi registado como desvio ao protocolo e é discutido como limitação no Capítulo~\ref{chap:estado_arte}.
 
 %----------------------------------------------------------------------------------------
+\section{Considerações Éticas e Profissionais}
+\label{sec:etica}
+%----------------------------------------------------------------------------------------
+
+Este trabalho segue o Código Europeu de Conduta para a Integridade na Investigação \parencite{allea2023european}, o Código de Ética e Conduta Profissional da ACM \parencite{acm2018code} e o Código de Boas Práticas e Conduta do P.PORTO \parencite{pporto2020codigo}. Esta secção identifica as questões éticas que o projeto levanta e as decisões que delas resultam.
+
+\subsection*{Participantes e comissão de ética}
+
+O projeto envolve participação humana em duas fases: as entrevistas à equipa de \gls{id} para o levantamento dos processos e os ensaios de avaliação do protótipo. Os participantes são profissionais adultos, em contexto de trabalho, e não são recolhidos dados de saúde nem outras categorias especiais de dados. A participação é voluntária e precedida de consentimento informado escrito, que explica o que é recolhido, com que finalidade, durante quanto tempo e quem tem acesso. Como o autor vai integrar a mesma equipa, o convite é feito por escrito e a recusa não tem qualquer consequência.
+
+O Código do P.PORTO prevê a apreciação por comissão de ética de investigação com participação humana ou com sistemas de operação autónoma baseados em \gls{ai} \parencite{pporto2020codigo}. Em conjunto com a orientação, concluiu-se que não é exigido parecer. O risco para os participantes é mínimo, não são recolhidos dados de saúde e o agente não toma decisões sobre pessoas.
+
+\subsection*{Proteção de dados e regulação da inteligência artificial}
+
+O tratamento de dados dos participantes baseia-se no consentimento e segue os princípios do \gls{rgpd} \parencite{rgpd2016}. Recolhe-se apenas o necessário e os dados são pseudonimizados com códigos. São guardados num local de acesso restrito, nunca em contas pessoais nem em ferramentas de \gls{ai} externas, e são eliminados no fim do trabalho. Como participam apenas quatro pessoas, os resultados são apresentados de forma agregada, como médias e intervalos, sem valores individuais, e a análise é descritiva. Os tempos e o registo de auditoria medem o sistema e não o desempenho individual. Ficou acordado com a empresa que não são usados para avaliar trabalhadores.
+
+Os documentos internos usados pelo agente podem conter dados pessoais de terceiros ou informação confidencial. Por isso, o agente acede apenas aos documentos necessários a cada processo. O desenvolvimento e os ensaios usam documentos anonimizados ou sintéticos sempre que necessário. A empresa não impõe restrições quanto aos modelos ou fornecedores. Ainda assim, se o \gls{llm} for acedido através de um fornecedor externo, é escolhido um fornecedor com acordo de tratamento de dados, de preferência com alojamento na União Europeia, e o tratamento é validado com o departamento jurídico da empresa.
+
+Quanto ao \textit{AI Act} \parencite{aiact2024}, um agente que automatiza processos internos de documentação de \gls{id} não parece enquadrar-se nas categorias de risco elevado, como se discute na Secção~\ref{sec:fundamentos_regulacao}. Ainda assim, o trabalho adota voluntariamente os requisitos de registo e de supervisão humana previstos para esses sistemas.
+
+\subsection*{Conflito de interesses e contexto empresarial}
+
+O autor declara um conflito de interesses potencial. O protótipo é desenvolvido para a VirtualCare, onde o autor irá realizar um estágio no âmbito da Dissertação, com a possibilidade de vir a ser remunerado no final do estágio. Além disso, colaboradores da empresa participam na avaliação do protótipo. Para reduzir o risco de enviesamento, as metas e as métricas são fixadas antes dos ensaios e o protótipo é comparado com o processo manual e entre várias configurações. Os resultados são reportados independentemente de serem favoráveis, e a orientação académica é assegurada por docentes do ISEP.
+
+O estágio é enquadrado por um protocolo entre o ISEP, a VirtualCare e o autor, que integra um acordo de confidencialidade e proteção de dados pessoais. Nos termos desse acordo, a informação que a empresa identifique como confidencial não é divulgada durante o estágio nem nos três anos seguintes, e a inclusão de informação da empresa em textos destinados a divulgação pública requer autorização prévia, pedida através dos supervisores. O protocolo não trata a propriedade intelectual. Por isso, ficou acordado por escrito com a empresa que a propriedade do código e dos resultados do protótipo pertence à VirtualCare.
+% Atualizar se a empresa preferir formalizar a propriedade intelectual numa adenda ao protocolo
+% (pergunta no email de 2026-12-28, Etica/emails/email_virtualcare_revisao.md).
+A dissertação não é confidencial. Podem ser publicados os nomes dos processos e as métricas obtidas, mas não exemplos de documentos internos, que são substituídos por exemplos sintéticos. A empresa revê o texto antes de cada entrega, apenas para verificar se contém informação confidencial.
+
+\subsection*{Riscos do sistema e responsabilidade social}
+
+Um agente com capacidade de agir em sistemas reais pode causar dano por erro, por alucinação ou por manipulação através de instruções escondidas nos documentos que processa. O modelo de autonomia responde diretamente a este risco, em linha com os princípios de evitar o dano e de avaliar os riscos de forma abrangente \parencite{acm2018code}. As ações irreversíveis nunca são executadas sem aprovação humana, as ações proibidas são excluídas do conjunto de ferramentas do agente e todas as ações ficam registadas. Os testes iniciais decorrem num ambiente isolado, antes de qualquer ligação a sistemas reais.
+
+\subsection*{Competências profissionais}
+
+O projeto exige competências em engenharia de software, em \glspl{llm} e agentes, em avaliação com utilizadores e em proteção de dados. As primeiras foram adquiridas no mestrado e em experiência profissional anterior. As restantes são consolidadas através da revisão da literatura, de prototipagem incremental, do uso de instrumentos de avaliação validados, como o \gls{sus}, e da validação do tratamento de dados com a empresa e a orientação. O plano de desenvolvimento de competências transversais é apresentado na Secção~\ref{sec:planeamento_monitorizacao}.
+
+%----------------------------------------------------------------------------------------
 \section{Levantamento de Processos na VirtualCare}
 \label{sec:metodologia_levantamento}
 % TODO: resultados do levantamento
