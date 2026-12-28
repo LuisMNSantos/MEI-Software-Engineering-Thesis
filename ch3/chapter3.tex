@@ -2,39 +2,237 @@
 \chapter{Estado da Arte}
 \label{chap:estado_arte}
 
-% TODO: parágrafo de introdução. Este capítulo analisa, através de uma revisão
-% sistemática da literatura, como os conceitos do Capítulo~\ref{chap:fundamentos}
-% têm sido combinados em trabalhos recentes.
+% Números da revisão (PRISMA, triagens, kappa): gerados por
+% Revisao_Sistematica/ferramentas/numeros_prisma.py. Voltar a correr o script depois de
+% cada sessão de triagem; o que ainda falta aparece no PDF como «?» a vermelho.
+\input{ch3/prisma_numeros}
 
+O Capítulo~\ref{chap:fundamentos} apresentou os conceitos em que este trabalho assenta: os agentes baseados em \glspl{llm}, o \gls{rag}, os níveis de automação e a supervisão humana, os riscos, a rastreabilidade e a avaliação. Este capítulo analisa, através de uma revisão sistemática da literatura, como esses conceitos têm sido combinados e avaliados em trabalhos recentes que aplicam agentes a processos de trabalho de conhecimento em organizações. A Secção~\ref{sec:estado_arte_metodologia} descreve o método seguido. A Secção~\ref{sec:estado_arte_revisao} sintetiza os estudos incluídos, organizados pelas questões da revisão. A Secção~\ref{sec:estado_arte_lacunas} identifica as lacunas a que esta dissertação procura responder.
+
+%----------------------------------------------------------------------------------------
 \section{Metodologia da Revisão}
 \label{sec:estado_arte_metodologia}
-% TODO: revisão sistemática seguindo Kitchenham e Charters (2007) e o fluxo PRISMA 2020 (Page et al., 2021).
-% Revisor único: documentar as adaptações ao processo.
+%----------------------------------------------------------------------------------------
 
-\subsection*{Questões de Investigação}
-% TODO: tabela com as questões. Versão validada pela orientadora (2026-12-10),
-% igual a Revisao_Sistematica/protocolo.md, secção 3:
-%  QI1 - Como têm sido aplicados agentes baseados em LLM na automação de processos
-%        de trabalho de conhecimento e de documentação em contexto organizacional?
-%  QI2 - Que mecanismos de supervisão humana e de controlo de autonomia têm sido
-%        propostos para agentes baseados em LLM, e com que critérios se decide
-%        onde intervém o humano?
-%  QI3 - Que mecanismos de rastreabilidade e de deteção de erros são usados nestes sistemas?
-%  QI4 - Como são avaliados estes sistemas em termos de eficiência, qualidade e aceitação?
+A revisão segue as diretrizes de \textcite{kitchenham2007guidelines} para revisões sistemáticas em engenharia de software e é reportada segundo o \gls{prisma} 2020 \parencite{page2021prisma}. Antes das pesquisas, foi definido um protocolo com as questões da revisão, o âmbito, as fontes, as \textit{strings} de pesquisa, os critérios de seleção, os critérios de qualidade e o formulário de extração. O protocolo foi validado pela orientadora a 10 de dezembro de 2026. As alterações posteriores ficaram registadas no próprio protocolo, com a data e o motivo, e são descritas nesta secção. Todas as pesquisas, decisões e motivos de exclusão foram registados em folhas próprias, o que permite reconstituir cada número apresentado.
 
-\subsection*{Estratégia de Pesquisa}
-% TODO: bases de dados (Scopus, IEEE Xplore, ACM DL, Web of Science), string de pesquisa, data da pesquisa
+\subsection*{Questões da revisão}
 
-\subsection*{Critérios de Inclusão e Exclusão}
-% TODO: tabelas de critérios (CI1..., CE1...)
+A revisão tem como objetivo caracterizar o estado da arte sobre agentes baseados em \glspl{llm} aplicados à automação de trabalho de conhecimento em contexto organizacional, com foco nos mecanismos de supervisão humana, de controlo da autonomia, de rastreabilidade e de deteção de erros, e na forma como estes sistemas são avaliados. As quatro questões da Tabela~\ref{tab:qi_revisao} decorrem deste objetivo. Cada uma fundamenta uma parte do trabalho: a QI2 suporta o modelo de autonomia, a QI3 o registo de auditoria e as salvaguardas, e a QI4 o protocolo de avaliação. A QI2 pergunta explicitamente pelos \emph{critérios} que decidem onde intervém o humano, porque é aí que o Capítulo~\ref{chap:introducao} situa a lacuna.
 
-\subsection*{Seleção dos Estudos}
-% TODO: diagrama PRISMA e avaliação de qualidade
+\begin{table}[htbp]
+  \centering
+  \caption{Questões da revisão sistemática}
+  \label{tab:qi_revisao}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}@{}}
+    \toprule
+    & \textbf{Questão} & \textbf{Contributo para a dissertação} \\
+    \midrule
+    QI1 & Como têm sido aplicados agentes baseados em \glspl{llm} na automação de processos de trabalho de conhecimento e de documentação em contexto organizacional? & Tipo de processo e de arquitetura \\
+    \addlinespace
+    QI2 & Que mecanismos de supervisão humana e de controlo de autonomia têm sido propostos para agentes baseados em \glspl{llm}, e com que critérios se decide onde intervém o humano? & Modelo de autonomia (O2) \\
+    \addlinespace
+    QI3 & Que mecanismos de rastreabilidade e de deteção de erros são usados nestes sistemas? & Registo de auditoria e salvaguardas (O3, O5) \\
+    \addlinespace
+    QI4 & Como são avaliados estes sistemas em termos de eficiência, qualidade e aceitação? & Protocolo de avaliação (O4 a O6) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
+O âmbito foi definido com o esquema PICOC (população, intervenção, comparação, resultados e contexto). A população são os sistemas baseados em \glspl{llm} que executam ações ou passos de um processo: agentes, fluxos com ferramentas e sistemas multiagente. A intervenção são os mecanismos de supervisão humana, de controlo da autonomia, de rastreabilidade ou de deteção de erros. A comparação não é obrigatória; quando existe, é feita com o processo manual ou com outras configurações. Os resultados de interesse são a eficiência, a qualidade, a deteção de erros, a aceitação e a confiança. O contexto é o trabalho de conhecimento em organizações, como a documentação, os relatórios, a gestão de projetos e os processos de negócio. A saúde é um subdomínio de interesse, mas não um requisito.
+
+\subsection*{Estratégia de pesquisa}
+
+A pesquisa combina três blocos de termos (Tabela~\ref{tab:blocos_pesquisa}). O bloco A exige, em simultâneo, um termo de \gls{llm} e um termo de agente ou de uso de ferramentas. Os blocos B e C restringem o resultado aos temas de supervisão, autonomia e rastreabilidade e ao contexto organizacional. A \textit{string} tem a forma A1 \textsc{and} A2 \textsc{and} B \textsc{and} C e foi aplicada ao título, ao resumo e às palavras-chave. O período começa em janeiro de 2022, porque os agentes baseados em \glspl{llm} com uso de ferramentas surgem nesse ano, com trabalhos como o ReAct \parencite{yao2023react}, e a sua adoção generalizada começa no fim desse ano.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Blocos de termos da pesquisa}
+  \label{tab:blocos_pesquisa}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Bloco} & \textbf{Conceito} & \textbf{Termos} \\
+    \midrule
+    A1 & \gls{llm} & \textit{large language model*}, \textit{LLM*}, \textit{foundation model*}, \textit{generative AI}, \textit{GPT*} \\
+    \addlinespace
+    A2 & Agentes e ferramentas & \textit{agent*}, \textit{agentic}, \textit{tool use}, \textit{tool-augmented}, \textit{function calling}, \textit{multi-agent} \\
+    \addlinespace
+    B & Supervisão, autonomia e rastreabilidade & \textit{human-in-the-loop}, \textit{human oversight}, \textit{human supervision}, \textit{human-AI collaboration}, \textit{human control}, \textit{autonomy}, \textit{level* of automation}, \textit{approval}, \textit{guardrail*}, \textit{audit*}, \textit{traceab*}, \textit{accountab*}, \textit{error detection} \\
+    \addlinespace
+    C & Trabalho de conhecimento e processos & \textit{process automation}, \textit{workflow automation}, \textit{business process*}, \textit{knowledge work*}, \textit{documentation}, \textit{report generation}, \textit{enterprise}, \textit{organi?ation*}, \textit{project management} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+O protocolo previa quatro bases: Scopus, pela cobertura multidisciplinar; IEEE Xplore, para a engenharia de software e de sistemas; ACM Digital Library, para a computação e a interação humano-computador; e Web of Science, para validar a cobertura de revistas e conferências de outras editoras. A Tabela~\ref{tab:pesquisas} resume as pesquisas efetuadas. As \textit{strings} exatas de cada base estão no Apêndice~\ref{app:material_suplementar}. A \textit{string} foi adaptada a cada base. No IEEE Xplore, que limita o número de caracteres de truncatura por pesquisa, foi usada uma versão mais curta. Na ACM Digital Library, a pesquisa foi feita no campo do resumo e só na \textit{ACM Full-Text Collection}, porque a \textit{Guide to Computing Literature} não está incluída no acesso institucional.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pesquisas nas bases de dados}
+  \label{tab:pesquisas}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X r@{}}
+    \toprule
+    \textbf{Base} & \textbf{Data} & \textbf{Campos e filtros} & \textbf{Registos} \\
+    \midrule
+    IEEE Xplore & 2 dez 2026 & Todos os metadados; 2022 a 2026; conferências e revistas & \pn{ieee} \\
+    \addlinespace
+    ACM Digital Library & 2 dez 2026 & Resumo; 2022 a 2026; artigos de investigação & \pn{acm} \\
+    \addlinespace
+    Web of Science & 28 dez 2026 & Tópico (título, resumo e palavras-chave); \textit{Core Collection}; 2022 a 2026; inglês; artigos de revista e de conferência & \pn{wos} \\
+    \addlinespace
+    Scopus & --- & Sem acesso (ver texto) & --- \\
+    \midrule
+    \textbf{Total} & & & \textbf{\pn{ident}} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+O Scopus acabou por não ser pesquisado. Tanto pela rede do ISEP como com a autenticação institucional, o acesso fica limitado à versão de pré-visualização, que não permite pesquisar documentos. A falta de acesso foi confirmada a 10 e a 28 de dezembro de 2026. O desvio ficou registado no protocolo, e a revisão passou a usar três bases. Para mitigar esta perda, conta-se com a Web of Science, que indexa as revistas e as conferências de outras editoras (Springer, Elsevier, Wiley e MDPI, entre outras) que o IEEE Xplore e a ACM Digital Library não cobrem. Está previsto também um processo de \textit{snowballing}, para trás e para a frente, com uma iteração sobre os estudos incluídos \parencite{wohlin2014guidelines}. Por esta via, os \textit{preprints} só são admitidos se forem centrais ou muito citados; nesse caso, ficam assinalados como literatura cinzenta e a inclusão é justificada.
+% [confirmar] Se o snowballing for reduzido ou adiado por falta de tempo, registar o desvio
+% no protocolo (secção 12) e alterar este parágrafo.
+
+\subsection*{Critérios de inclusão e exclusão}
+
+Um estudo é incluído se cumprir todos os critérios de inclusão e nenhum dos critérios de exclusão da Tabela~\ref{tab:criterios_revisao}. Os critérios de exclusão CE1 a CE4 delimitam o que conta como agente aplicado a um processo, distinguindo-o dos sistemas sem \gls{llm}, dos usos de pedido único e dos trabalhos centrados no modelo. Os estudos secundários (CE5) não entram na síntese, mas servem para o enquadramento e como ponto de partida para o \textit{snowballing}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Critérios de inclusão e de exclusão}
+  \label{tab:criterios_revisao}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \multicolumn{2}{@{}l}{\textbf{Inclusão (todos)}} \\
+    \midrule
+    CI1 & Estudo primário que propõe, implementa ou avalia um sistema baseado em \gls{llm} que executa passos ou ações de um processo (agente, fluxo com ferramentas ou multiagente) \\
+    CI2 & Aplicado a trabalho de conhecimento ou a processos organizacionais (documentação, relatórios, gestão de projetos, processos de negócio, engenharia de software organizacional) \\
+    CI3 & Trata pelo menos um destes temas: supervisão humana ou controlo de autonomia; rastreabilidade ou deteção de erros; avaliação de eficiência, qualidade ou aceitação \\
+    CI4 & Publicado em revista ou conferência com revisão por pares, de 2022 em diante, em inglês \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textbf{Exclusão (qualquer)}} \\
+    \midrule
+    CE1 & Não usa \gls{llm} (automação robótica de processos clássica, sistemas baseados em regras, aprendizagem automática tradicional) \\
+    CE2 & Usa o \gls{llm} só como gerador de texto num único pedido, sem passos, ferramentas ou ações \\
+    CE3 & Foco exclusivo nas capacidades do modelo (treino, \textit{benchmarks} genéricos), sem aplicação a processos \\
+    CE4 & Aplicação clínica direta (diagnóstico, apoio à decisão clínica) sem automação de processos \\
+    CE5 & Estudo secundário (revisão, \textit{survey}) \\
+    CE6 & Resumo alargado, \textit{poster}, editorial, tese, capítulo de livro, ou menos de quatro páginas \\
+    CE7 & Texto integral indisponível \\
+    CE8 & Duplicado ou versão anterior de um estudo já incluído (fica a versão mais completa) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection*{Processo de seleção}
+
+As exportações das três bases foram juntas e os duplicados foram removidos por comparação do DOI normalizado e, na falta deste, do título normalizado. Foram removidos \pn{dup} duplicados, todos encontrados pelo DOI: registos da Web of Science que já tinham sido obtidos no IEEE Xplore ou na ACM Digital Library. Ficaram \pn{triados} registos para triagem.
+
+A seleção decorreu em duas fases. Na primeira, por título e resumo, cada registo foi classificado como incluir, excluir ou dúvida, e cada exclusão ficou associada ao primeiro critério que falhava. Os casos de dúvida passaram à fase seguinte, para não excluir estudos relevantes com base num resumo pouco informativo. Foram excluídos \pn{t1exc} registos. Os motivos mais frequentes foram a falta de aplicação a trabalho de conhecimento ou a processos organizacionais (CI2, $n = \pn{t1:CI2}$) e a ausência de um sistema que execute passos ou ações (CI1, $n = \pn{t1:CI1}$). Seguiram-se os estudos secundários (CE5, $n = \pn{t1:CE5}$), os resumos alargados e outros formatos curtos (CE6, $n = \pn{t1:CE6}$), os estudos sem nenhum dos temas das questões (CI3, $n = \pn{t1:CI3}$), os usos de pedido único (CE2, $n = \pn{t1:CE2}$), as aplicações clínicas (CE4, $n = \pn{t1:CE4}$), os trabalhos centrados no modelo (CE3, $n = \pn{t1:CE3}$) e os sistemas sem \gls{llm} (CE1, $n = \pn{t1:CE1}$). Passaram à segunda fase \pn{t1passa} registos: \pn{t1inc} incluídos e \pn{t1duv} com dúvida.
+
+Na segunda fase, os mesmos critérios foram aplicados ao texto integral, e passou a ser obrigatório registar o critério e o motivo de cada exclusão. Os textos foram obtidos através do acesso institucional (b-on) ou, quando existia, da versão publicada em acesso aberto. Os estudos cujo texto integral não foi possível obter foram excluídos pelo critério CE7. A Figura~\ref{fig:prisma} apresenta o fluxo completo.
+
+\begin{figure}[htbp]
+  \centering
+  \small
+  \newcommand{\nn}[1]{\mbox{($n = #1$)}}
+  \begin{tikzpicture}[
+      node distance=5mm and 7mm,
+      caixa/.style={draw, rectangle, text width=6.6cm, align=left, inner sep=5pt, minimum height=10mm},
+      lado/.style={draw, rectangle, text width=4.8cm, align=left, inner sep=5pt, minimum height=10mm},
+      seta/.style={-{Stealth[length=2mm]}, semithick}]
+    \node[caixa] (id) {Registos identificados nas bases \nn{\pn{ident}}:\\
+      IEEE Xplore \nn{\pn{ieee}}\\ ACM Digital Library \nn{\pn{acm}}\\ Web of Science \nn{\pn{wos}}};
+    \node[lado, right=of id] (dup) {Registos removidos antes da triagem:\\ duplicados \nn{\pn{dup}}};
+    \node[caixa, below=9mm of id] (tri) {Registos triados por título e resumo\\ \nn{\pn{triados}}};
+    \node[lado, right=of tri] (exc1) {Registos excluídos \nn{\pn{t1exc}}};
+    \node[caixa, below=of tri] (proc) {Relatórios procurados para leitura integral\\ \nn{\pn{procurados}}};
+    \node[lado, right=of proc] (nobt) {Relatórios não obtidos \nn{\pn{naoobtidos}}};
+    \node[caixa, below=of proc] (aval) {Relatórios avaliados quanto à elegibilidade\\ \nn{\pn{avaliados}}};
+    \node[lado, right=of aval] (exc2) {Relatórios excluídos \nn{\pn{t2exc}}:\\ \pn{t2motivos}};
+    \node[caixa, below=9mm of aval, minimum height=18mm] (inc) {Estudos incluídos na revisão\\ \nn{\pn{incluidos}}};
+    \foreach \a/\b in {id/tri, tri/proc, proc/aval, aval/inc} \draw[seta] (\a) -- (\b);
+    \foreach \a/\b in {id/dup, tri/exc1, proc/nobt, aval/exc2} \draw[seta] (\a) -- (\b);
+    % Faixas das fases, à esquerda
+    \foreach \de/\ate/\nome in {id/id/Identificação, tri/aval/Triagem, inc/inc/Incluídos} {
+      \draw[fill=gray!15] ($(\de.north west)+(-9mm,0)$) coordinate (a) rectangle ($(\ate.south west)+(-3mm,0)$) coordinate (b);
+      \node[rotate=90, font=\small\bfseries] at ($(a)!0.5!(b)$) {\nome};
+    }
+  \end{tikzpicture}
+  \caption[Diagrama PRISMA da seleção dos estudos]{Diagrama PRISMA 2020 da seleção dos estudos (adaptado de \textcite{page2021prisma})}
+  \label{fig:prisma}
+\end{figure}
+% Se o snowballing for feito, acrescentar ao diagrama a coluna «Identificação por outros
+% métodos» do PRISMA 2020 (registos do snowballing, triagem e incluídos).
+
+\subsection*{Mitigação do revisor único}
+
+A revisão foi conduzida por um único revisor, o que aumenta o risco de enviesamento na seleção. Para o reduzir, os critérios foram fixados no protocolo antes da triagem e o motivo de cada decisão ficou registado. Os casos duvidosos da segunda fase ficaram assinalados para discussão com a orientadora. Além disso, a primeira fase foi repetida numa amostra aleatória de 10\% dos registos, sem acesso à decisão original, e a concordância intra-avaliador foi medida com o kappa de Cohen \parencite{cohen1960coefficient}. Para este cálculo, a dúvida conta como inclusão, porque ambas fazem o registo passar à fase seguinte. A repetição foi feita separadamente para cada conjunto de registos, porque estes foram triados em datas diferentes.
+
+Nos registos do IEEE Xplore e da ACM Digital Library, a repetição foi feita 18 a 21 dias depois da primeira triagem, numa amostra de \pn{ka:n} registos. A concordância observada foi de \pn{ka:po} e o kappa de \pn{ka:k}, o que corresponde a uma concordância quase perfeita na escala de \textcite{landis1977measurement}. Com uma amostra desta dimensão, o valor deve ser lido como indicador de consistência, e não como estimativa precisa. Nos registos da Web of Science, a repetição foi feita numa amostra de \pn{kw:n} registos, com uma concordância observada de \pn{kw:po} e um kappa de \pn{kw:k}. O protocolo previa pelo menos uma semana entre as duas decisões, mas neste conjunto o intervalo foi de apenas dois dias, por causa do prazo de entrega. Com um intervalo tão curto, o revisor pode lembrar-se das decisões anteriores, o que tende a sobrestimar a concordância. Por isso, este valor é reportado em separado e com essa ressalva.
+
+A \gls{ai} generativa não foi usada para decidir inclusões nem para extrair dados, porque há evidência de que produz omissões e alucinações neste tipo de tarefa \parencite{adel2025can}. As triagens foram feitas em duas ferramentas locais, desenvolvidas para o efeito, que apresentam cada registo com os critérios do protocolo e gravam as decisões do revisor, sem as sugerir. O uso de \gls{ai} no resto do trabalho é declarado na Secção~\ref{sec:uso_ia}.
+
+\subsection*{Avaliação da qualidade}
+
+Cada estudo incluído foi avaliado com os seis critérios da Tabela~\ref{tab:qualidade_revisao}, adaptados de \textcite{kitchenham2007guidelines}. Cada critério vale 1 se for cumprido, 0,5 se for cumprido parcialmente e 0 se não for cumprido, o que dá uma pontuação entre 0 e 6. A pontuação não serve para excluir estudos. Serve para qualificar a força da evidência na síntese, onde os estudos com pontuação inferior a 3 ficam assinalados.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Critérios de avaliação da qualidade}
+  \label{tab:qualidade_revisao}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{ID} & \textbf{Critério} \\
+    \midrule
+    QA1 & Os objetivos ou as questões do estudo estão claramente definidos? \\
+    QA2 & O contexto de aplicação (organização, processo, utilizadores) está descrito? \\
+    QA3 & O sistema está descrito com detalhe suficiente para ser compreendido (arquitetura, modelo, ferramentas)? \\
+    QA4 & Há avaliação empírica com método explícito (métricas, amostra, comparação)? \\
+    QA5 & Os mecanismos de supervisão, rastreabilidade ou deteção de erros estão descritos explicitamente? \\
+    QA6 & As limitações e as ameaças à validade são discutidas? \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection*{Extração e síntese}
+
+Os dados foram extraídos com um formulário definido no protocolo e testado em dois ou três estudos antes de ser aplicado aos restantes. O formulário recolhe a identificação do estudo e, para cada questão, os seguintes elementos:
+\begin{itemize}
+  \item \textbf{QI1:} o domínio, o processo automatizado, o tipo de organização, a configuração do sistema (fluxo, agente ou multiagente), os modelos, as ferramentas e o uso de \gls{rag};
+  \item \textbf{QI2:} o mecanismo de supervisão (aprovação prévia, veto, monitorização ou revisão posterior), o ponto do processo onde intervém, o critério usado para o decidir e o nível de automação aproximado;
+  \item \textbf{QI3:} o que é registado, os mecanismos de deteção de erros e as salvaguardas (menor privilégio, \textit{sandbox}, validação);
+  \item \textbf{QI4:} o método de avaliação, os participantes, as métricas de eficiência, de qualidade e de aceitação e a comparação com um \textit{baseline}.
+\end{itemize}
+Registaram-se também os principais resultados e as limitações declaradas por cada estudo.
+
+A síntese é narrativa e temática e está organizada por questão. Para cada questão, os estudos são agrupados por abordagem, são apontadas as convergências e as divergências, e a força da evidência é indicada com base na avaliação da qualidade. A lacuna apresentada na Secção~\ref{sec:estado_arte_lacunas} resulta desta síntese.
+% [confirmar] Ajustar se o piloto da extração mudar os campos do formulário.
+
+\subsection*{Limitações do processo}
+
+A revisão tem limitações que condicionam o alcance das conclusões:
+\begin{itemize}
+  \item a seleção foi feita por um único revisor. A mitigação está descrita acima, mas não substitui um segundo revisor independente;
+  \item o Scopus não foi pesquisado, e algumas publicações indexadas só nessa base podem ter ficado de fora. O \textit{snowballing} reduz este risco, mas não o elimina;
+  \item a pesquisa foi limitada a estudos em inglês e a um período curto, de 2022 a 2026;
+  \item a área evolui depressa. Parte dos registos tem data de 2026 ou é publicação antecipada, e há trabalhos relevantes que só existem como \textit{preprint}, que só entram por \textit{snowballing};
+  \item na Web of Science, o intervalo entre a triagem e a sua repetição foi de dois dias, e não de uma semana.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
 \section{Revisão da Literatura}
 \label{sec:estado_arte_revisao}
-% TODO: uma subsecção por questão de investigação, cada uma terminando com uma síntese
+%----------------------------------------------------------------------------------------
+% TODO: uma subsecção por questão de investigação (QI1 a QI4), cada uma terminando com uma
+% síntese. Base: folha Extracao do SLR_registos.xlsx. Tabela comparativa dos estudos
+% incluídos (domínio, configuração, mecanismo de supervisão, avaliação, pontuação QA).
 
+%----------------------------------------------------------------------------------------
 \section{Lacunas Identificadas}
 \label{sec:estado_arte_lacunas}
+%----------------------------------------------------------------------------------------
 % TODO: síntese e lacunas que justificam o trabalho
