@@ -144,7 +144,10 @@ The quantitative targets were set in the proposal for this dissertation, based o
 
 The work follows the \gls{dsr} methodology, which frames research as the construction and evaluation of an artefact designed to solve a relevant practical problem \parencite{hevner2004design}. The choice is justified by the nature of the main question: the aim is not only to describe or explain a phenomenon, but to design a solution and demonstrate, with evidence, that it meets the defined objectives. In this work, the artefact is made up of the autonomy model and the agent prototype that implements it. The process follows the six activities proposed by \textcite{peffers2007design}, whose application in this work is summarised in Table~\ref{tab:dsr_atividades}.
 
-\begin{table}[htbp]
+In practical terms, the work unfolds in four steps. First, the candidate processes are analysed through interviews with the \gls{id} team, in order to describe each process, estimate the effort it requires and identify its risks; this leads to the selection of the two processes to automate (O1). Second, the autonomy model for each process is designed, classifying every possible agent action into one of three categories: autonomous, requiring approval or prohibited (O2). The agent architecture is also designed, including the tools the agents can access, the \gls{rag} component and the logging mechanism. Third, a working prototype is implemented for the two processes (O3). Fourth, comparative trials are carried out with the team (O4 to O6).
+
+% [H]: fica aqui, depois do parágrafo, para não o partir a meio (pacote float)
+\begin{table}[H]
   \centering
   \caption{Application of the \gls{dsr} activities in this work}
   \label{tab:dsr_atividades}
@@ -167,8 +170,6 @@ The work follows the \gls{dsr} methodology, which frames research as the constru
     \bottomrule
   \end{tabularx}
 \end{table}
-
-In practical terms, the work unfolds in four steps. First, the candidate processes are analysed through interviews with the \gls{id} team, in order to describe each process, estimate the effort it requires and identify its risks; this leads to the selection of the two processes to automate (O1). Second, the autonomy model for each process is designed, classifying every possible agent action into one of three categories: autonomous, requiring approval or prohibited (O2). The agent architecture is also designed, including the tools the agents can access, the \gls{rag} component and the logging mechanism. Third, a working prototype is implemented for the two processes (O3). Fourth, comparative trials are carried out with the team (O4 to O6).
 
 Figure~\ref{fig:visao_geral} gives an overview of the solution that results from these steps. The team makes a request and the agent, supported by the company's documentation through \gls{rag}, plans the work and proposes the necessary actions. No action is executed directly: each one first goes through the autonomy model, which routes it according to its class. Autonomous actions are executed immediately; approval-required actions wait for a human reviewer's decision; prohibited actions are blocked. All actions and decisions, including approvals and rejections, are kept in the audit log, which makes it possible to reconstruct at any time what the agent did, based on what information and with whose authorisation.
 
