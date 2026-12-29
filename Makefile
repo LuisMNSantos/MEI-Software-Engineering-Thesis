@@ -1,10 +1,10 @@
-.PHONY: main.pdf all clean
+.PHONY: tese_luis_santos.pdf all clean
 
-all: main.pdf
+all: tese_luis_santos.pdf
 
-main.pdf: main.tex
-	latexmk -r latexmk.rc -outdir=build -auxdir=build  -pdf -pdflatex="pdflatex -interaction=nonstopmode" -use-make main.tex
-	@-mv ./build/main.pdf ./ 2>/dev/null  
+tese_luis_santos.pdf: tese_luis_santos.tex
+	latexmk -r latexmk.rc -outdir=build -auxdir=build  -pdf -pdflatex="pdflatex -interaction=nonstopmode" -use-make tese_luis_santos.tex
+	@-mv ./build/tese_luis_santos.pdf ./ 2>/dev/null  
 
 clean:
 	latexmk -r latexmk.rc -outdir=build -auxdir=build -C
