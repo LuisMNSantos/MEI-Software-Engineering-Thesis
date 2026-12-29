@@ -27,7 +27,33 @@
 %----------------------------------------------------------------------------------------
 
 \begin{abstract}
-% Resumo alargado em português obrigatório para dissertações escritas em inglês.
+
+Digital health organisations routinely carry out manual, repetitive tasks as part of their internal research and development (R\&D) processes, such as documenting projects, organising workspaces and producing sections that recur from one report to the next. These tasks take up a significant share of the teams' time and limit their ability to focus on higher-value work.
+
+Recent advances in Large Language Models (LLMs) and in intelligent agent architectures open new possibilities for automating this kind of workflow. In particular, combining LLM agents with external tools and with Retrieval-Augmented Generation (RAG) makes it possible to build systems that access contextual information, act on external systems and generate content grounded in existing documentation.
+
+However, the health domain imposes specific constraints that make direct automation unviable without adequate safeguards. The main risks are model hallucinations, the execution of irreversible actions without human validation, and the traceability and privacy obligations arising from the General Data Protection Regulation (GDPR) and the European Artificial Intelligence Act (AI Act). The existing literature on human-machine autonomy (Parasuraman et al., 2000; Shneiderman, 2020) offers useful conceptual models, but provides little practical guidance on how to put these principles into practice in real R\&D settings.
+
+This dissertation addresses the following central question: \textit{how can LLM-based agents be designed to automate internal R\&D processes in digital health while keeping human oversight and traceability, achieving measurable efficiency gains without loss of quality or of the team's trust?} Three sub-questions evaluate the impact on efficiency, on output quality and on user acceptance.
+
+The work is carried out at VirtualCare, a Portuguese digital health company, where two to three representative R\&D processes are identified. For each selected process, an autonomy model classifies every possible agent action into one of three categories: autonomous actions (executed without human intervention), approval-required actions (the agent proposes, the human validates) and prohibited actions (never executed autonomously). This model operationalises the Human-in-the-Loop (HITL) concept, ensuring that human oversight takes place precisely at the critical points of each workflow.
+
+The work follows Design Science Research (Hevner et al., 2004; Peffers et al., 2007), which frames it as the design and evaluation of an artefact (the agent prototype) in response to a practical problem. The process includes interviews with the VirtualCare team to map the processes; the design of the autonomy model and of the agent architecture; the implementation of a working prototype for two processes; and comparative trials with the team.
+
+The prototype is evaluated against quantitative and qualitative criteria. For efficiency, the target is a reduction of at least 30\% in total time compared with the manual process. Output quality is measured by correctness and completeness (target: $\geq$85\%) and by the detection of injected errors (target: $\geq$80\%). User acceptance is assessed with the System Usability Scale (SUS, Brooke, 1996), with a threshold of 68, and with a perceived usefulness scale with a target of $\geq$4/5.
+
+At least three configurations are compared: a fixed prompt-based workflow with no agent autonomy, an agent with tools and RAG at maximum autonomy, and intermediate variants with different levels of human oversight. The baseline is VirtualCare's current manual process.
+
+Traceability is ensured by audit logs covering 100\% of the agent's actions, without exception. No irreversible action is executed without prior approval by a human user. The data used in the trials are anonymised or synthetic, in line with the applicable confidentiality constraints.
+
+The work contributes practical and replicable guidelines for integrating LLM agents into sensitive organisational workflows with appropriate human oversight. These guidelines are designed to be applicable to other digital health settings with similar characteristics.
+
+\end{abstract}
+
+\begin{abstractotherlanguage}
+% Resumo alargado em português, obrigatório para dissertações escritas em inglês.
+
+\begin{otherlanguage}{portuguese}
 
 As organizações de saúde digital realizam frequentemente tarefas manuais e repetitivas no âmbito dos seus processos internos de investigação e desenvolvimento (I\&D), tais como a documentação de projetos, a organização de espaços de trabalho e a geração de secções recorrentes em relatórios. Estas tarefas consomem tempo significativo às equipas, limitando a capacidade de se concentrarem em trabalho de maior valor acrescentado.
 
@@ -35,7 +61,7 @@ Os avanços recentes em modelos de linguagem de grande escala (\textit{Large Lan
 
 No entanto, o domínio da saúde impõe restrições específicas que tornam a automação direta inviável sem salvaguardas adequadas. Entre os principais riscos destacam-se as alucinações dos modelos, a execução de ações irreversíveis sem validação humana, e as obrigações de rastreabilidade e privacidade decorrentes do Regulamento Geral sobre a Proteção de Dados (RGPD) e do Regulamento Europeu de Inteligência Artificial (AI Act). A literatura existente sobre autonomia humano-máquina (Parasuraman et al., 2000; Shneiderman, 2020) fornece modelos conceptuais úteis, mas é escassa em orientações práticas sobre como operacionalizar estes princípios em contextos reais de I\&D.
 
-Esta dissertação responde à seguinte pergunta central: \textit{como conceber agentes LLM que automatizem processos internos de I\&D em saúde digital, mantendo supervisão humana e rastreabilidade, com ganhos mensuráveis de eficiência sem perda de qualidade nem de confiança por parte da equipa?} Como questão secundária, avalia-se o impacto na eficiência, na qualidade dos outputs e na aceitação dos utilizadores.
+Esta dissertação responde à seguinte pergunta central: \textit{como conceber agentes LLM que automatizem processos internos de I\&D em saúde digital, mantendo supervisão humana e rastreabilidade, com ganhos mensuráveis de eficiência sem perda de qualidade nem de confiança por parte da equipa?} Três subquestões avaliam o impacto na eficiência, na qualidade dos outputs e na aceitação dos utilizadores.
 
 O trabalho é desenvolvido no contexto da VirtualCare, empresa portuguesa de saúde digital, onde são identificados dois a três processos de I\&D representativos. Para cada processo selecionado, é definido um modelo de autonomia que classifica cada ação possível do agente em três categorias: ações autónomas (executadas sem intervenção humana), ações sujeitas a aprovação (o agente propõe, o humano valida) e ações proibidas (nunca executadas de forma autónoma). Este modelo operacionaliza o conceito de \textit{Human-in-the-Loop} (HITL), garantindo que a supervisão humana ocorre precisamente nos pontos críticos de cada fluxo.
 
@@ -51,15 +77,10 @@ O trabalho contribui com orientações práticas e replicáveis para a integraç
 
 % TODO: expandir para ~1000 palavras com detalhes da implementação e resultados (a preencher no 2.º semestre)
 
-\end{abstract}
+\bigskip
+{\bf Palavras-chave:} Agentes LLM, Human-in-the-Loop, Automação de Processos, Geração Aumentada por Recuperação, Saúde Digital, Registo de Auditoria
 
-\begin{abstractotherlanguage}
-
-Organisations in digital health routinely perform time-consuming manual tasks as part of their research and development (R\&D) processes, including project documentation, workspace organisation, and the generation of recurring report sections. Large Language Model (LLM) agents equipped with tools and Retrieval-Augmented Generation (RAG) offer a promising approach for automating these workflows. However, the healthcare domain introduces critical constraints: model hallucinations, the risk of irreversible actions, strict traceability requirements, and privacy obligations under the GDPR and the EU AI Act.
-
-This dissertation proposes a framework for designing LLM-based agents that automate selected internal R\&D processes while preserving Human-in-the-Loop (HITL) supervision at critical decision points. Following a Design Science Research methodology, the proposed artefact defines an autonomy model that distinguishes autonomous actions, approval-required actions, and prohibited actions. The study is grounded in a real-world context at VirtualCare, a Portuguese digital health company, where two to three representative processes are identified, mapped, and targeted for automation.
-
-The evaluation covers efficiency (target: $\geq$30\% time reduction over the manual baseline), output quality (target: $\geq$85\% correctness and completeness), error detection (target: $\geq$80\% of injected errors detected), and user acceptance (System Usability Scale $\geq$68, perceived utility $\geq$4/5). The study concludes with replicable guidelines for integrating LLM agents into sensitive organisational workflows with appropriate human oversight.
+\end{otherlanguage}
 
 \end{abstractotherlanguage}
 

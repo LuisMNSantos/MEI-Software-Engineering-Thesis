@@ -1,245 +1,283 @@
 % Capítulo 4
-\chapter{Metodologia e Análise do Problema}
+\chapter{Methodology and Problem Analysis}
 \label{chap:metodologia}
 
 \section{Design Science Research}
 \label{sec:metodologia_dsr}
-% TODO: aplicação da metodologia
+
+The work follows \gls{dsr} \parencite{hevner2004design}, which is appropriate because the main research question calls for the design and evaluation of an artefact. Table~\ref{tab:dsr_atividades} shows how the six activities of \textcite{peffers2007design} are carried out in this work. This section details the design and evaluation activities. Design produces the autonomy model, which classifies each agent action according to its impact and reversibility, and the architecture (agent, tools, \gls{rag} and audit log). The demonstration takes place in two processes, selected by frequency, effort, risk and required quality (Section~\ref{sec:metodologia_selecao}).
+
+\subsection{Data sources and techniques}
+\label{sec:metodologia_dados}
+
+The evaluation compares the manual process (baseline) with at least three configurations: a fixed prompt-based workflow, an unrestricted agent with tools and \gls{rag}, and variants with different levels of oversight defined by the autonomy model. The data sources are the interviews, the process documents (anonymised or synthetic where necessary), the prototype's logs and the questionnaires. The techniques are measurement of total time, a correctness and completeness rubric defined with the team, controlled error injection and the \gls{sus} and perceived usefulness questionnaires (Section~\ref{sec:fundamentos_avaliacao}). To reduce bias, the metrics and targets are fixed before the trials, in an evaluation protocol approved by the supervisors (work package 1.4.3 of the WBS).
+
+\subsection{Evaluation design}
+\label{sec:metodologia_avaliacao}
+
+\paragraph{Efficiency (SQ1, O4).} The design is within-subjects: each of the four team members carries out three instances of each process manually and three with the prototype, giving 48 instances in total. The instances differ between conditions, to avoid memory effects, and the order is counterbalanced (half of the participants start with the manual condition), to control for learning. Times are compared pairwise with the Wilcoxon signed-rank test, and the median reduction is reported with a 95\% confidence interval (CI). With this sample, the aim is to estimate the effect, not to generalise it. The 30\% target lies between the time reductions observed in \gls{ai}-assisted writing tasks: 25\% in \textcite{dellacqua2023navigating} and 40\% in \textcite{noy2023experimental}. Those studies did not include reviewing actions in a real system, so the target is conservative. It also matches the company's initial expectation and will be confirmed with it before the trials.
+
+\paragraph{Autonomy model (O2).} As the central contribution, the model has its own evaluation, in two parts. In the first, the author and two team members independently classify the same actions by applying the model's criterion, and the agreement among the three is measured with Fleiss' kappa. In the second, the curve between the number of approval requests and the number of errors caught is plotted, comparing the model with the two extreme policies: approve everything and approve nothing.
+
+\paragraph{Quality and error injection (SQ2, O5).} The correctness and completeness of each result are assessed with the rubric defined with the team. To measure the effectiveness of oversight (Equation~\ref{eq:taxa_detecao}), around 30 errors are injected, ten of each type:
+\begin{itemize}
+  \item \textbf{factual:} a wrong value or claim;
+  \item \textbf{source:} a claim attributed to the wrong document;
+  \item \textbf{action:} an action with wrong parameters, such as a workspace created in the wrong project.
+\end{itemize}
+The injection points and instances are drawn at random, with one or two errors per assisted instance, without the reviewers knowing how many errors there are or where. With few errors, the estimate is uncertain: with 30 errors and 80\% detected, the 95\% Wilson CI runs from about 63\% to 90\%. The detection rate is therefore always reported with its CI.
+
+\paragraph{Automation bias.} To check whether approval becomes mechanical \parencite{parasuraman2010complacency}, the approval rate, the time per approval and the detection of injected errors are recorded week by week. More approvals, made in less time and with fewer errors detected, would indicate mechanical approval.
+
+\paragraph{Traceability (O3).} Traceability is evaluated in two ways: by the precision of the \gls{rag} source attributions, checking on a sample of claims whether each one points to the document that supports it; and by the time a reviewer takes to reconstruct an agent decision from the audit log.
+
+\paragraph{Acceptance (SQ3, O6).} At the end of the trials, each participant completes the \gls{sus} questionnaire \parencite{brooke1996sus} and the perceived usefulness survey. The results are presented in aggregate form (Section~\ref{sec:etica}).
+
+\subsection{Limitations of the design}
+
+The scope, two processes and a team of four people, is feasible within one semester but limits the generalisation of the results. The participants are the author's colleagues and potential users of the system, which may influence their answers to the questionnaires. These limitations are mitigated by the protocol fixed before the trials, by comparing several configurations rather than only the manual process, and by the declaration of the conflict of interest (Section~\ref{sec:etica}). They are discussed together with the results in Chapter~\ref{chap:avaliacao}.
 
 %----------------------------------------------------------------------------------------
-\section{Planeamento do Projeto}
+\section{Project Planning}
 \label{sec:planeamento}
 %----------------------------------------------------------------------------------------
 
-Esta secção apresenta o planeamento do projeto ao longo dos dois semestres: Preparação para Dissertação (PREPD), dedicado ao estado da arte e ao planeamento, e Dissertação (DIMEI), dedicado ao trabalho prático e à escrita. Reúne os elementos do \textit{Project Charter} que não constam de outras secções, o âmbito do trabalho, o cronograma, os procedimentos de monitorização e controlo e a gestão dos riscos.
+This section presents the project planning across the two semesters: Preparation for the Dissertation (PREPD), devoted to the state of the art and to planning, and the Dissertation (DIMEI), devoted to the practical work and to writing. It brings together the elements of the Project Charter not covered in other sections, the scope of the work, the schedule, the monitoring and control procedures and risk management.
 
-\subsection{Elementos do \textit{Project Charter}}
+\subsection{Project Charter elements}
 \label{sec:planeamento_charter}
 
-O problema, as questões de investigação e os objetivos estão descritos no Capítulo~\ref{chap:introducao}. A Tabela~\ref{tab:stakeholders} identifica as principais partes interessadas e o seu poder e interesse no projeto.
+The problem, the research questions and the objectives are described in Chapter~\ref{chap:introducao}. Table~\ref{tab:stakeholders} identifies the main stakeholders and their power and interest in the project.
 
 \begin{table}[htbp]
   \centering
-  \caption{Principais partes interessadas do projeto}
+  \caption{Main project stakeholders}
   \label{tab:stakeholders}
   \small
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.2cm} c c@{}}
     \toprule
-    \textbf{Parte interessada} & \textbf{Papel} & \textbf{Poder} & \textbf{Interesse} \\
+    \textbf{Stakeholder} & \textbf{Role} & \textbf{Power} & \textbf{Interest} \\
     \midrule
-    Equipa de \gls{id} da VirtualCare & Utilizadores dos agentes; participantes no levantamento e nos ensaios & Alto & Alto \\
+    VirtualCare \gls{id} team & Users of the agents; participants in the process analysis and in the trials & High & High \\
     \addlinespace
-    Supervisores da VirtualCare (Cláudia Dias e Daniel Rodrigues) & Acompanhamento na empresa; validação dos processos e das metas & Alto & Alto \\
+    VirtualCare supervisors (Cláudia Dias and Daniel Rodrigues) & Supervision at the company; validation of the processes and targets & High & High \\
     \addlinespace
-    Orientadora (Prof.\ Dra.\ Elsa Gomes) e coorientador (Prof.\ Diogo Nogueira) & Orientação científica e validação dos entregáveis & Alto & Médio \\
+    Supervisor (Prof.\ Elsa Gomes) and co-supervisor (Prof.\ Diogo Nogueira) & Scientific supervision and validation of deliverables & High & Medium \\
     \addlinespace
-    Autor & Execução do projeto & Médio & Alto \\
+    Author & Project execution & Medium & High \\
     \addlinespace
-    Júri de PREPD e de DIMEI & Avaliação do trabalho & Alto & Baixo \\
+    PREPD and DIMEI examination committees & Assessment of the work & High & Low \\
     \addlinespace
-    Utilizadores das plataformas da VirtualCare & Impacto indireto, através da qualidade da documentação de \gls{id} & Baixo & Médio \\
+    Users of VirtualCare's platforms & Indirect impact, through the quality of \gls{id} documentation & Low & Medium \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Para a VirtualCare, os benefícios esperados são a redução do tempo que a equipa de \gls{id} dedica a tarefas documentais repetitivas, uma documentação mais consistente e uma base replicável para introduzir agentes noutros processos internos. Para o autor, o projeto consolida competências em sistemas baseados em \glspl{llm}, em governação de \gls{ai} e em avaliação com utilizadores.
+For VirtualCare, the expected benefits are a reduction in the time the \gls{id} team spends on repetitive documentation tasks, more consistent documentation and a replicable basis for introducing agents into other internal processes. For the author, the project consolidates skills in \gls{llm}-based systems, \gls{ai} governance and evaluation with users.
 
-O planeamento assenta em três pressupostos:
+The planning rests on three assumptions:
 \begin{itemize}
-  \item a VirtualCare disponibiliza exemplos representativos dos processos a automatizar, reais, anonimizados ou sintéticos;
-  \item a equipa de \gls{id} está disponível para as entrevistas de levantamento e para os ensaios de avaliação;
-  \item é possível aceder a um \gls{llm} adequado, através de uma \gls{api} ou de um modelo local, com custos compatíveis com o projeto.
+  \item VirtualCare provides representative examples of the processes to be automated, whether real, anonymised or synthetic;
+  \item the \gls{id} team is available for the process analysis interviews and for the evaluation trials;
+  \item a suitable \gls{llm} can be accessed, through an \gls{api} or a local model, at a cost compatible with the project.
 \end{itemize}
 
-O projeto está sujeito às seguintes restrições:
+The project is subject to the following constraints:
 \begin{itemize}
-  \item o calendário institucional de PREPD e de DIMEI, com datas de entrega fixas;
-  \item o trabalho prático (levantamento, conceção, implementação e avaliação) só começa no segundo semestre, durante o estágio na empresa;
-  \item os exemplos de documentos internos não podem ser publicados e são substituídos por exemplos sintéticos;
-  \item o código e os resultados do protótipo pertencem à VirtualCare, pelo que o código não é incluído em repositórios públicos.
+  \item the institutional calendar of PREPD and DIMEI, with fixed submission dates;
+  \item the practical work (process analysis, design, implementation and evaluation) only starts in the second semester, during the internship at the company;
+  \item examples of internal documents cannot be published and are replaced by synthetic examples;
+  \item the code and results of the prototype belong to VirtualCare, so the code is not included in public repositories.
 \end{itemize}
 
-\subsection{Âmbito e estrutura de decomposição do trabalho}
+\subsection{Scope and work breakdown structure}
 \label{sec:planeamento_wbs}
 
-O âmbito do projeto está organizado numa estrutura de decomposição do trabalho (WBS) orientada para o ciclo de vida. A WBS tem sete fases e 32 elementos de trabalho, entre entregáveis e pacotes de trabalho (Tabela~\ref{tab:wbs}). A fase 1.1 agrupa a gestão do projeto e a fase 1.2 a revisão sistemática da literatura. As fases 1.3 a 1.7 correspondem às atividades da \gls{dsr} descritas na Tabela~\ref{tab:dsr_atividades}.
+The project scope is organised in a life-cycle-oriented work breakdown structure (WBS). The WBS has seven phases and 32 work elements, including deliverables and work packages (Table~\ref{tab:wbs}). Phase 1.1 groups project management and phase 1.2 the systematic literature review. Phases 1.3 to 1.7 correspond to the \gls{dsr} activities described in Table~\ref{tab:dsr_atividades}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Estrutura de decomposição do trabalho (WBS)}
+  \caption{Work breakdown structure (WBS)}
   \label{tab:wbs}
   \small
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}X c@{}}
     \toprule
-    \textbf{Fase} & \textbf{Entregáveis e pacotes de trabalho} & \textbf{Semestre} \\
+    \textbf{Phase} & \textbf{Deliverables and work packages} & \textbf{Semester} \\
     \midrule
-    1.1 Gestão do projeto & 1.1.1 \textit{Project Charter}; 1.1.2 WBS e cronograma; 1.1.3 Registo de riscos; 1.1.4 Monitorização e controlo; 1.1.5 Plano de competências & 1.º e 2.º \\
+    1.1 Project management & 1.1.1 Project Charter; 1.1.2 WBS and schedule; 1.1.3 Risk register; 1.1.4 Monitoring and control; 1.1.5 Skills development plan & 1st and 2nd \\
     \addlinespace
-    1.2 Revisão da literatura & 1.2.1 Protocolo; 1.2.2 Pesquisa e triagem; 1.2.3 Qualidade e extração; 1.2.4 Síntese (Capítulo~\ref{chap:estado_arte}) & 1.º \\
+    1.2 Literature review & 1.2.1 Protocol; 1.2.2 Search and screening; 1.2.3 Quality and extraction; 1.2.4 Synthesis (Chapter~\ref{chap:estado_arte}) & 1st \\
     \addlinespace
-    1.3 Problema e objetivos & 1.3.1 Ética e acordos; 1.3.2 Levantamento dos processos; 1.3.3 Seleção dos processos (O1); 1.3.4 Requisitos e metas & 2.º \\
+    1.3 Problem and objectives & 1.3.1 Ethics and agreements; 1.3.2 Process analysis; 1.3.3 Process selection (O1); 1.3.4 Requirements and targets & 2nd \\
     \addlinespace
-    1.4 Conceção & 1.4.1 Modelo de autonomia (O2); 1.4.2 Arquitetura dos agentes; 1.4.3 Protocolo de avaliação & 2.º \\
+    1.4 Design & 1.4.1 Autonomy model (O2); 1.4.2 Agent architecture; 1.4.3 Evaluation protocol & 2nd \\
     \addlinespace
-    1.5 Desenvolvimento e demonstração & 1.5.1 Protótipo do processo A; 1.5.2 Protótipo do processo B; 1.5.3 Auditoria e salvaguardas (O3); 1.5.4 Configurações de comparação; 1.5.5 Demonstração com a equipa & 2.º \\
+    1.5 Development and demonstration & 1.5.1 Prototype for process A; 1.5.2 Prototype for process B; 1.5.3 Audit and safeguards (O3); 1.5.4 Comparison configurations; 1.5.5 Demonstration with the team & 2nd \\
     \addlinespace
-    1.6 Avaliação & 1.6.1 Medição do processo manual; 1.6.2 Ensaios comparativos; 1.6.3 Questionários \gls{sus} e de utilidade; 1.6.4 Análise de resultados (O4 a O6) & 2.º \\
+    1.6 Evaluation & 1.6.1 Measurement of the manual process; 1.6.2 Comparative trials; 1.6.3 \gls{sus} and usefulness questionnaires; 1.6.4 Analysis of results (O4 to O6) & 2nd \\
     \addlinespace
-    1.7 Comunicação & 1.7.1 \textit{Extended Abstract}; 1.7.2 Documento de PREPD; 1.7.3 Prova de PREPD; 1.7.4 Orientações para a empresa (O7); 1.7.5 Dissertação; 1.7.6 Defesa & 1.º e 2.º \\
+    1.7 Communication & 1.7.1 Extended Abstract; 1.7.2 PREPD document; 1.7.3 PREPD defence; 1.7.4 Guidelines for the company (O7); 1.7.5 Dissertation; 1.7.6 Defence & 1st and 2nd \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Cada elemento da WBS tem uma entrada no dicionário da WBS, com a descrição, os critérios de aceitação e os critérios de progresso. Os critérios de progresso atribuem uma percentagem a cada etapa intermédia. Por exemplo, o pacote 1.2.2 (pesquisa e triagem) está a 25\% quando as pesquisas estão concluídas, a 50\% depois da primeira triagem, a 85\% depois da segunda e a 100\% com o cálculo da concordância. Estes critérios permitem medir o progresso de forma objetiva nas reuniões de acompanhamento.
+Each WBS element has an entry in the WBS dictionary, with its description, acceptance criteria and progress criteria. The progress criteria assign a percentage to each intermediate stage. For example, work package 1.2.2 (search and screening) is at 25\% when the searches are complete, at 50\% after the first screening, at 85\% after the second and at 100\% once agreement has been calculated. These criteria make it possible to measure progress objectively in the follow-up meetings.
 
-\subsection{Cronograma, marcos e custos}
+\subsection{Schedule, milestones and costs}
 \label{sec:planeamento_cronograma}
 
-% TODO: inserir o diagrama de Gantt (durações, dependências e marcos até ao fim de DIMEI), feito a partir dos pacotes da WBS.
-A Tabela~\ref{tab:marcos} apresenta os principais marcos do projeto. Os marcos de PREPD decorrem do calendário da unidade curricular.
+The schedule (Figure~\ref{fig:gantt}) has one row for each WBS element, with the planned duration, dependencies and milestones, up to the end of DIMEI. In each bar, the filled part shows progress on 28 December 2026, measured by the progress criteria in the WBS dictionary. The PREPD dates follow from the course calendar and from the work already done. Those of the second semester are estimates, to be adjusted to the DIMEI calendar and to the start date of the internship.
+
+\input{ch4/gantt}
+
+In the first semester, the critical path runs through the literature review: the second screening, extraction and synthesis must be finished before the document is submitted on 6 January, with no slack between them (risk R03). In the second semester, the critical path is the chain of \gls{dsr} activities. The process analysis only starts once the ethical issues and agreements are resolved. It is followed by process selection, the autonomy model and the evaluation protocol, which is fixed before the manual process is measured. The prototype for process A precedes that for process B, in line with the response to risk R10, and the trials only start after the demonstration with the team. Writing the dissertation runs in parallel throughout the semester, so that the analysis of results is the last chapter to be closed.
+
+Table~\ref{tab:marcos} presents the main project milestones.
 
 \begin{table}[htbp]
   \centering
-  \caption{Principais marcos do projeto}
+  \caption{Main project milestones}
   \label{tab:marcos}
   \small
   \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
     \toprule
-    \textbf{Data} & \textbf{Marco} & \textbf{Estado} \\
+    \textbf{Date} & \textbf{Milestone} & \textbf{Status} \\
     \midrule
-    14 out 2026 & Formalização do projeto & Concluído \\
-    10 dez 2026 & Protocolo da revisão sistemática validado pela orientadora & Concluído \\
-    16 dez 2026 & Entrega do \textit{Extended Abstract} & Concluído \\ % [confirmar] submetido no Moodle
-    28 dez 2026 & Rascunho completo do documento de PREPD (marco interno) & Em curso \\
-    6 jan 2027 & Entrega do documento de PREPD & Previsto \\
-    4 a 9 jan 2027 & Prova de PREPD & Previsto \\
-    2.º semestre & Processos selecionados e metas validadas (O1) & Previsto \\
-    2.º semestre & Modelo de autonomia e protocolo de avaliação aprovados (O2) & Previsto \\
-    2.º semestre & Protótipo dos dois processos concluído (O3) & Previsto \\
-    2.º semestre & Ensaios e análise de resultados concluídos (O4 a O6) & Previsto \\
-    2.º semestre & Entrega e defesa da dissertação & Previsto \\
+    14 Oct 2026 & Project formalisation & Done \\
+    10 Dec 2026 & Systematic review protocol validated by the supervisor & Done \\
+    16 Dec 2026 & Extended Abstract submission & Done \\ % [confirmar] submetido no Moodle
+    28 Dec 2026 & Complete draft of the PREPD document (internal milestone) & In progress \\
+    6 Jan 2027 & PREPD document submission & Planned \\
+    4 to 9 Jan 2027 & PREPD defence & Planned \\
+    % [confirmar] Datas do 2.º semestre estimadas; ajustar ao calendário de DIMEI.
+    12 Mar 2027 & Processes selected and targets validated (O1) & Planned \\
+    23 Apr 2027 & Autonomy model and evaluation protocol approved (O2) & Planned \\
+    4 Jun 2027 & Prototype for both processes completed and demonstrated (O3) & Planned \\
+    9 Jul 2027 & Trials and analysis of results completed (O4 to O6) & Planned \\
+    16 Jul 2027 & Dissertation submission & Planned \\
+    end of Jul 2027 & Dissertation defence & Planned \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Não estão previstos custos diretos significativos. O principal recurso é o esforço do autor, a que se soma o tempo da equipa de \gls{id} nas entrevistas e nos ensaios. O único custo direto previsto é a utilização de \glspl{api} de \glspl{llm} durante o desenvolvimento e os ensaios. A forma de suportar este custo é acordada com a empresa no início do estágio, com um orçamento de utilização definido à partida.
+No significant direct costs are expected. The main resource is the author's effort, plus the \gls{id} team's time in the interviews and trials. The only expected direct cost is the use of \gls{llm} \glspl{api} during development and trials. How this cost is covered is agreed with the company at the start of the internship, with a usage budget defined in advance.
 % [confirmar] Quem suporta o custo das APIs e qual o orçamento.
 
-\subsection{Monitorização e controlo}
+\subsection{Monitoring and control}
 \label{sec:planeamento_monitorizacao}
 
-O desempenho do projeto é acompanhado em três níveis:
+Project performance is monitored at three levels:
 \begin{itemize}
-  \item \textbf{Semanal:} o quadro de tarefas do projeto (GitHub Projects) é revisto no início da semana, para planear as tarefas, e no fim, para registar o que foi concluído e o que atrasou. Uma tarefa por concluir passa para a semana seguinte com a causa registada.
-  \item \textbf{Reuniões de acompanhamento:} reuniões regulares com a orientação, para validar os entregáveis e rever o progresso. No segundo semestre há também reuniões com os supervisores da VirtualCare. Cada reunião tem notas com as decisões e as ações acordadas.
+  \item \textbf{Weekly:} the project task board (GitHub Projects) is reviewed at the start of the week, to plan the tasks, and at the end, to record what was completed and what was delayed. An unfinished task moves to the following week with its cause recorded.
+  \item \textbf{Follow-up meetings:} regular meetings with the supervisors, to validate deliverables and review progress. In the second semester there are also meetings with the VirtualCare supervisors. Each meeting has notes with the decisions and the agreed actions.
   % [confirmar] Frequência e formato das reuniões com a orientadora e com os supervisores (ex.: quinzenais, presenciais ou online).
-  \item \textbf{Marcos:} cada entrega tem um rascunho interno cinco dias antes da data oficial, que serve de ponto de controlo.
+  \item \textbf{Milestones:} each submission has an internal draft five days before the official date, which serves as a checkpoint.
 \end{itemize}
 
-Os indicadores usados são o progresso de cada elemento da WBS, medido pelos critérios de progresso do dicionário, a percentagem de tarefas semanais concluídas na semana prevista e o desvio, em dias, de cada marco. O registo de riscos é revisto em cada reunião de acompanhamento. Quando um desvio afeta o método, como uma alteração ao protocolo da revisão, é registado e justificado no próprio documento, para que o desvio seja visível na avaliação.
+The indicators used are the progress of each WBS element, measured by the progress criteria in the dictionary, the percentage of weekly tasks completed in the planned week and the deviation, in days, of each milestone. The risk register is reviewed at each follow-up meeting. When a deviation affects the method, such as a change to the review protocol, it is recorded and justified in the document itself, so that the deviation is visible in the assessment.
 
-O plano de desenvolvimento de competências faz parte deste controlo. O autodiagnóstico identificou três competências a desenvolver: a escrita técnico-científica, a gestão do tempo e a comunicação oral. Cada uma tem um objetivo mensurável e um indicador. Na escrita, o indicador é a percentagem de frases com mais de 30 palavras e o número de comentários de escrita da orientação em cada ronda. Na gestão do tempo, é a percentagem de tarefas semanais concluídas, com uma meta de pelo menos 80\%. Na comunicação oral, são pelo menos três ensaios cronometrados da apresentação e respostas preparadas às perguntas prováveis do júri. As tarefas associadas estão incluídas no cronograma.
+The skills development plan is part of this control. The self-assessment identified three skills to develop: technical and scientific writing, time management and oral communication. Each has a measurable objective and an indicator. For writing, the indicator is the percentage of sentences longer than 30 words and the number of writing comments from the supervisors in each round. For time management, it is the percentage of weekly tasks completed, with a target of at least 80\%. For oral communication, it is at least three timed rehearsals of the presentation and prepared answers to the committee's likely questions. The associated tasks are included in the schedule.
 
-\subsection{Gestão dos riscos}
+\subsection{Risk management}
 \label{sec:planeamento_riscos}
 
-Os riscos foram identificados no início do projeto e são registados num registo de riscos com a causa, o efeito, a probabilidade, o impacto, a resposta e o gatilho que ativa essa resposta. A probabilidade e o impacto são estimados numa escala de 1 a 5, e a criticidade é o produto dos dois. Valores até 4 são baixos, de 5 a 9 moderados, de 10 a 14 elevados e a partir de 15 críticos. Para os riscos negativos, as respostas possíveis são evitar, transferir, mitigar ou aceitar. Para as oportunidades, são explorar, partilhar, potenciar ou aceitar. A Tabela~\ref{tab:riscos} resume o registo na sua versão atual.
+The risks were identified at the start of the project and are recorded in a risk register with the cause, the effect, the probability, the impact, the response and the trigger that activates that response. Probability and impact are estimated on a scale of 1 to 5, and criticality is the product of the two. Values up to 4 are low, from 5 to 9 moderate, from 10 to 14 high and from 15 critical. For negative risks, the possible responses are avoid, transfer, mitigate or accept. For opportunities, they are exploit, share, enhance or accept. Table~\ref{tab:riscos} summarises the current version of the register.
 
 \begin{table}[htbp]
   \centering
-  \caption{Registo de riscos do projeto (P: probabilidade; I: impacto)}
+  \caption{Project risk register (P: probability; I: impact)}
   \label{tab:riscos}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.3cm} c c c >{\raggedright\arraybackslash}X@{}}
     \toprule
-    & \textbf{Risco} & \textbf{P} & \textbf{I} & \textbf{P$\times$I} & \textbf{Resposta} \\
+    & \textbf{Risk} & \textbf{P} & \textbf{I} & \textbf{P$\times$I} & \textbf{Response} \\
     \midrule
-    R01 & Validação do protocolo da revisão chega tarde & 3 & 3 & 9 & Mitigar: avançar com as bases disponíveis e rever só as decisões afetadas. \textit{Encerrado: protocolo validado a 10 dez} \\
-    R02 & Sem acesso ao Scopus e ao Web of Science a tempo & 3 & 3 & 9 & Mitigar: pedir acesso por VPN ou pesquisar no ISEP; se falhar, declarar a limitação e reforçar o \textit{snowballing}. \textit{Ocorreu em parte: Web of Science pesquisado por VPN; Scopus sem acesso, retirado (desvio registado no protocolo)} \\
-    R03 & Volume de triagem e extração maior do que o previsto & 3 & 4 & 12 & Mitigar: triagem em blocos diários; extração priorizada pela qualidade dos estudos \\
-    R04 & Parecer de comissão de ética com prazo longo & 3 & 4 & 12 & Mitigar: decidir cedo com a orientação. \textit{Encerrado: parecer não exigido (Secção~\ref{sec:etica})} \\
-    R05 & Acordo de confidencialidade e propriedade intelectual atrasado ou restritivo & 2 & 5 & 10 & Mitigar: formalizar antes do estágio; usar dados anonimizados ou sintéticos \\
-    R06 & Pouca disponibilidade da equipa para entrevistas e ensaios & 3 & 4 & 12 & Mitigar: agendar com antecedência, sessões curtas; complementar com \textit{benchmarks} públicos \\
-    R07 & Processos selecionados inadequados para automação & 2 & 4 & 8 & Mitigar: critérios de seleção explícitos (O1) e um processo suplente \\
-    R08 & Metas de O4 a O6 irrealistas ou não validadas & 3 & 3 & 9 & Mitigar: validar as metas depois do levantamento e justificar ajustes antes dos ensaios \\
-    R09 & Limitações do \gls{llm}: alucinações, custo ou latência & 3 & 4 & 12 & Mitigar: confirmar cedo o modelo a usar; \gls{rag}, testes de qualidade e orçamento de \gls{api} \\
-    R10 & Atraso no desenvolvimento do protótipo & 3 & 4 & 12 & Mitigar: protótipo do processo A primeiro; simular integrações quando necessário \\
-    R11 & Sobrecarga de trabalho e prazos sobrepostos & 4 & 3 & 12 & Mitigar: blocos de trabalho fixos e rascunho interno antes de cada entrega \\
-    R12 & Conflito de interesses enviesa a avaliação & 2 & 4 & 8 & Mitigar: declaração de conflito de interesses; protocolo de avaliação fixado antes dos ensaios \\
-    R13 & Incumprimento do \gls{rgpd} com os dados dos participantes & 2 & 4 & 8 & Evitar: consentimento, minimização e pseudonimização; armazenamento institucional \\
-    R14 & Literatura desatualizada na entrega final & 4 & 2 & 8 & Mitigar: repetir as pesquisas dois meses antes da entrega da dissertação \\
-    R15 & Oportunidade: a VirtualCare adotar o protótipo & 3 & 3 & 9 & Explorar: alinhar as orientações (O7) com as necessidades da empresa \\
+    R01 & Validation of the review protocol comes late & 3 & 3 & 9 & Mitigate: proceed with the available databases and revise only the affected decisions. \textit{Closed: protocol validated on 10 Dec} \\
+    R02 & No access to Scopus and Web of Science in time & 3 & 3 & 9 & Mitigate: request VPN access or search at ISEP; if that fails, declare the limitation and reinforce snowballing. \textit{Partly occurred: Web of Science searched via VPN; Scopus without access, removed (deviation recorded in the protocol)} \\
+    R03 & Screening and extraction workload larger than expected & 3 & 4 & 12 & Mitigate: screening in daily blocks; extraction prioritised by study quality \\
+    R04 & Ethics committee opinion with a long lead time & 3 & 4 & 12 & Mitigate: decide early with the supervisors. \textit{Closed: opinion not required (Section~\ref{sec:etica})} \\
+    R05 & Confidentiality and intellectual property agreement delayed or restrictive & 2 & 5 & 10 & Mitigate: formalise before the internship; use anonymised or synthetic data \\
+    R06 & Limited team availability for interviews and trials & 3 & 4 & 12 & Mitigate: schedule in advance, short sessions; complement with public benchmarks \\
+    R07 & Selected processes unsuitable for automation & 2 & 4 & 8 & Mitigate: explicit selection criteria (O1) and a backup process \\
+    R08 & Targets for O4 to O6 unrealistic or not validated & 3 & 3 & 9 & Mitigate: validate the targets after the process analysis and justify adjustments before the trials \\
+    R09 & \gls{llm} limitations: hallucinations, cost or latency & 3 & 4 & 12 & Mitigate: confirm the model to be used early; \gls{rag}, quality tests and \gls{api} budget \\
+    R10 & Delay in prototype development & 3 & 4 & 12 & Mitigate: prototype for process A first; simulate integrations when needed \\
+    R11 & Work overload and overlapping deadlines & 4 & 3 & 12 & Mitigate: fixed work blocks and an internal draft before each submission \\
+    R12 & Conflict of interest biases the evaluation & 2 & 4 & 8 & Mitigate: conflict of interest declaration; evaluation protocol fixed before the trials \\
+    R13 & Non-compliance with the \gls{rgpd} for participants' data & 2 & 4 & 8 & Avoid: consent, minimisation and pseudonymisation; institutional storage \\
+    R14 & Literature outdated at final submission & 4 & 2 & 8 & Mitigate: repeat the searches two months before the dissertation submission \\
+    R15 & Opportunity: VirtualCare adopts the prototype & 3 & 3 & 9 & Exploit: align the guidelines (O7) with the company's needs \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Os riscos mais críticos têm criticidade 12 e concentram-se em três áreas: o volume da revisão (R03), a disponibilidade da equipa (R06) e o desenvolvimento do protótipo (R09 a R11). Dois riscos já foram encerrados e um ocorreu. O R02 concretizou-se em parte: o Web of Science foi pesquisado pela VPN do ISEP, mas o Scopus continuou sem acesso e foi retirado das fontes, o que foi registado como desvio ao protocolo e é discutido como limitação no Capítulo~\ref{chap:estado_arte}.
+The most critical risks have a criticality of 12 and are concentrated in three areas: the review workload (R03), team availability (R06) and prototype development (R09 to R11). Two risks have already been closed and one has occurred. R02 partly materialised: Web of Science was searched through the ISEP VPN, but Scopus remained inaccessible and was removed from the sources, which was recorded as a deviation from the protocol and is discussed as a limitation in Chapter~\ref{chap:estado_arte}.
 
 %----------------------------------------------------------------------------------------
-\section{Considerações Éticas e Profissionais}
+\section{Ethical and Professional Considerations}
 \label{sec:etica}
 %----------------------------------------------------------------------------------------
 
-Este trabalho segue o Código Europeu de Conduta para a Integridade na Investigação \parencite{allea2023european}, o Código de Ética e Conduta Profissional da ACM \parencite{acm2018code} e o Código de Boas Práticas e Conduta do P.PORTO \parencite{pporto2020codigo}. Esta secção identifica as questões éticas que o projeto levanta e as decisões que delas resultam.
+This work follows the European Code of Conduct for Research Integrity \parencite{allea2023european}, the ACM Code of Ethics and Professional Conduct \parencite{acm2018code} and the Code of Good Practice and Conduct of P.PORTO \parencite{pporto2020codigo}. This section identifies the ethical issues the project raises and the decisions that follow from them.
 
-\subsection*{Participantes e comissão de ética}
+\subsection*{Participants and ethics committee}
 
-O projeto envolve participação humana em duas fases: as entrevistas à equipa de \gls{id} para o levantamento dos processos e os ensaios de avaliação do protótipo. Os participantes são profissionais adultos, em contexto de trabalho, e não são recolhidos dados de saúde nem outras categorias especiais de dados. A participação é voluntária e precedida de consentimento informado escrito, que explica o que é recolhido, com que finalidade, durante quanto tempo e quem tem acesso. Como o autor vai integrar a mesma equipa, o convite é feito por escrito e a recusa não tem qualquer consequência.
+The project involves human participation in two phases: the interviews with the \gls{id} team for the process analysis and the evaluation trials of the prototype. The participants are adult professionals, in a work context, and no health data or other special categories of data are collected. Participation is voluntary and preceded by written informed consent, which explains what is collected, for what purpose, for how long and who has access. Because the author will join the same team, the invitation is made in writing and declining has no consequences.
 
-O Código do P.PORTO prevê a apreciação por comissão de ética de investigação com participação humana ou com sistemas de operação autónoma baseados em \gls{ai} \parencite{pporto2020codigo}. Em conjunto com a orientação, concluiu-se que não é exigido parecer. O risco para os participantes é mínimo, não são recolhidos dados de saúde e o agente não toma decisões sobre pessoas.
+The P.PORTO Code provides for review by an ethics committee of research involving human participation or autonomous \gls{ai}-based systems \parencite{pporto2020codigo}. Together with the supervisors, it was concluded that no opinion is required. The risk to participants is minimal, no health data are collected and the agent makes no decisions about people.
 
-\subsection*{Proteção de dados e regulação da inteligência artificial}
+\subsection*{Data protection and regulation of artificial intelligence}
 
-O tratamento de dados dos participantes baseia-se no consentimento e segue os princípios do \gls{rgpd} \parencite{rgpd2016}. Recolhe-se apenas o necessário e os dados são pseudonimizados com códigos. São guardados num local de acesso restrito, nunca em contas pessoais nem em ferramentas de \gls{ai} externas, e são eliminados no fim do trabalho. Como participam apenas quatro pessoas, os resultados são apresentados de forma agregada, como médias e intervalos, sem valores individuais, e a análise é descritiva. Os tempos e o registo de auditoria medem o sistema e não o desempenho individual. Ficou acordado com a empresa que não são usados para avaliar trabalhadores.
+The processing of participants' data is based on consent and follows the principles of the \gls{rgpd} \parencite{rgpd2016}. Only what is necessary is collected and the data are pseudonymised with codes. They are stored in a restricted-access location, never in personal accounts or in external \gls{ai} tools, and are deleted at the end of the work. Since only four people take part, the results are presented in aggregate form, as means and intervals, without individual values, and the analysis focuses on estimating the effect, with confidence intervals, rather than on generalising it. The times and the audit log measure the system and not individual performance. It was agreed with the company that they are not used to assess employees.
 
-Os documentos internos usados pelo agente podem conter dados pessoais de terceiros ou informação confidencial. Por isso, o agente acede apenas aos documentos necessários a cada processo. O desenvolvimento e os ensaios usam documentos anonimizados ou sintéticos sempre que necessário. A empresa não impõe restrições quanto aos modelos ou fornecedores. Ainda assim, se o \gls{llm} for acedido através de um fornecedor externo, é escolhido um fornecedor com acordo de tratamento de dados, de preferência com alojamento na União Europeia, e o tratamento é validado com o departamento jurídico da empresa.
+The internal documents used by the agent may contain personal data of third parties or confidential information. For this reason, the agent only accesses the documents needed for each process. Development and trials use anonymised or synthetic documents whenever necessary. The company imposes no restrictions on models or providers. Even so, if the \gls{llm} is accessed through an external provider, a provider with a data processing agreement is chosen, preferably with hosting in the European Union, and the processing is validated with the company's legal department.
 
-Quanto ao \textit{AI Act} \parencite{aiact2024}, um agente que automatiza processos internos de documentação de \gls{id} não parece enquadrar-se nas categorias de risco elevado, como se discute na Secção~\ref{sec:fundamentos_regulacao}. Ainda assim, o trabalho adota voluntariamente os requisitos de registo e de supervisão humana previstos para esses sistemas.
+As for the AI Act \parencite{aiact2024}, an agent that automates internal \gls{id} documentation processes does not appear to fall into the high-risk categories, as discussed in Section~\ref{sec:fundamentos_regulacao}. Even so, the work voluntarily adopts the logging and human oversight requirements set for those systems.
 
-\subsection*{Conflito de interesses e contexto empresarial}
+\subsection*{Conflict of interest and business context}
 
-O autor declara um conflito de interesses potencial. O protótipo é desenvolvido para a VirtualCare, onde o autor irá realizar um estágio no âmbito da Dissertação, com a possibilidade de vir a ser remunerado no final do estágio. Além disso, colaboradores da empresa participam na avaliação do protótipo. Para reduzir o risco de enviesamento, as metas e as métricas são fixadas antes dos ensaios e o protótipo é comparado com o processo manual e entre várias configurações. Os resultados são reportados independentemente de serem favoráveis, e a orientação académica é assegurada por docentes do ISEP.
+The author declares a potential conflict of interest. The prototype is developed for VirtualCare, where the author will carry out an internship as part of the Dissertation, with the possibility of being paid at the end of the internship. In addition, company employees take part in the evaluation of the prototype. To reduce the risk of bias, the targets and metrics are fixed before the trials and the prototype is compared with the manual process and across several configurations. The results are reported whether or not they are favourable, and academic supervision is provided by ISEP faculty.
 
-O estágio é enquadrado por um protocolo entre o ISEP, a VirtualCare e o autor, que integra um acordo de confidencialidade e proteção de dados pessoais. Nos termos desse acordo, a informação que a empresa identifique como confidencial não é divulgada durante o estágio nem nos três anos seguintes, e a inclusão de informação da empresa em textos destinados a divulgação pública requer autorização prévia, pedida através dos supervisores. O protocolo não trata a propriedade intelectual. Por isso, ficou acordado por escrito com a empresa que a propriedade do código e dos resultados do protótipo pertence à VirtualCare.
+The internship is framed by an agreement between ISEP, VirtualCare and the author, which includes a confidentiality and personal data protection agreement. Under that agreement, information that the company identifies as confidential is not disclosed during the internship or in the following three years, and the inclusion of company information in texts intended for public dissemination requires prior authorisation, requested through the supervisors. The agreement does not cover intellectual property. For this reason, it was agreed in writing with the company that ownership of the prototype's code and results belongs to VirtualCare.
 % Atualizar se a empresa preferir formalizar a propriedade intelectual numa adenda ao protocolo
 % (pergunta no email de 2026-12-28, Etica/emails/email_virtualcare_revisao.md).
-A dissertação não é confidencial. Podem ser publicados os nomes dos processos e as métricas obtidas, mas não exemplos de documentos internos, que são substituídos por exemplos sintéticos. A empresa revê o texto antes de cada entrega, apenas para verificar se contém informação confidencial.
+The dissertation is not confidential. The names of the processes and the metrics obtained may be published, but not examples of internal documents, which are replaced by synthetic examples. The company reviews the text before each submission, only to check whether it contains confidential information.
 
-\subsection*{Riscos do sistema e responsabilidade social}
+\subsection*{System risks and social responsibility}
 
-Um agente com capacidade de agir em sistemas reais pode causar dano por erro, por alucinação ou por manipulação através de instruções escondidas nos documentos que processa. O modelo de autonomia responde diretamente a este risco, em linha com os princípios de evitar o dano e de avaliar os riscos de forma abrangente \parencite{acm2018code}. As ações irreversíveis nunca são executadas sem aprovação humana, as ações proibidas são excluídas do conjunto de ferramentas do agente e todas as ações ficam registadas. Os testes iniciais decorrem num ambiente isolado, antes de qualquer ligação a sistemas reais.
+An agent able to act on real systems can cause harm through error, hallucination or manipulation by instructions hidden in the documents it processes. The autonomy model responds directly to this risk, in line with the principles of avoiding harm and of conducting thorough risk assessments \parencite{acm2018code}. Irreversible actions are never executed without human approval, prohibited actions are excluded from the agent's toolset and all actions are logged. Initial tests take place in an isolated environment, before any connection to real systems.
 
-\subsection*{Competências profissionais}
+\subsection*{Professional skills}
 
-O projeto exige competências em engenharia de software, em \glspl{llm} e agentes, em avaliação com utilizadores e em proteção de dados. As primeiras foram adquiridas no mestrado e em experiência profissional anterior. As restantes são consolidadas através da revisão da literatura, de prototipagem incremental, do uso de instrumentos de avaliação validados, como o \gls{sus}, e da validação do tratamento de dados com a empresa e a orientação. O plano de desenvolvimento de competências transversais é apresentado na Secção~\ref{sec:planeamento_monitorizacao}.
+The project requires skills in software engineering, in \glspl{llm} and agents, in evaluation with users and in data protection. The first were acquired in the master's programme and in previous professional experience. The others are consolidated through the literature review, incremental prototyping, the use of validated evaluation instruments such as the \gls{sus}, and the validation of data processing with the company and the supervisors. The development plan for transferable skills is presented in Section~\ref{sec:planeamento_monitorizacao}.
 
 %----------------------------------------------------------------------------------------
-\section{Utilização de Conteúdo Gerado por IA}
+\section{Use of AI-Generated Content}
 \label{sec:uso_ia}
 %----------------------------------------------------------------------------------------
 
 % [confirmar] Rever com o que foi efetivamente usado: que partes do texto foram rascunhadas
 % com o Claude e depois reescritas. Não é preciso declarar o uso só para revisão linguística.
-Durante a preparação deste trabalho foi usado o Claude (Anthropic), através da ferramenta Claude Code, nas seguintes tarefas:
+Claude (Anthropic) was used, through the Claude Code tool, in the following tasks during the preparation of this work:
 \begin{itemize}
-  \item organização do material da unidade curricular e dos prazos;
-  \item elaboração de rascunhos do protocolo da revisão sistemática, das folhas de registo da revisão, da análise ética e do modelo de consentimento informado;
-  \item execução assistida das pesquisas no IEEE Xplore e na ACM Digital Library, a partir das \textit{strings} definidas no protocolo, e junção das exportações;
-  \item desenvolvimento de uma ferramenta local de apoio à triagem, que apresenta os registos e grava as decisões tomadas pelo autor;
-  \item elaboração de um primeiro rascunho do \textit{Extended Abstract} e de partes do texto deste documento, incluindo as secções de planeamento e de ética, posteriormente revistos pelo autor;
-  \item sugestão de \textit{benchmarks} públicos para validação complementar.
+  \item organising the course material and deadlines;
+  \item drafting the systematic review protocol, the review recording sheets, the ethical analysis and the informed consent template;
+  \item assisted execution of the searches in IEEE Xplore and the ACM Digital Library, using the strings defined in the protocol, and merging of the exports;
+  \item developing a local screening support tool, which presents the records and saves the decisions made by the author;
+  \item translating the Extended Abstract and this document from Portuguese into English, with the translation revised by the author;
+  \item suggesting public benchmarks for complementary validation.
 \end{itemize}
-A \gls{ai} generativa não foi usada para decidir a inclusão de estudos na revisão sistemática nem para extrair dados dos estudos. Nenhum dado da empresa ou dos participantes foi enviado a ferramentas de \gls{ai} externas. Todo o conteúdo foi revisto pelo autor, que assume a responsabilidade pelo trabalho submetido.
+Generative \gls{ai} was not used to decide which studies to include in the systematic review or to extract data from the studies. No company or participant data were sent to external \gls{ai} tools. All content was revised by the author, who takes responsibility for the submitted work.
 
 %----------------------------------------------------------------------------------------
-\section{Levantamento de Processos na VirtualCare}
+\section{Process Analysis at VirtualCare}
 \label{sec:metodologia_levantamento}
 % TODO: resultados do levantamento
 
-\section{Requisitos}
+\section{Requirements}
 \label{sec:metodologia_requisitos}
 % TODO: requisitos identificados
 
-\section{Seleção dos Processos}
+\section{Process Selection}
 \label{sec:metodologia_selecao}
 % TODO: critérios e processos selecionados

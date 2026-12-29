@@ -1,0 +1,128 @@
+% Diagrama de Gantt do projeto (Secção 4.2.3). Uma linha por elemento da WBS (Tabela tab:wbs).
+% Escala: 1 dia por unidade, de 12 out 2026 a 30 jul 2027.
+% progress = progresso a 28 dez 2026, pelos critérios do dicionário da WBS.
+% [confirmar] As datas do 2.º semestre são estimativas: ajustar ao calendário de DIMEI e à data de início do estágio.
+\begin{figure}[p]
+  \centering
+  \begin{ganttchart}[
+      time slot format=isodate,
+      x unit=0.032cm,
+      y unit title=0.42cm,
+      y unit chart=0.43cm,
+      vgrid=false,
+      hgrid=false,
+      title/.append style={draw=black!40, fill=black!6},
+      title label font=\scriptsize,
+      title height=0.85,
+      bar label font=\scriptsize,
+      group label font=\scriptsize\bfseries,
+      milestone label font=\scriptsize,
+      bar height=0.55,
+      bar top shift=0.225,
+      bar/.append style={draw=black!70, fill=black!55},
+      bar incomplete/.append style={draw=black!70, fill=black!10},
+      progress label text={},
+      group/.append style={draw=black, fill=black},
+      group height=0.28,
+      group top shift=0.36,
+      group peaks height=0.14,
+      group peaks width=3,
+      milestone/.append style={draw=black, fill=white},
+      milestone height=0.6,
+      milestone top shift=0.2,
+      milestone left shift=-3,
+      milestone right shift=3,
+      link/.style={-{Latex[length=1.2mm]}, draw=black!75, line width=0.4pt},
+      vrule/.style={draw=black!18, line width=0.3pt},
+      vrule label font=\tiny,
+      today=2026-12-28,
+      today rule/.style={draw=red!70!black, dashed, line width=0.6pt},
+      today label={28 Dec},
+      today label font=\scriptsize\color{red!70!black},
+      today label node/.append style={anchor=north, yshift=-1pt},
+    ]{2026-10-12}{2027-07-30}
+    \gantttitle{2026}{81} \gantttitle{2027}{212} \\
+    \gantttitle{Oct}{20} \gantttitle{Nov}{30} \gantttitle{Dec}{31}
+    \gantttitle{Jan}{31} \gantttitle{Feb}{28} \gantttitle{Mar}{31} \gantttitle{Apr}{30}
+    \gantttitle{May}{31} \gantttitle{Jun}{30} \gantttitle{Jul}{30} \\
+    %
+    \ganttgroup{1.1 Project management}{2026-10-12}{2027-07-30} \\
+    \ganttbar[progress=50]{1.1.1 \textit{Project Charter}}{2026-10-12}{2026-11-06}
+      \ganttmilestone{}{2026-10-14} \\
+    \ganttbar[progress=80]{1.1.2 WBS and schedule}{2026-11-23}{2026-12-30} \\
+    \ganttbar[progress=50]{1.1.3 Risk register}{2026-11-23}{2026-12-04} \\
+    \ganttbar[progress=today]{1.1.4 Monitoring and control}{2026-10-12}{2027-07-30} \\
+    \ganttbar[progress=60]{1.1.5 Skills development plan}{2026-11-26}{2027-01-09} \\
+    %
+    \ganttgroup{1.2 Literature review}{2026-11-23}{2027-01-05} \\
+    \ganttbar[progress=100]{1.2.1 Protocol}{2026-11-23}{2026-12-10}
+      \ganttmilestone{}{2026-12-10} \\
+    \ganttbar[progress=55, name=pesq]{1.2.2 Search and screening}{2026-12-02}{2026-12-31} \\
+    \ganttbar[progress=0, name=qual]{1.2.3 Quality and extraction}{2027-01-01}{2027-01-03} \\
+    \ganttbar[progress=30, name=sint]{1.2.4 Synthesis (Ch.~3)}{2026-12-07}{2027-01-05} \\
+    %
+    \ganttgroup{1.3 Problem and objectives}{2026-11-30}{2027-03-12} \\
+    \ganttbar[progress=25, name=etica]{1.3.1 Ethics and agreements}{2026-11-30}{2027-01-29} \\
+    \ganttbar[progress=0, name=lev]{1.3.2 Process analysis}{2027-02-01}{2027-02-19} \\
+    \ganttbar[progress=0, name=sel]{1.3.3 Process selection (O1)}{2027-02-22}{2027-03-05} \\
+    \ganttbar[progress=0, name=req]{1.3.4 Requirements and targets}{2027-03-01}{2027-03-12}
+      \ganttmilestone{}{2027-03-12} \\
+    %
+    \ganttgroup{1.4 Design}{2027-03-08}{2027-04-23} \\
+    \ganttbar[progress=0, name=mod]{1.4.1 Autonomy model (O2)}{2027-03-08}{2027-03-26} \\
+    \ganttbar[progress=0, name=arq]{1.4.2 Agent architecture}{2027-03-15}{2027-04-02} \\
+    \ganttbar[progress=0, name=pav]{1.4.3 Evaluation protocol}{2027-03-29}{2027-04-23}
+      \ganttmilestone{}{2027-04-23} \\
+    %
+    \ganttgroup{1.5 Development and demonstration}{2027-04-05}{2027-06-04} \\
+    \ganttbar[progress=0, name=pa]{1.5.1 Prototype for process A}{2027-04-05}{2027-04-30} \\
+    \ganttbar[progress=0, name=pb]{1.5.2 Prototype for process B}{2027-05-03}{2027-05-28} \\
+    \ganttbar[progress=0]{1.5.3 Audit and safeguards (O3)}{2027-04-19}{2027-05-28} \\
+    \ganttbar[progress=0]{1.5.4 Comparison configurations}{2027-05-17}{2027-05-28} \\
+    \ganttbar[progress=0, name=demo]{1.5.5 Demonstration with the team}{2027-05-31}{2027-06-04}
+      \ganttmilestone{}{2027-06-04} \\
+    %
+    \ganttgroup{1.6 Evaluation}{2027-05-03}{2027-07-09} \\
+    \ganttbar[progress=0, name=base]{1.6.1 Manual process measurement}{2027-05-03}{2027-05-14} \\
+    \ganttbar[progress=0, name=ens]{1.6.2 Comparative trials}{2027-06-07}{2027-06-25} \\
+    \ganttbar[progress=0]{1.6.3 SUS and usefulness questionnaires}{2027-06-14}{2027-06-25} \\
+    \ganttbar[progress=0, name=anal]{1.6.4 Analysis of results}{2027-06-28}{2027-07-09}
+      \ganttmilestone{}{2027-07-09} \\
+    %
+    \ganttgroup{1.7 Communication}{2026-11-02}{2027-07-30} \\
+    \ganttbar[progress=100]{1.7.1 Extended Abstract}{2026-11-30}{2026-12-16}
+      \ganttmilestone{}{2026-12-16} \\
+    \ganttbar[progress=60, name=doc]{1.7.2 PREPD document}{2026-11-02}{2027-01-06}
+      \ganttmilestone{}{2027-01-06} \\
+    \ganttbar[progress=0]{1.7.3 PREPD defence}{2026-12-28}{2027-01-09} \\
+    \ganttbar[progress=0, name=orient]{1.7.4 Guidelines for the company (O7)}{2027-07-05}{2027-07-16} \\
+    \ganttbar[progress=0, name=diss]{1.7.5 Dissertation}{2027-02-01}{2027-07-16}
+      \ganttmilestone{}{2027-07-16} \\
+    \ganttbar[progress=0, name=def]{1.7.6 Defence}{2027-07-19}{2027-07-30}
+    % Separadores dos meses
+    \ganttvrule{}{2026-10-31}
+    \ganttvrule{}{2026-11-30}
+    \ganttvrule{}{2026-12-31}
+    \ganttvrule{}{2027-01-31}
+    \ganttvrule{}{2027-02-28}
+    \ganttvrule{}{2027-03-31}
+    \ganttvrule{}{2027-04-30}
+    \ganttvrule{}{2027-05-31}
+    \ganttvrule{}{2027-06-30}
+    %
+    \ganttlink{pesq}{qual}
+    \ganttlink{etica}{lev}
+    \ganttlink{lev}{sel}
+    \ganttlink{sel}{mod}
+    \ganttlink{mod}{pav}
+    \ganttlink{arq}{pa}
+    \ganttlink{pa}{pb}
+    \ganttlink{pav}{base}
+    \ganttlink{pb}{demo}
+    \ganttlink{demo}{ens}
+    \ganttlink{ens}{anal}
+    \ganttlink{diss}{def}
+  \end{ganttchart}
+  \caption[Project Gantt chart]{Project Gantt chart, with one WBS element per row. The dark part of each bar is the progress on 28 December 2026, measured by the progress criteria in the WBS dictionary; diamonds are milestones and arrows are finish-to-start dependencies. The second-semester dates are estimates.}
+  \label{fig:gantt}
+\end{figure}

@@ -1,66 +1,66 @@
 % Capítulo 2
-\chapter{Fundamentos Teóricos}
+\chapter{Theoretical Background}
 \label{chap:fundamentos}
 
-Este trabalho situa-se na interseção de três áreas: os modelos de linguagem de grande dimensão e os agentes construídos sobre eles, a interação humano-automação e a governação de sistemas de \gls{ai} em contextos regulados. Antes de rever a literatura (Capítulo~\ref{chap:estado_arte}) ou de descrever a solução proposta (Capítulo~\ref{chap:concecao}), é necessário fixar o vocabulário e os conceitos de base sobre os quais as decisões de conceção vão assentar.
+This work lies at the intersection of three areas: large language models and the agents built on them, human-automation interaction, and the governance of \gls{ai} systems in regulated settings. Before reviewing the literature (Chapter~\ref{chap:estado_arte}) or describing the proposed solution (Chapter~\ref{chap:concecao}), it is necessary to establish the vocabulary and the basic concepts on which the design decisions will rest.
 
-O capítulo segue uma progressão deliberada. Começa pelos \glspl{llm} enquanto tecnologia de base (Secção~\ref{sec:fundamentos_llm}) e pela forma como são transformados em agentes capazes de usar ferramentas (Secção~\ref{sec:fundamentos_agentes}) e de consultar conhecimento externo (Secção~\ref{sec:fundamentos_rag}). Passa depois ao problema central desta dissertação, o de decidir quanta autonomia conceder a esses agentes e como manter o humano no controlo (Secção~\ref{sec:fundamentos_autonomia}), e aos riscos que tornam essa decisão necessária (Secção~\ref{sec:fundamentos_riscos}). As secções seguintes tratam dos mecanismos que tornam a supervisão verificável, isto é, a rastreabilidade (Secção~\ref{sec:fundamentos_rastreabilidade}) e a avaliação (Secção~\ref{sec:fundamentos_avaliacao}), e do enquadramento regulatório europeu (Secção~\ref{sec:fundamentos_regulacao}). O capítulo termina com uma síntese que traduz estes conceitos em implicações para a solução (Secção~\ref{sec:fundamentos_sintese}).
+The chapter follows a deliberate progression. It begins with \glspl{llm} as the underlying technology (Section~\ref{sec:fundamentos_llm}) and with how they are turned into agents capable of using tools (Section~\ref{sec:fundamentos_agentes}) and of consulting external knowledge (Section~\ref{sec:fundamentos_rag}). It then moves on to the central problem of this dissertation, deciding how much autonomy to grant these agents and how to keep the human in control (Section~\ref{sec:fundamentos_autonomia}), and to the risks that make this decision necessary (Section~\ref{sec:fundamentos_riscos}). The following sections cover the mechanisms that make oversight verifiable, namely traceability (Section~\ref{sec:fundamentos_rastreabilidade}) and evaluation (Section~\ref{sec:fundamentos_avaliacao}), and the European regulatory framework (Section~\ref{sec:fundamentos_regulacao}). The chapter ends with a synthesis that translates these concepts into implications for the solution (Section~\ref{sec:fundamentos_sintese}).
 
 %----------------------------------------------------------------------------------------
-\section{Modelos de Linguagem de Grande Dimensão}
+\section{Large Language Models}
 \label{sec:fundamentos_llm}
 %----------------------------------------------------------------------------------------
 
-Um modelo de linguagem é um modelo probabilístico que atribui uma probabilidade a sequências de \textit{tokens} (unidades de texto, tipicamente palavras ou fragmentos de palavras). Os modelos atuais são \textit{autorregressivos}: decompõem a probabilidade de uma sequência $x = (x_1, \dots, x_T)$ no produto das probabilidades de cada \textit{token} condicionado aos anteriores,
+A language model is a probabilistic model that assigns a probability to sequences of tokens (units of text, typically words or word fragments). Current models are \textit{autoregressive}: they decompose the probability of a sequence $x = (x_1, \dots, x_T)$ into the product of the probabilities of each token conditioned on the previous ones,
 \begin{equation}
   P_\theta(x) = \prod_{t=1}^{T} P_\theta(x_t \mid x_{<t}),
   \label{eq:lm_autoregressivo}
 \end{equation}
-em que $\theta$ representa os parâmetros do modelo. Gerar texto consiste em amostrar repetidamente o \textit{token} seguinte a partir desta distribuição e acrescentá-lo à sequência \parencite{zhao2023survey}.
+where $\theta$ represents the model parameters. Generating text consists of repeatedly sampling the next token from this distribution and appending it to the sequence \parencite{zhao2023survey}.
 
-\subsection*{Arquitetura \textit{Transformer}}
+\subsection*{The Transformer architecture}
 
-A arquitetura que viabilizou os \glspl{llm} é o \textit{Transformer} \parencite{vaswani2017attention}. O seu elemento central é o mecanismo de \textit{autoatenção} (\textit{self-attention}), que permite a cada posição da sequência ponderar a relevância de todas as outras. Cada \textit{token} é projetado em três vetores, consulta ($Q$), chave ($K$) e valor ($V$), e a atenção é calculada como
+The architecture that made \glspl{llm} possible is the Transformer \parencite{vaswani2017attention}. Its central element is the \textit{self-attention} mechanism, which allows each position in the sequence to weigh the relevance of all the others. Each token is projected into three vectors, query ($Q$), key ($K$) and value ($V$), and attention is computed as
 \begin{equation}
   \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V,
   \label{eq:atencao}
 \end{equation}
-em que $d_k$ é a dimensão das chaves. Ao contrário das redes recorrentes, esta operação é paralelizável ao longo da sequência, o que tornou possível treinar modelos com milhares de milhões de parâmetros sobre corpora de dimensão muito elevada.
+where $d_k$ is the dimension of the keys. Unlike recurrent networks, this operation can be parallelised across the sequence, which made it possible to train models with billions of parameters on very large corpora.
 
-\subsection*{Pré-treino, ajuste por instruções e alinhamento}
+\subsection*{Pre-training, instruction tuning and alignment}
 
-O desenvolvimento de um \gls{llm} decorre tipicamente em fases. No \textit{pré-treino}, o modelo aprende a prever o \textit{token} seguinte (Equação~\ref{eq:lm_autoregressivo}) sobre grandes volumes de texto não anotado, adquirindo conhecimento linguístico e factual de forma implícita nos seus parâmetros. \textcite{brown2020language} mostraram que, a partir de certa escala, estes modelos conseguem executar tarefas novas apenas a partir de instruções e de alguns exemplos incluídos no próprio \textit{prompt} (\textit{in-context learning}), sem atualização de parâmetros. Por serem treinados de forma genérica e depois adaptados a múltiplas tarefas, estes modelos são também designados por \textit{modelos de fundação} \parencite{bommasani2021opportunities}.
+The development of an \gls{llm} typically proceeds in phases. In \textit{pre-training}, the model learns to predict the next token (Equation~\ref{eq:lm_autoregressivo}) over large volumes of unlabelled text, implicitly acquiring linguistic and factual knowledge in its parameters. \textcite{brown2020language} showed that, beyond a certain scale, these models can perform new tasks from instructions and a few examples included in the prompt itself (\textit{in-context learning}), without updating their parameters. Because they are trained generically and then adapted to many tasks, these models are also called \textit{foundation models} \parencite{bommasani2021opportunities}.
 
-Um modelo apenas pré-treinado continua texto, mas não segue instruções de forma fiável. O \textit{ajuste por instruções} e a aprendizagem por reforço a partir de feedback humano (\gls{rlhf}) resolvem este problema: o modelo é afinado com exemplos de instruções e respostas desejadas e, depois, otimizado contra um modelo de recompensa treinado com preferências humanas \parencite{ouyang2022training}. É esta fase que produz os assistentes conversacionais atualmente disponíveis. Técnicas de \textit{prompting} como a cadeia de raciocínio (\gls{cot}), em que o modelo é induzido a explicitar passos intermédios antes da resposta final, melhoram o desempenho em tarefas que exigem raciocínio em vários passos \parencite{wei2022chain}.
+A model that has only been pre-trained continues text, but does not follow instructions reliably. \textit{Instruction tuning} and reinforcement learning from human feedback (\gls{rlhf}) solve this problem: the model is fine-tuned with examples of instructions and desired answers and then optimised against a reward model trained on human preferences \parencite{ouyang2022training}. It is this phase that produces the conversational assistants available today. Prompting techniques such as chain-of-thought (\gls{cot}), in which the model is led to make intermediate steps explicit before the final answer, improve performance on tasks that require multi-step reasoning \parencite{wei2022chain}.
 
-\subsection*{Limitações relevantes para este trabalho}
+\subsection*{Limitations relevant to this work}
 
-Quatro limitações dos \glspl{llm} condicionam diretamente a conceção de sistemas que os utilizem para automatizar processos:
+Four limitations of \glspl{llm} directly constrain the design of systems that use them to automate processes:
 \begin{itemize}
-  \item \textbf{Conhecimento paramétrico estático.} O conhecimento do modelo fica fixado na data de recolha dos dados de treino e não inclui informação interna de uma organização, como os seus projetos, modelos de documentos ou procedimentos. Este é o principal argumento para a recuperação de informação externa (Secção~\ref{sec:fundamentos_rag}).
-  \item \textbf{Janela de contexto finita.} O modelo só considera um número limitado de \textit{tokens} por pedido. Mesmo quando a janela é grande, a informação colocada no meio de contextos longos é usada de forma menos fiável do que a colocada no início ou no fim \parencite{liu2024lost}, pelo que não basta incluir \enquote{todos os documentos} no \textit{prompt}.
-  \item \textbf{Não determinismo.} A geração por amostragem faz com que o mesmo pedido possa produzir respostas diferentes. Isto dificulta a reprodutibilidade e reforça a necessidade de registar o que foi efetivamente gerado (Secção~\ref{sec:fundamentos_rastreabilidade}).
-  \item \textbf{Alucinação.} O modelo pode produzir conteúdo fluente mas factualmente incorreto ou não suportado pelas fontes. Este risco é tratado em detalhe na Secção~\ref{sec:fundamentos_riscos}.
+  \item \textbf{Static parametric knowledge.} The model's knowledge is fixed at the date the training data was collected and does not include an organisation's internal information, such as its projects, document templates or procedures. This is the main argument for retrieving external information (Section~\ref{sec:fundamentos_rag}).
+  \item \textbf{Finite context window.} The model only considers a limited number of tokens per request. Even when the window is large, information placed in the middle of long contexts is used less reliably than information placed at the beginning or end \parencite{liu2024lost}, so it is not enough to include \enquote{all the documents} in the prompt.
+  \item \textbf{Non-determinism.} Sampling-based generation means that the same request can produce different answers. This hinders reproducibility and reinforces the need to log what was actually generated (Section~\ref{sec:fundamentos_rastreabilidade}).
+  \item \textbf{Hallucination.} The model can produce content that is fluent but factually incorrect or not supported by the sources. This risk is discussed in detail in Section~\ref{sec:fundamentos_riscos}.
 \end{itemize}
 
-No domínio da saúde, estas limitações têm um peso particular. \textcite{singhal2023large} mostraram que os \glspl{llm} codificam conhecimento clínico relevante, mas também que as suas respostas ficam aquém das de profissionais em dimensões como a completude e o potencial de dano, e \textcite{thirunavukarasu2023large} sublinham a necessidade de supervisão humana e de validação antes de qualquer utilização com impacto. Embora este trabalho incida sobre processos internos de \gls{id} e não sobre decisões clínicas, a organização em causa opera num setor onde a exatidão e a rastreabilidade da documentação são exigências de base.
+In the health domain, these limitations carry particular weight. \textcite{singhal2023large} showed that \glspl{llm} encode relevant clinical knowledge, but also that their answers fall short of those of professionals in dimensions such as completeness and potential for harm, and \textcite{thirunavukarasu2023large} stress the need for human oversight and validation before any use with real impact. Although this work focuses on internal \gls{id} processes and not on clinical decisions, the organisation concerned operates in a sector where the accuracy and traceability of documentation are basic requirements.
 
 %----------------------------------------------------------------------------------------
-\section{Agentes Baseados em LLM e Uso de Ferramentas}
+\section{LLM-Based Agents and Tool Use}
 \label{sec:fundamentos_agentes}
 %----------------------------------------------------------------------------------------
 
-\subsection*{O conceito de agente}
+\subsection*{The concept of an agent}
 
-Em \gls{ai}, um agente é uma entidade que perceciona o seu ambiente e atua sobre ele \parencite{russell2021artificial}. \textcite{wooldridge1995intelligent} caracterizam os agentes inteligentes por quatro propriedades: \textit{autonomia} (operam sem intervenção direta a cada passo), \textit{reatividade} (respondem a alterações do ambiente), \textit{proatividade} (tomam a iniciativa para atingir objetivos) e \textit{capacidade social} (interagem com outros agentes ou com humanos). A primeira destas propriedades é precisamente a que esta dissertação procura graduar: não se trata de saber se o agente é autónomo, mas em que ações e em que medida o deve ser.
+In \gls{ai}, an agent is an entity that perceives its environment and acts upon it \parencite{russell2021artificial}. \textcite{wooldridge1995intelligent} characterise intelligent agents by four properties: \textit{autonomy} (they operate without direct intervention at every step), \textit{reactivity} (they respond to changes in the environment), \textit{proactiveness} (they take the initiative to achieve goals) and \textit{social ability} (they interact with other agents or with humans). The first of these properties is precisely the one this dissertation seeks to grade: the question is not whether the agent is autonomous, but in which actions and to what extent it should be.
 
-\subsection*{Arquitetura de um agente baseado em LLM}
+\subsection*{Architecture of an LLM-based agent}
 
-Um agente baseado em \gls{llm} usa o modelo de linguagem como componente de decisão, ao qual se acrescentam capacidades que o modelo isolado não tem. Na revisão de \textcite{wang2024survey}, estas capacidades organizam-se em quatro módulos: \textit{perfil} (o papel e as instruções que definem o comportamento do agente), \textit{memória} (informação mantida entre passos ou entre sessões), \textit{planeamento} (decomposição de um objetivo em subtarefas) e \textit{ação} (a interface através da qual o agente produz efeitos no ambiente). \textcite{sumers2024cognitive} propõem uma estrutura semelhante, distinguindo memória de trabalho (o contexto atual), memória episódica (experiências anteriores), memória semântica (conhecimento sobre o mundo ou o domínio) e memória procedimental (o próprio código e \textit{prompts} do agente). Revisões mais amplas descrevem a mesma decomposição em termos de cérebro, perceção e ação \parencite{xi2023rise}.
+An \gls{llm}-based agent uses the language model as its decision component, to which capabilities that the model alone lacks are added. In the survey by \textcite{wang2024survey}, these capabilities are organised into four modules: \textit{profile} (the role and instructions that define the agent's behaviour), \textit{memory} (information kept between steps or sessions), \textit{planning} (decomposition of a goal into subtasks) and \textit{action} (the interface through which the agent produces effects in the environment). \textcite{sumers2024cognitive} propose a similar structure, distinguishing working memory (the current context), episodic memory (previous experiences), semantic memory (knowledge about the world or domain) and procedural memory (the agent's own code and prompts). Broader surveys describe the same decomposition in terms of brain, perception and action \parencite{xi2023rise}.
 
-\subsection*{Raciocinar e agir: o ciclo ReAct}
+\subsection*{Reasoning and acting: the ReAct loop}
 
-O padrão mais difundido para agentes baseados em \gls{llm} é o ReAct \parencite{yao2023react}, que intercala raciocínio e ação num ciclo. Em cada iteração, o modelo produz um \textit{pensamento} (raciocínio em linguagem natural sobre o estado da tarefa), escolhe uma \textit{ação} (tipicamente a invocação de uma ferramenta com determinados argumentos) e recebe uma \textit{observação} (o resultado dessa ação), que é acrescentada ao contexto antes da iteração seguinte. O ciclo termina quando o modelo considera o objetivo atingido. \textcite{yao2023react} mostraram que esta combinação reduz a propagação de erros face ao raciocínio isolado, porque as observações permitem corrigir hipóteses incorretas. Extensões como o Reflexion acrescentam um passo de autoavaliação em linguagem natural, que o agente usa para melhorar tentativas seguintes \parencite{shinn2023reflexion}.
+The most widespread pattern for \gls{llm}-based agents is ReAct \parencite{yao2023react}, which interleaves reasoning and action in a loop. In each iteration, the model produces a \textit{thought} (natural language reasoning about the state of the task), chooses an \textit{action} (typically calling a tool with certain arguments) and receives an \textit{observation} (the result of that action), which is added to the context before the next iteration. The loop ends when the model considers the goal achieved. \textcite{yao2023react} showed that this combination reduces error propagation compared with reasoning alone, because observations make it possible to correct wrong hypotheses. Extensions such as Reflexion add a natural language self-evaluation step, which the agent uses to improve subsequent attempts \parencite{shinn2023reflexion}.
 
 \begin{figure}[htbp]
   \centering
@@ -70,73 +70,73 @@ O padrão mais difundido para agentes baseados em \gls{llm} é o ReAct \parencit
       ctl/.style={draw, rounded corners, dashed, align=center, minimum height=10mm, text width=34mm, font=\small},
       arr/.style={-{Stealth[length=2.5mm]}, thick}
     ]
-    \node[box] (obj) {Objetivo\\(pedido do utilizador)};
-    \node[box, right=of obj] (llm) {\gls{llm}\\pensamento $\rightarrow$ ação};
-    \node[ctl, below=of llm] (run) {Ambiente de execução\\(validação, política de autonomia, registo)};
-    \node[box, right=of run] (tool) {Ferramentas\\(APIs, ficheiros, pesquisa)};
-    \node[box, left=of run] (human) {Humano\\(aprovar / rejeitar)};
+    \node[box] (obj) {Goal\\(user request)};
+    \node[box, right=of obj] (llm) {\gls{llm}\\thought $\rightarrow$ action};
+    \node[ctl, below=of llm] (run) {Runtime environment\\(validation, autonomy policy, logging)};
+    \node[box, right=of run] (tool) {Tools\\(APIs, files, search)};
+    \node[box, left=of run] (human) {Human\\(approve / reject)};
 
     \draw[arr] (obj) -- (llm);
-    \draw[arr] (llm) -- node[right, font=\footnotesize]{pedido de ação} (run);
-    \draw[arr] (run) -- node[above, font=\footnotesize]{executa} (tool);
-    \draw[arr] (tool.north) |- node[pos=0.25, right, font=\footnotesize]{observação} (llm.east);
-    \draw[arr, dashed] (run.west) -- node[above, yshift=1mm, font=\footnotesize]{se exigido} (human.east);
-    \draw[arr, dashed] (human.south) -- ++(0,-6mm) -| node[pos=0.25, below, font=\footnotesize]{decisão} (run.south);
+    \draw[arr] (llm) -- node[right, font=\footnotesize]{action request} (run);
+    \draw[arr] (run) -- node[above, font=\footnotesize]{executes} (tool);
+    \draw[arr] (tool.north) |- node[pos=0.25, right, font=\footnotesize]{observation} (llm.east);
+    \draw[arr, dashed] (run.west) -- node[above, yshift=1mm, font=\footnotesize]{if required} (human.east);
+    \draw[arr, dashed] (human.south) -- ++(0,-6mm) -| node[pos=0.25, below, font=\footnotesize]{decision} (run.south);
   \end{tikzpicture}
-  \caption[Ciclo de um agente baseado em LLM com ponto de controlo]{Ciclo de um agente baseado em \gls{llm} (adaptado de \textcite{yao2023react}). O modelo apenas \emph{propõe} ações; é o ambiente de execução que as valida, as encaminha para aprovação humana quando necessário e as regista.}
+  \caption[Loop of an LLM-based agent with a control point]{Loop of an \gls{llm}-based agent (adapted from \textcite{yao2023react}). The model only \emph{proposes} actions; the runtime environment validates them, routes them to human approval when needed and logs them.}
   \label{fig:ciclo_agente}
 \end{figure}
 
-\subsection*{Uso de ferramentas}
+\subsection*{Tool use}
 
-Um modelo de linguagem, por si só, apenas produz texto. O que lhe permite atuar sobre sistemas externos é o \textit{uso de ferramentas}: o modelo gera um pedido estruturado (por exemplo, um objeto JSON com o nome de uma função e os respetivos argumentos), que é executado por código externo, sendo o resultado devolvido ao modelo como nova entrada. \textcite{schick2023toolformer} mostraram que os modelos podem aprender a decidir quando e como invocar ferramentas como calculadoras, motores de pesquisa ou sistemas de tradução, e \textcite{mialon2023augmented} enquadram esta capacidade, juntamente com o raciocínio e a recuperação de informação, na família mais vasta dos \textit{modelos de linguagem aumentados}.
+A language model on its own only produces text. What allows it to act on external systems is \textit{tool use}: the model generates a structured request (for example, a JSON object with the name of a function and its arguments), which is executed by external code, and the result is returned to the model as new input. \textcite{schick2023toolformer} showed that models can learn to decide when and how to call tools such as calculators, search engines or translation systems, and \textcite{mialon2023augmented} place this capability, together with reasoning and information retrieval, within the broader family of \textit{augmented language models}.
 
-Do ponto de vista desta dissertação, o aspeto mais importante do uso de ferramentas é arquitetural: \emph{o modelo não executa ações diretamente}. Toda a ação passa por um ambiente de execução controlado pelo programador, que pode validar os argumentos, recusar a ação, pedir confirmação a um humano ou registá-la antes de a executar (Figura~\ref{fig:ciclo_agente}). Este ponto de intermediação é o local natural para implementar a supervisão humana e a rastreabilidade discutidas nas secções seguintes. A normalização da forma como as aplicações expõem ferramentas e fontes de dados aos modelos, de que o \gls{mcp} é um exemplo recente \parencite{anthropic2024mcp}, torna este ponto de controlo ainda mais explícito, porque as capacidades disponíveis para o agente passam a ser declaradas de forma uniforme.
+From the point of view of this dissertation, the most important aspect of tool use is architectural: \emph{the model does not execute actions directly}. Every action goes through a runtime environment controlled by the developer, which can validate the arguments, refuse the action, ask a human for confirmation or log it before executing it (Figure~\ref{fig:ciclo_agente}). This intermediation point is the natural place to implement the human oversight and traceability discussed in the following sections. The standardisation of how applications expose tools and data sources to models, of which the \gls{mcp} is a recent example \parencite{anthropic2024mcp}, makes this control point even more explicit, because the capabilities available to the agent are declared in a uniform way.
 
-\subsection*{Fluxos de trabalho e agentes}
+\subsection*{Workflows and agents}
 
-Nem todos os sistemas que combinam \glspl{llm} e ferramentas são agentes no sentido pleno. É útil distinguir entre \textit{fluxos de trabalho} (\textit{workflows}), em que o \gls{llm} e as ferramentas são orquestrados por caminhos de código predefinidos, e \textit{agentes}, em que é o próprio \gls{llm} que decide dinamicamente os passos a dar e as ferramentas a usar \parencite{anthropic2024agents}. Entre os dois extremos existe um espetro de configurações, resumido na Tabela~\ref{tab:espetro_configuracoes}, que troca previsibilidade por flexibilidade. Esta distinção estrutura a comparação experimental prevista nesta dissertação (Capítulo~\ref{chap:avaliacao}), que contrapõe um fluxo fixo com \textit{prompts} a um agente com ferramentas e recuperação de informação, com diferentes níveis de autonomia.
+Not every system that combines \glspl{llm} and tools is an agent in the full sense. It is useful to distinguish between \textit{workflows}, in which the \gls{llm} and the tools are orchestrated through predefined code paths, and \textit{agents}, in which the \gls{llm} itself dynamically decides which steps to take and which tools to use \parencite{anthropic2024agents}. Between these two extremes lies a spectrum of configurations, summarised in Table~\ref{tab:espetro_configuracoes}, that trades predictability for flexibility. This distinction structures the experimental comparison planned in this dissertation (Chapter~\ref{chap:avaliacao}), which contrasts a fixed prompt-based workflow with an agent with tools and information retrieval, at different levels of autonomy.
 
 \begin{table}[htbp]
   \centering
-  \caption{Espetro de configurações de sistemas baseados em LLM}
+  \caption{Spectrum of configurations of LLM-based systems}
   \label{tab:espetro_configuracoes}
   \small
   \begin{tabularx}{\textwidth}{@{}p{3.2cm}XXX@{}}
     \toprule
-    \textbf{Configuração} & \textbf{Quem decide o passo seguinte} & \textbf{Vantagens} & \textbf{Riscos} \\
+    \textbf{Configuration} & \textbf{Who decides the next step} & \textbf{Advantages} & \textbf{Risks} \\
     \midrule
-    Chamada única ao \gls{llm} & Ninguém: um pedido, uma resposta & Simples, barato, fácil de avaliar & Sem acesso a dados internos; sem ação \\
-    Fluxo fixo com \textit{prompts} & O programador, em código & Previsível, testável, auditável & Rígido perante casos não previstos \\
-    Agente com ferramentas e \gls{rag} & O \gls{llm}, em tempo de execução & Flexível, lida com tarefas abertas & Menos previsível; erros compõem-se ao longo dos passos \\
+    Single \gls{llm} call & No one: one request, one answer & Simple, cheap, easy to evaluate & No access to internal data; no action \\
+    Fixed prompt-based workflow & The developer, in code & Predictable, testable, auditable & Rigid when facing unforeseen cases \\
+    Agent with tools and \gls{rag} & The \gls{llm}, at run time & Flexible, handles open-ended tasks & Less predictable; errors compound across steps \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 %----------------------------------------------------------------------------------------
-\section{Geração Aumentada por Recuperação}
+\section{Retrieval-Augmented Generation}
 \label{sec:fundamentos_rag}
 %----------------------------------------------------------------------------------------
 
-A geração aumentada por recuperação (\gls{rag}) responde à limitação do conhecimento paramétrico estático. Em vez de depender apenas do que o modelo memorizou, o sistema recupera, no momento do pedido, excertos relevantes de uma base de conhecimento externa e inclui-os no contexto do modelo. \textcite{lewis2020retrieval} formalizaram esta abordagem combinando uma \textit{memória paramétrica} (o modelo gerador) com uma \textit{memória não paramétrica} (um índice vetorial de documentos). Na sua formulação, a probabilidade de uma resposta $y$ dado um pedido $x$ é obtida marginalizando sobre os $k$ documentos $z$ mais relevantes devolvidos por um recuperador $p_\eta$:
+Retrieval-augmented generation (\gls{rag}) addresses the limitation of static parametric knowledge. Instead of relying only on what the model has memorised, the system retrieves, at request time, relevant passages from an external knowledge base and includes them in the model's context. \textcite{lewis2020retrieval} formalised this approach by combining a \textit{parametric memory} (the generator model) with a \textit{non-parametric memory} (a vector index of documents). In their formulation, the probability of an answer $y$ given a request $x$ is obtained by marginalising over the $k$ most relevant documents $z$ returned by a retriever $p_\eta$:
 \begin{equation}
   P(y \mid x) \approx \sum_{z \in \text{top-}k\left(p_\eta(\cdot \mid x)\right)} p_\eta(z \mid x)\; p_\theta(y \mid x, z).
   \label{eq:rag}
 \end{equation}
-Na prática atual, com \glspl{llm} acedidos por \gls{api}, a marginalização é normalmente substituída pela simples concatenação dos excertos recuperados no \textit{prompt}, mas a ideia mantém-se: a resposta é condicionada por evidência explícita e identificável.
+In current practice, with \glspl{llm} accessed through an \gls{api}, marginalisation is usually replaced by simply concatenating the retrieved passages into the prompt, but the idea remains the same: the answer is conditioned on explicit and identifiable evidence.
 
-\subsection*{O \textit{pipeline} de RAG}
+\subsection*{The RAG pipeline}
 
-Um sistema \gls{rag} organiza-se em três fases (Figura~\ref{fig:pipeline_rag}):
+A \gls{rag} system is organised in three phases (Figure~\ref{fig:pipeline_rag}):
 \begin{enumerate}
-  \item \textbf{Indexação.} Os documentos são segmentados em excertos (\textit{chunks}) e cada excerto é convertido num vetor denso (\textit{embedding}) por um modelo de codificação de frases \parencite{reimers2019sentence}. Os vetores são guardados num índice, juntamente com metadados como a origem, a data ou as permissões de acesso.
-  \item \textbf{Recuperação.} O pedido é codificado no mesmo espaço vetorial e são devolvidos os excertos mais próximos, geralmente segundo a similaridade de cosseno,
+  \item \textbf{Indexing.} Documents are split into passages (chunks) and each passage is converted into a dense vector (embedding) by a sentence encoding model \parencite{reimers2019sentence}. The vectors are stored in an index, together with metadata such as the source, the date or the access permissions.
+  \item \textbf{Retrieval.} The request is encoded in the same vector space and the closest passages are returned, usually according to cosine similarity,
   \begin{equation}
     \mathrm{sim}(\mathbf{q}, \mathbf{d}) = \frac{\mathbf{q} \cdot \mathbf{d}}{\lVert \mathbf{q} \rVert \, \lVert \mathbf{d} \rVert}.
     \label{eq:cosseno}
   \end{equation}
-  A recuperação densa \parencite{karpukhin2020dense} capta semelhança de significado, mas pode falhar em termos exatos, como códigos de projeto ou nomes próprios, onde métodos esparsos baseados em termos, como o BM25 \parencite{robertson2009probabilistic}, são mais fortes. Por isso é comum combinar os dois (\textit{recuperação híbrida}) e reordenar os resultados com um modelo mais preciso.
-  \item \textbf{Geração.} Os excertos recuperados são inseridos no \textit{prompt}, com instruções para que o modelo responda com base neles e, idealmente, indique as fontes usadas.
+  Dense retrieval \parencite{karpukhin2020dense} captures similarity of meaning, but it can fail on exact terms, such as project codes or proper names, where sparse term-based methods such as BM25 \parencite{robertson2009probabilistic} are stronger. For this reason it is common to combine the two (\textit{hybrid retrieval}) and to rerank the results with a more precise model.
+  \item \textbf{Generation.} The retrieved passages are inserted into the prompt, with instructions for the model to answer based on them and, ideally, to indicate the sources used.
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -149,15 +149,15 @@ Um sistema \gls{rag} organiza-se em três fases (Figura~\ref{fig:pipeline_rag}):
       lbl/.style={font=\footnotesize\itshape}
     ]
     % Indexação
-    \node[box] (docs) {Documentos internos};
-    \node[box, right=of docs] (chunk) {Segmentação em excertos};
-    \node[box, right=of chunk] (emb) {Codificação (\textit{embeddings})};
-    \node[store, right=of emb] (idx) {Índice vetorial + metadados};
+    \node[box] (docs) {Internal documents};
+    \node[box, right=of docs] (chunk) {Splitting into passages};
+    \node[box, right=of chunk] (emb) {Encoding (embeddings)};
+    \node[store, right=of emb] (idx) {Vector index + metadata};
     % Consulta
-    \node[box, below=16mm of docs] (q) {Pedido};
-    \node[box, right=of q] (qemb) {Codificação do pedido};
-    \node[box, right=of qemb] (ret) {Recuperação top-$k$ (+ reordenação)};
-    \node[box, right=of ret] (gen) {\gls{llm}: resposta com fontes};
+    \node[box, below=16mm of docs] (q) {Request};
+    \node[box, right=of q] (qemb) {Request encoding};
+    \node[box, right=of qemb] (ret) {Top-$k$ retrieval (+ reranking)};
+    \node[box, right=of ret] (gen) {\gls{llm}: answer with sources};
 
     \draw[arr] (docs) -- (chunk);
     \draw[arr] (chunk) -- (emb);
@@ -168,227 +168,227 @@ Um sistema \gls{rag} organiza-se em três fases (Figura~\ref{fig:pipeline_rag}):
     \draw[arr] (ret) -- (gen);
     \draw[arr] (q.south) -- ++(0,-5mm) -| (gen.south);
 
-    \node[lbl, above=1mm of chunk] {Indexação (offline)};
-    \node[lbl, above=1mm of qemb] {Consulta (em tempo de execução)};
+    \node[lbl, above=1mm of chunk] {Indexing (offline)};
+    \node[lbl, above=1mm of qemb] {Query (at run time)};
   \end{tikzpicture}
-  \caption[Pipeline de geração aumentada por recuperação]{\textit{Pipeline} de geração aumentada por recuperação (adaptado de \textcite{gao2023retrieval}).}
+  \caption[Retrieval-augmented generation pipeline]{Retrieval-augmented generation pipeline (adapted from \textcite{gao2023retrieval}).}
   \label{fig:pipeline_rag}
 \end{figure}
 
-\subsection*{Paradigmas e limitações}
+\subsection*{Paradigms and limitations}
 
-\textcite{gao2023retrieval} distinguem três paradigmas. O \textit{RAG ingénuo} segue literalmente as três fases acima. O \textit{RAG avançado} acrescenta otimizações antes da recuperação (por exemplo, reformular o pedido) e depois dela (reordenar ou comprimir os excertos). O \textit{RAG modular} trata a recuperação como um componente entre outros, que pode ser invocado várias vezes ou de forma condicional. Neste último caso, a recuperação torna-se uma ferramenta que o próprio agente decide quando usar, aproximando o \gls{rag} dos agentes descritos na Secção~\ref{sec:fundamentos_agentes}.
+\textcite{gao2023retrieval} distinguish three paradigms. \textit{Naive RAG} follows the three phases above literally. \textit{Advanced RAG} adds optimisations before retrieval (for example, rewriting the request) and after it (reranking or compressing the passages). \textit{Modular RAG} treats retrieval as one component among others, which can be invoked several times or conditionally. In this last case, retrieval becomes a tool that the agent itself decides when to use, bringing \gls{rag} closer to the agents described in Section~\ref{sec:fundamentos_agentes}.
 
-Para os objetivos deste trabalho, o \gls{rag} traz duas vantagens: permite que o agente trabalhe sobre o conhecimento interno da organização sem retreinar o modelo, e torna possível \emph{atribuir} cada afirmação gerada a um excerto de origem, o que suporta a verificação humana e a rastreabilidade. Tem, contudo, limitações que importa reconhecer. Se a recuperação falhar, o modelo gera a partir de contexto irrelevante ou incompleto; excertos com ruído podem degradar a resposta; o índice pode ficar desatualizado face aos documentos de origem; e o \gls{rag} reduz, mas não elimina, as alucinações \parencite{gao2023retrieval}. Acresce que o índice herda a sensibilidade dos documentos que contém, pelo que as permissões de acesso aos documentos têm de ser respeitadas também na recuperação.
+For the purposes of this work, \gls{rag} brings two advantages: it allows the agent to work on the organisation's internal knowledge without retraining the model, and it makes it possible to \emph{attribute} each generated claim to a source passage, which supports human verification and traceability. It does, however, have limitations that must be acknowledged. If retrieval fails, the model generates from irrelevant or incomplete context; noisy passages can degrade the answer; the index can become outdated relative to the source documents; and \gls{rag} reduces, but does not eliminate, hallucinations \parencite{gao2023retrieval}. In addition, the index inherits the sensitivity of the documents it contains, so document access permissions must also be enforced at retrieval time.
 
 %----------------------------------------------------------------------------------------
-\section{Autonomia e Supervisão Humana}
+\section{Autonomy and Human Oversight}
 \label{sec:fundamentos_autonomia}
 %----------------------------------------------------------------------------------------
 
-A questão de quanta autonomia conceder a um sistema automático é anterior aos \glspl{llm} e foi estudada extensivamente na engenharia de fatores humanos, em domínios como a aviação, o controlo de processos industriais e a medicina. Esta secção recupera esse corpo de conhecimento, porque fornece critérios testados para uma decisão que, nos agentes baseados em \gls{llm}, é muitas vezes tomada de forma implícita.
+The question of how much autonomy to grant an automated system predates \glspl{llm} and has been studied extensively in human factors engineering, in domains such as aviation, industrial process control and medicine. This section draws on that body of knowledge, because it provides tested criteria for a decision that, in \gls{llm}-based agents, is often made implicitly.
 
-\subsection*{Níveis e tipos de automação}
+\subsection*{Levels and types of automation}
 
-\textcite{sheridan1978human} propuseram uma escala de dez níveis de automação, que vai desde o computador não oferecer qualquer assistência até decidir e agir sozinho, ignorando o humano (Tabela~\ref{tab:niveis_automacao}). O contributo essencial da escala é mostrar que a automação não é binária: entre \enquote{manual} e \enquote{automático} existem níveis intermédios, que diferem sobretudo em \emph{quem tem a última palavra antes da execução} e \emph{se o humano é informado depois dela}.
+\textcite{sheridan1978human} proposed a ten-level scale of automation, ranging from the computer offering no assistance at all to deciding and acting on its own, ignoring the human (Table~\ref{tab:niveis_automacao}). The essential contribution of the scale is to show that automation is not binary: between \enquote{manual} and \enquote{automatic} there are intermediate levels, which differ mainly in \emph{who has the final say before execution} and \emph{whether the human is informed afterwards}.
 
 \begin{table}[htbp]
   \centering
-  \caption[Níveis de automação de Sheridan e Verplank]{Níveis de automação \parencite[adaptado de][]{sheridan1978human,parasuraman2000model}}
+  \caption[Sheridan and Verplank's levels of automation]{Levels of automation \parencite[adapted from][]{sheridan1978human,parasuraman2000model}}
   \label{tab:niveis_automacao}
   \small
   \begin{tabularx}{\textwidth}{@{}cX@{}}
     \toprule
-    \textbf{Nível} & \textbf{O computador\dots} \\
+    \textbf{Level} & \textbf{The computer\dots} \\
     \midrule
-    10 & decide tudo e age autonomamente, ignorando o humano \\
-    9  & informa o humano apenas se decidir fazê-lo \\
-    8  & informa o humano apenas se este o pedir \\
-    7  & executa automaticamente e depois informa necessariamente o humano \\
-    6  & concede ao humano um tempo limitado para vetar antes da execução automática \\
-    5  & executa a sugestão se o humano a aprovar \\
-    4  & sugere uma alternativa \\
-    3  & reduz as alternativas a algumas opções \\
-    2  & oferece um conjunto completo de alternativas de decisão e ação \\
-    1  & não oferece assistência; o humano toma todas as decisões e executa todas as ações \\
+    10 & decides everything and acts autonomously, ignoring the human \\
+    9  & informs the human only if it decides to \\
+    8  & informs the human only if asked \\
+    7  & executes automatically, then necessarily informs the human \\
+    6  & allows the human a restricted time to veto before automatic execution \\
+    5  & executes the suggestion if the human approves \\
+    4  & suggests one alternative \\
+    3  & narrows the selection down to a few \\
+    2  & offers a complete set of decision and action alternatives \\
+    1  & offers no assistance; the human must take all decisions and actions \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\textcite{parasuraman2000model} refinaram este modelo observando que um sistema não tem um único nível de automação. Propuseram quatro \emph{tipos} de função, correspondentes às etapas do processamento de informação humano: (1)~aquisição de informação, (2)~análise de informação, (3)~seleção de decisão e ação e (4)~implementação da ação. Cada uma pode ser automatizada num nível diferente. Um agente que redige um relatório pode, por exemplo, recolher e analisar informação com autonomia elevada, mas apenas sugerir (e não executar) a publicação do documento. Os autores propõem ainda critérios para escolher o nível adequado: critérios primários, relativos às consequências para o desempenho humano (carga de trabalho, consciência situacional, complacência e perda de competências), e critérios secundários, como a fiabilidade da automação e o custo das consequências de decisões e ações erradas. Este último critério é o fundamento do modelo de autonomia proposto nesta dissertação: quanto maior e menos reversível o impacto de uma ação, menor deve ser o nível de automação da sua implementação.
+\textcite{parasuraman2000model} refined this model by observing that a system does not have a single level of automation. They proposed four \emph{types} of function, corresponding to the stages of human information processing: (1)~information acquisition, (2)~information analysis, (3)~decision and action selection and (4)~action implementation. Each can be automated at a different level. An agent that drafts a report may, for example, gather and analyse information with high autonomy, but only suggest (and not execute) the publication of the document. The authors also propose criteria for choosing the appropriate level: primary criteria, concerning the consequences for human performance (workload, situation awareness, complacency and skill degradation), and secondary criteria, such as the reliability of the automation and the cost of the consequences of wrong decisions and actions. This last criterion is the foundation of the autonomy model proposed in this dissertation: the greater and less reversible the impact of an action, the lower the level of automation of its implementation should be.
 
-\subsection*{Humano no circuito, sobre o circuito e no comando}
+\subsection*{Human in the loop, on the loop and in command}
 
-As Orientações Éticas para uma \gls{ai} de Confiança \parencite{hleg2019ethics} distinguem três formas de supervisão humana. Na abordagem \textit{humano no circuito} (\gls{hitl}), o humano pode intervir em cada ciclo de decisão do sistema. Na abordagem \textit{humano sobre o circuito} (\gls{hotl}), intervém na conceção do sistema e monitoriza o seu funcionamento, podendo interromper, mas sem validar cada decisão. Na abordagem \textit{humano no comando} (\gls{hic}), supervisiona a atividade global do sistema e decide quando e como utilizá-lo.
+The Ethics Guidelines for Trustworthy \gls{ai} \parencite{hleg2019ethics} distinguish three forms of human oversight. In the \textit{human-in-the-loop} approach (\gls{hitl}), the human can intervene in every decision cycle of the system. In the \textit{human-on-the-loop} approach (\gls{hotl}), the human intervenes in the design of the system and monitors its operation, being able to interrupt it but without validating each decision. In the \textit{human-in-command} approach (\gls{hic}), the human oversees the overall activity of the system and decides when and how to use it.
 
-O termo \gls{hitl} é também usado na aprendizagem automática para designar a participação humana no \emph{treino} de modelos, por exemplo através de anotação ou aprendizagem ativa \parencite{mosqueira2023human}. Nesta dissertação, o termo é usado no sentido operacional: a intervenção humana \emph{em tempo de execução}, para validar ações propostas pelo agente antes de estas produzirem efeitos. Em termos da Tabela~\ref{tab:niveis_automacao}, corresponde sobretudo ao nível~5, ao passo que a supervisão \gls{hotl} se aproxima dos níveis~6 e~7.
+The term \gls{hitl} is also used in machine learning to refer to human participation in model \emph{training}, for example through annotation or active learning \parencite{mosqueira2023human}. In this dissertation, the term is used in the operational sense: human intervention \emph{at run time}, to validate actions proposed by the agent before they take effect. In terms of Table~\ref{tab:niveis_automacao}, it corresponds mainly to level~5, whereas \gls{hotl} oversight is closer to levels~6 and~7.
 
-\textcite{shneiderman2020human} contesta a ideia de que mais automação implica necessariamente menos controlo humano. No seu enquadramento de \gls{ai} centrada no humano, controlo humano e automação são dois eixos independentes, e os sistemas desejáveis combinam níveis elevados de ambos: automatizam o trabalho rotineiro, mas mantêm o humano informado e com capacidade efetiva de intervir. As diretrizes de interação humano-\gls{ai} de \textcite{amershi2019guidelines} operacionalizam esta visão em recomendações concretas, como deixar claro o que o sistema consegue fazer e com que fiabilidade, explicar porque fez o que fez, e permitir corrigir ou rejeitar as suas sugestões de forma eficiente.
+\textcite{shneiderman2020human} challenges the idea that more automation necessarily means less human control. In his framework of human-centred \gls{ai}, human control and automation are two independent axes, and desirable systems combine high levels of both: they automate routine work but keep the human informed and with an effective ability to intervene. The guidelines for human-\gls{ai} interaction of \textcite{amershi2019guidelines} turn this vision into concrete recommendations, such as making clear what the system can do and how reliably, explaining why it did what it did, and supporting efficient correction or dismissal of its suggestions.
 
-\subsection*{Confiança, complacência e as ironias da automação}
+\subsection*{Trust, complacency and the ironies of automation}
 
-Introduzir pontos de aprovação humana não garante, por si só, uma supervisão eficaz. \textcite{parasuraman1997humans} identificam quatro formas de relação com a automação: uso, \textit{mau uso} (dependência excessiva, aceitando resultados errados), \textit{desuso} (rejeição de automação fiável por falta de confiança) e \textit{abuso} (automatizar sem considerar as consequências para quem a opera). \textcite{lee2004trust} argumentam que o objetivo não é maximizar a confiança, mas \emph{calibrá-la}, de modo a que corresponda à fiabilidade real do sistema.
+Introducing human approval points does not, by itself, guarantee effective oversight. \textcite{parasuraman1997humans} identify four forms of relationship with automation: use, \textit{misuse} (over-reliance, accepting wrong results), \textit{disuse} (rejecting reliable automation for lack of trust) and \textit{abuse} (automating without considering the consequences for those who operate it). \textcite{lee2004trust} argue that the goal is not to maximise trust but to \emph{calibrate} it, so that it matches the actual reliability of the system.
 
-O fenómeno mais relevante para sistemas \gls{hitl} é o \textit{viés de automação}: a tendência para aceitar as recomendações de um sistema automático sem as verificar adequadamente, mesmo perante sinais contrários \parencite{parasuraman2010complacency}. Uma revisão sistemática em sistemas de apoio à decisão em saúde concluiu que o viés de automação é frequente e que fatores como a carga de trabalho, a complexidade da tarefa e a forma como a informação é apresentada influenciam a sua ocorrência \parencite{goddard2012automation}. \textcite{bainbridge1983ironies} já tinha descrito o paradoxo subjacente: quanto mais fiável é a automação, menos o operador pratica e mais difícil lhe é detetar e corrigir as falhas raras, que são precisamente aquelas em que a sua intervenção é necessária.
+The most relevant phenomenon for \gls{hitl} systems is \textit{automation bias}: the tendency to accept the recommendations of an automated system without checking them adequately, even in the presence of contrary signs \parencite{parasuraman2010complacency}. A systematic review of decision support systems in healthcare concluded that automation bias is frequent and that factors such as workload, task complexity and the way information is presented influence its occurrence \parencite{goddard2012automation}. \textcite{bainbridge1983ironies} had already described the underlying paradox: the more reliable the automation, the less the operator practises and the harder it becomes to detect and correct the rare failures, which are precisely those in which their intervention is needed.
 
-A implicação prática é que pedidos de aprovação frequentes, pouco informativos ou de baixo risco tendem a ser aprovados de forma mecânica, o que esvazia a supervisão. Um modelo de autonomia eficaz deve, portanto, reservar a aprovação humana para as ações em que ela acrescenta valor e apresentar, em cada pedido, a informação necessária para uma decisão consciente: o que será feito, com que fundamento e com que consequências.
+The practical implication is that frequent, uninformative or low-risk approval requests tend to be approved mechanically, which empties oversight of its meaning. An effective autonomy model must therefore reserve human approval for the actions where it adds value and present, in each request, the information needed for an informed decision: what will be done, on what grounds and with what consequences.
 
-\subsection*{Classificação de ações por nível de autonomia}
+\subsection*{Classifying actions by level of autonomy}
 
-Os conceitos anteriores permitem formular o modelo de autonomia usado nesta dissertação. As ações que um agente pode executar são classificadas em três categorias, em função do seu impacto e reversibilidade (Tabela~\ref{tab:classes_acoes}). A concretização desta classificação para os processos da organização é feita no Capítulo~\ref{chap:concecao}.
+The preceding concepts make it possible to formulate the autonomy model used in this dissertation. The actions an agent can execute are classified into three categories, according to their impact and reversibility (Table~\ref{tab:classes_acoes}). How this classification applies to the organisation's processes is set out in Chapter~\ref{chap:concecao}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Categorias de ações do modelo de autonomia}
+  \caption{Action categories of the autonomy model}
   \label{tab:classes_acoes}
   \small
   \begin{tabularx}{\textwidth}{@{}p{2.6cm}Xp{2.4cm}X@{}}
     \toprule
-    \textbf{Categoria} & \textbf{Critério} & \textbf{Nível (Tab.~\ref{tab:niveis_automacao})} & \textbf{Exemplos ilustrativos} \\
+    \textbf{Category} & \textbf{Criterion} & \textbf{Level (Table~\ref{tab:niveis_automacao})} & \textbf{Illustrative examples} \\
     \midrule
-    Autónoma & Sem efeitos externos ou facilmente reversível & 7 & Ler documentos, pesquisar no índice, gerar um rascunho \\
-    Com aprovação & Efeitos externos, visíveis a terceiros ou difíceis de reverter & 5 & Publicar um documento, alterar a estrutura de um espaço de projeto \\
-    Proibida & Impacto irreversível ou fora do âmbito do agente & Nenhum (fora do espaço de ação) & Apagar conteúdos, enviar comunicações externas, aceder a dados de saúde identificáveis \\
+    Autonomous & No external effects or easily reversible & 7 & Reading documents, searching the index, generating a draft \\
+    Approval required & External effects, visible to third parties or hard to reverse & 5 & Publishing a document, changing the structure of a project workspace \\
+    Prohibited & Irreversible impact or outside the agent's scope & None (outside the action space) & Deleting content, sending external communications, accessing identifiable health data \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-As ações proibidas não são apenas desaconselhadas nas instruções do agente, o que seria insuficiente face aos riscos descritos na secção seguinte; são excluídas do conjunto de ferramentas que o ambiente de execução lhe disponibiliza.
+Prohibited actions are not merely discouraged in the agent's instructions, which would be insufficient given the risks described in the next section; they are excluded from the set of tools that the runtime environment makes available to it.
 
 %----------------------------------------------------------------------------------------
-\section{Riscos dos Agentes Baseados em LLM}
+\section{Risks of LLM-Based Agents}
 \label{sec:fundamentos_riscos}
 %----------------------------------------------------------------------------------------
 
-\subsection*{Alucinações}
+\subsection*{Hallucinations}
 
-Designa-se por \textit{alucinação} a geração de conteúdo que não tem fundamento nos dados de entrada ou que é factualmente incorreto, apresentado com a mesma fluência que o conteúdo correto. \textcite{ji2023survey} distinguem alucinações \textit{intrínsecas}, em que o texto gerado contradiz a fonte, de alucinações \textit{extrínsecas}, em que o texto não pode ser verificado a partir da fonte. Para os \glspl{llm}, \textcite{huang2025survey} propõem uma distinção complementar entre alucinações de \textit{factualidade} (contradição com factos do mundo) e de \textit{fidelidade} (desvio face às instruções ou ao contexto fornecido). Num sistema com \gls{rag}, as segundas são particularmente relevantes: o modelo pode receber o excerto correto e, ainda assim, resumi-lo ou citá-lo de forma errada.
+\textit{Hallucination} refers to the generation of content that has no basis in the input data or that is factually incorrect, presented with the same fluency as correct content. \textcite{ji2023survey} distinguish \textit{intrinsic} hallucinations, in which the generated text contradicts the source, from \textit{extrinsic} hallucinations, in which the text cannot be verified from the source. For \glspl{llm}, \textcite{huang2025survey} propose a complementary distinction between \textit{factuality} hallucinations (contradicting facts about the world) and \textit{faithfulness} hallucinations (deviating from the instructions or the context provided). In a system with \gls{rag}, the latter are particularly relevant: the model may receive the right passage and still summarise or quote it incorrectly.
 
-Nos agentes, o problema agrava-se de duas formas. Em primeiro lugar, os erros compõem-se: um erro num passo inicial (por exemplo, um argumento errado numa chamada a uma ferramenta) é propagado para os passos seguintes. Em segundo lugar, a alucinação deixa de produzir apenas texto errado e passa a poder produzir \emph{ações} erradas. As estratégias de mitigação incluem a fundamentação em fontes recuperadas (Secção~\ref{sec:fundamentos_rag}), a verificação de consistência entre várias amostras geradas para o mesmo pedido \parencite{manakul2023selfcheckgpt}, a validação estrutural das saídas (por exemplo, contra um esquema) e, em última instância, a revisão humana. Nenhuma delas é completa isoladamente, o que justifica a sua combinação em camadas.
+In agents, the problem gets worse in two ways. First, errors compound: an error in an early step (for example, a wrong argument in a tool call) is propagated to the following steps. Second, hallucination no longer produces only wrong text and can now produce wrong \emph{actions}. Mitigation strategies include grounding in retrieved sources (Section~\ref{sec:fundamentos_rag}), checking consistency across several samples generated for the same request \parencite{manakul2023selfcheckgpt}, structural validation of outputs (for example, against a schema) and, ultimately, human review. None of them is complete on its own, which justifies combining them in layers.
 
-\subsection*{Injeção de instruções}
+\subsection*{Prompt injection}
 
-Os \glspl{llm} não distinguem de forma robusta entre instruções e dados: todo o texto presente no contexto pode influenciar o comportamento do modelo. A \textit{injeção de instruções} explora esta característica. Na forma direta, o utilizador tenta contornar as instruções do sistema. Na forma \textit{indireta}, descrita por \textcite{greshake2023not}, as instruções maliciosas estão escondidas em conteúdo que o sistema recupera, como uma página \textit{web}, um documento ou uma mensagem, e são executadas quando esse conteúdo entra no contexto. Para um agente que lê documentos e tem acesso a ferramentas, isto significa que um documento comprometido pode levá-lo a executar ações não pretendidas. A injeção de instruções ocupa o primeiro lugar da lista de riscos para aplicações baseadas em \gls{llm} da OWASP \parencite{owasp2024top10}.
+\glspl{llm} do not robustly distinguish between instructions and data: all the text in the context can influence the model's behaviour. \textit{Prompt injection} exploits this characteristic. In its direct form, the user tries to bypass the system's instructions. In its \textit{indirect} form, described by \textcite{greshake2023not}, the malicious instructions are hidden in content the system retrieves, such as a web page, a document or a message, and are executed when that content enters the context. For an agent that reads documents and has access to tools, this means that a compromised document can lead it to execute unintended actions. Prompt injection ranks first in OWASP's list of risks for \gls{llm}-based applications \parencite{owasp2024top10}.
 
-\subsection*{Agência excessiva}
+\subsection*{Excessive agency}
 
-A mesma lista identifica a \textit{agência excessiva} como um risco específico de sistemas que dão ao modelo capacidade de agir, decompondo-o em três causas: funcionalidade excessiva (ferramentas com mais capacidades do que as necessárias), permissões excessivas (credenciais com acesso mais amplo do que o necessário) e autonomia excessiva (ações de alto impacto executadas sem verificação) \parencite{owasp2024top10}. As mitigações recomendadas correspondem diretamente aos conceitos da Secção~\ref{sec:fundamentos_autonomia}: aplicar o princípio do menor privilégio às ferramentas e credenciais, exigir aprovação humana para ações de alto impacto e preferir operações reversíveis. Do ponto de vista da conceção, a supervisão humana não é, portanto, apenas uma questão de aceitação pelos utilizadores, mas também um controlo de segurança.
+The same list identifies \textit{excessive agency} as a risk specific to systems that give the model the ability to act, breaking it down into three causes: excessive functionality (tools with more capabilities than needed), excessive permissions (credentials with broader access than needed) and excessive autonomy (high-impact actions executed without verification) \parencite{owasp2024top10}. The recommended mitigations correspond directly to the concepts of Section~\ref{sec:fundamentos_autonomia}: applying the principle of least privilege to tools and credentials, requiring human approval for high-impact actions and preferring reversible operations. From a design point of view, human oversight is therefore not only a matter of user acceptance, but also a security control.
 
-\subsection*{Divulgação de informação sensível}
+\subsection*{Sensitive information disclosure}
 
-Por fim, um agente com acesso a documentos internos pode expor informação a quem não deveria ter acesso a ela, seja através das respostas que gera, seja através dos dados que envia ao fornecedor do modelo. Este risco é tratado do ponto de vista regulatório na Secção~\ref{sec:fundamentos_regulacao}.
+Finally, an agent with access to internal documents can expose information to people who should not have access to it, either through the answers it generates or through the data it sends to the model provider. This risk is discussed from a regulatory perspective in Section~\ref{sec:fundamentos_regulacao}.
 
 %----------------------------------------------------------------------------------------
-\section{Rastreabilidade e Auditabilidade}
+\section{Traceability and Auditability}
 \label{sec:fundamentos_rastreabilidade}
 %----------------------------------------------------------------------------------------
 
-A supervisão humana em tempo de execução é complementada pela capacidade de reconstruir, \emph{a posteriori}, o que o sistema fez e porquê. Importa distinguir três conceitos relacionados. A \textit{rastreabilidade} é a capacidade de reconstruir a cadeia de eventos que conduziu a um resultado: que pedido foi feito, que informação foi consultada, que ações foram propostas, aprovadas e executadas. A \textit{auditabilidade} é a possibilidade de essa reconstrução ser verificada por uma parte independente. A \textit{responsabilização} (\textit{accountability}) é a atribuição de cada decisão a um ator identificável, humano ou sistema. \textcite{raji2020closing} argumentam que a responsabilização em sistemas de \gls{ai} exige processos e artefactos documentais ao longo de todo o ciclo de vida, e não apenas uma avaliação final.
+Human oversight at run time is complemented by the ability to reconstruct, \emph{a posteriori}, what the system did and why. Three related concepts should be distinguished. \textit{Traceability} is the ability to reconstruct the chain of events that led to a result: what request was made, what information was consulted, what actions were proposed, approved and executed. \textit{Auditability} is the possibility of that reconstruction being verified by an independent party. \textit{Accountability} is the attribution of each decision to an identifiable actor, human or system. \textcite{raji2020closing} argue that accountability in \gls{ai} systems requires processes and documentation artefacts throughout the whole life cycle, and not just a final evaluation.
 
-O instrumento técnico de base para a rastreabilidade é o registo de eventos (\textit{log}). As boas práticas de gestão de registos incluem a sincronização temporal dos eventos, a proteção dos registos contra alteração e eliminação não autorizadas e a definição de políticas de retenção \parencite{kent2006guide}. No caso de agentes baseados em \gls{llm}, o registo assume um papel ainda mais central por causa do não determinismo (Secção~\ref{sec:fundamentos_llm}): como o mesmo pedido pode produzir resultados diferentes, o registo do que foi efetivamente gerado é a única forma fiável de reconstruir um episódio.
+The basic technical instrument for traceability is the event log. Good log management practices include time synchronisation of events, protection of logs against unauthorised modification and deletion, and the definition of retention policies \parencite{kent2006guide}. In the case of \gls{llm}-based agents, logging plays an even more central role because of non-determinism (Section~\ref{sec:fundamentos_llm}): since the same request can produce different results, a record of what was actually generated is the only reliable way to reconstruct an episode.
 
-Para que um registo suporte a auditoria de um agente, deve captar, para cada execução, pelo menos:
+For a log to support the auditing of an agent, it must capture, for each run, at least:
 \begin{itemize}
-  \item o pedido original e a identidade de quem o fez;
-  \item o modelo e a versão usados, bem como as instruções de sistema em vigor;
-  \item os excertos recuperados e a sua origem, permitindo verificar a fundamentação das respostas;
-  \item cada ação proposta, com os respetivos argumentos e a categoria de autonomia aplicada;
-  \item cada decisão humana (aprovação, rejeição ou edição), com a identidade de quem decidiu e o instante;
-  \item o resultado de cada ação executada e o resultado final entregue.
+  \item the original request and the identity of whoever made it;
+  \item the model and version used, as well as the system instructions in force;
+  \item the retrieved passages and their source, making it possible to verify the grounding of the answers;
+  \item each proposed action, with its arguments and the autonomy category applied;
+  \item each human decision (approval, rejection or edit), with the identity of the decision-maker and the time;
+  \item the result of each executed action and the final result delivered.
 \end{itemize}
 
-Este conjunto de informação serve simultaneamente três fins: a auditoria (verificar o que aconteceu), a avaliação (calcular métricas como a taxa de aprovação ou de correção, Secção~\ref{sec:fundamentos_avaliacao}) e a melhoria contínua do sistema (identificar padrões de erro).
+This information serves three purposes at once: auditing (verifying what happened), evaluation (computing metrics such as the approval or correction rate, Section~\ref{sec:fundamentos_avaliacao}) and continuous improvement of the system (identifying error patterns).
 
 %----------------------------------------------------------------------------------------
-\section{Avaliação de Agentes e de Sistemas com Supervisão Humana}
+\section{Evaluating Agents and Systems with Human Oversight}
 \label{sec:fundamentos_avaliacao}
 %----------------------------------------------------------------------------------------
 
-Avaliar um agente com supervisão humana exige olhar para o sistema sociotécnico completo, e não apenas para o modelo. Esta dissertação considera três dimensões: eficiência, qualidade e aceitação.
+Evaluating an agent with human oversight requires looking at the whole socio-technical system, not just the model. This dissertation considers three dimensions: efficiency, quality and acceptance.
 
-\subsection*{Eficiência}
+\subsection*{Efficiency}
 
-A eficiência mede-se, tipicamente, pelo tempo necessário para concluir uma tarefa, comparado com uma linha de base (neste caso, o processo manual). Num sistema \gls{hitl}, o tempo relevante não é apenas o de execução do agente, mas o tempo total até a um resultado aceite, \emph{incluindo} o tempo que o humano gasta a rever, aprovar e corrigir. Um agente que produz rascunhos rapidamente, mas que exige revisões extensas, pode não trazer ganhos reais.
+Efficiency is typically measured by the time needed to complete a task, compared with a baseline (in this case, the manual process). In a \gls{hitl} system, the relevant time is not only the agent's execution time, but the total time until an accepted result, \emph{including} the time the human spends reviewing, approving and correcting. An agent that produces drafts quickly but requires extensive revisions may bring no real gains.
 
-\subsection*{Qualidade}
+\subsection*{Quality}
 
-A qualidade dos resultados pode ser avaliada por especialistas com base em critérios explícitos, como a correção e a completude face a um resultado de referência. Como a avaliação humana é dispendiosa, tem-se generalizado o uso de \glspl{llm} como avaliadores (\textit{LLM-as-a-judge}). \textcite{zheng2023judging} mostraram que modelos fortes atingem níveis de concordância com avaliadores humanos comparáveis aos observados entre humanos, mas também identificaram enviesamentos, como a preferência pela primeira resposta apresentada, por respostas mais longas e pelas suas próprias respostas. Para sistemas com \gls{rag}, existem métricas específicas que avaliam separadamente a recuperação e a geração, como a fidelidade da resposta ao contexto recuperado, a relevância da resposta face ao pedido e a relevância do contexto recuperado \parencite{es2024ragas}.
+The quality of results can be assessed by experts using explicit criteria, such as correctness and completeness against a reference result. Because human evaluation is costly, the use of \glspl{llm} as evaluators (\textit{LLM-as-a-judge}) has become widespread. \textcite{zheng2023judging} showed that strong models reach levels of agreement with human evaluators comparable to those observed between humans, but they also identified biases, such as a preference for the first answer presented, for longer answers and for their own answers. For systems with \gls{rag}, there are specific metrics that evaluate retrieval and generation separately, such as the faithfulness of the answer to the retrieved context, the relevance of the answer to the request and the relevance of the retrieved context \parencite{es2024ragas}.
 
-\textit{Benchmarks} genéricos para agentes, como o AgentBench \parencite{liu2024agentbench}, permitem comparar modelos em ambientes padronizados, mas não refletem os processos, documentos e critérios de qualidade de uma organização concreta. Em contexto organizacional, é por isso necessário construir conjuntos de tarefas representativos dos processos reais.
+Generic benchmarks for agents, such as AgentBench \parencite{liu2024agentbench}, make it possible to compare models in standardised environments, but they do not reflect the processes, documents and quality criteria of a specific organisation. In an organisational setting, it is therefore necessary to build sets of tasks that are representative of the real processes.
 
-A eficácia da supervisão humana é uma dimensão própria da qualidade. Uma forma de a medir é a \textit{injeção controlada de erros}: introduzem-se deliberadamente erros conhecidos nas saídas do agente e mede-se a proporção que é detetada pelos mecanismos de validação e pelos revisores,
+The effectiveness of human oversight is a quality dimension in its own right. One way to measure it is \textit{controlled error injection}: known errors are deliberately introduced into the agent's outputs and the proportion detected by the validation mechanisms and by the reviewers is measured,
 \begin{equation}
-  \text{taxa de deteção} = \frac{\text{n.º de erros injetados detetados}}{\text{n.º de erros injetados}}.
+  \text{detection rate} = \frac{\text{no.\ of injected errors detected}}{\text{no.\ of injected errors}}.
   \label{eq:taxa_detecao}
 \end{equation}
-Esta métrica permite avaliar diretamente o risco de viés de automação discutido na Secção~\ref{sec:fundamentos_autonomia}.
+This metric makes it possible to assess directly the risk of automation bias discussed in Section~\ref{sec:fundamentos_autonomia}.
 
-\subsection*{Aceitação}
+\subsection*{Acceptance}
 
-A aceitação pelos utilizadores é condição para a adoção. A \textit{System Usability Scale} (\gls{sus}) \parencite{brooke1996sus} é um questionário de dez itens, avaliados numa escala de Likert de cinco pontos, que alterna afirmações positivas (itens ímpares) e negativas (itens pares). Sendo $s_i \in \{1, \dots, 5\}$ a resposta ao item $i$, a pontuação, entre 0 e 100, é dada por
+User acceptance is a precondition for adoption. The System Usability Scale (\gls{sus}) \parencite{brooke1996sus} is a ten-item questionnaire, rated on a five-point Likert scale, that alternates positive statements (odd items) and negative statements (even items). With $s_i \in \{1, \dots, 5\}$ the answer to item $i$, the score, between 0 and 100, is given by
 \begin{equation}
-  \mathrm{SUS} = 2{,}5 \times \left[ \sum_{i \in \{1,3,5,7,9\}} (s_i - 1) + \sum_{i \in \{2,4,6,8,10\}} (5 - s_i) \right].
+  \mathrm{SUS} = 2.5 \times \left[ \sum_{i \in \{1,3,5,7,9\}} (s_i - 1) + \sum_{i \in \{2,4,6,8,10\}} (5 - s_i) \right].
   \label{eq:sus}
 \end{equation}
-Uma pontuação de 68 corresponde aproximadamente à média observada num grande conjunto de estudos \parencite{sauro2011practical}, sendo usada como limiar de usabilidade aceitável. \textcite{bangor2009determining} propõem ainda uma correspondência entre pontuações e adjetivos (por exemplo, \enquote{bom} ou \enquote{excelente}) que facilita a interpretação.
+A score of 68 corresponds approximately to the average observed across a large set of studies \parencite{sauro2011practical} and is used as the threshold of acceptable usability. \textcite{bangor2009determining} also propose a mapping between scores and adjectives (for example, \enquote{good} or \enquote{excellent}) that makes interpretation easier.
 
-A usabilidade não esgota a aceitação. O Modelo de Aceitação de Tecnologia (\gls{tam}) de \textcite{davis1989perceived} identifica a \textit{utilidade percebida} (o grau em que o utilizador acredita que o sistema melhora o seu desempenho) e a \textit{facilidade de utilização percebida} como determinantes da intenção de usar uma tecnologia. A utilidade percebida é especialmente relevante aqui: um agente pode ser fácil de usar e, ainda assim, não ser adotado se a equipa não considerar que poupa trabalho real.
+Usability does not cover acceptance entirely. The Technology Acceptance Model (\gls{tam}) of \textcite{davis1989perceived} identifies \textit{perceived usefulness} (the degree to which the user believes the system improves their performance) and \textit{perceived ease of use} as determinants of the intention to use a technology. Perceived usefulness is especially relevant here: an agent can be easy to use and still not be adopted if the team does not consider that it saves real work.
 
 %----------------------------------------------------------------------------------------
-\section{Enquadramento Regulatório}
+\section{Regulatory Framework}
 \label{sec:fundamentos_regulacao}
 %----------------------------------------------------------------------------------------
 
-O desenvolvimento de sistemas de \gls{ai} numa empresa de saúde digital na União Europeia está sujeito, pelo menos, a dois instrumentos: o Regulamento Geral sobre a Proteção de Dados (\gls{rgpd}) e o Regulamento da Inteligência Artificial (\textit{AI Act}). Esta secção resume os aspetos de cada um com consequências para a conceção da solução. A análise não substitui um parecer jurídico.
+The development of \gls{ai} systems in a digital health company in the European Union is subject to at least two instruments: the General Data Protection Regulation (\gls{rgpd}) and the Artificial Intelligence Act (AI Act). This section summarises the aspects of each that have consequences for the design of the solution. The analysis does not replace a legal opinion.
 
-\subsection*{Regulamento Geral sobre a Proteção de Dados}
+\subsection*{General Data Protection Regulation}
 
-O \gls{rgpd} \parencite{rgpd2016} aplica-se ao tratamento de dados pessoais. Os dados relativos à saúde (artigo~4.º, n.º~15) pertencem às categorias especiais de dados, cujo tratamento é, em regra, proibido salvo nas exceções previstas no artigo~9.º. Mesmo quando os processos automatizados não envolvem dados clínicos, a documentação interna de projetos pode conter dados pessoais de colaboradores, parceiros ou participantes em estudos. Os aspetos mais relevantes para este trabalho são:
+The \gls{rgpd} \parencite{rgpd2016} applies to the processing of personal data. Data concerning health (Article~4(15)) belong to the special categories of personal data, whose processing is, as a rule, prohibited except under the exceptions set out in Article~9. Even when the automated processes do not involve clinical data, internal project documentation may contain personal data of employees, partners or study participants. The most relevant aspects for this work are:
 \begin{itemize}
-  \item \textbf{Princípios do tratamento} (artigo~5.º), em especial a limitação das finalidades, a minimização dos dados e o princípio da responsabilidade, que obriga o responsável pelo tratamento a conseguir demonstrar a conformidade. Para um agente, a minimização traduz-se em enviar ao modelo apenas a informação estritamente necessária para cada tarefa.
-  \item \textbf{Proteção de dados desde a conceção e por defeito} (artigo~25.º), que exige que as medidas de proteção sejam integradas na arquitetura e não acrescentadas no fim.
-  \item \textbf{Subcontratação} (artigo~28.º) e \textbf{transferências internacionais} (capítulo~V), relevantes quando o modelo é acedido através da \gls{api} de um fornecedor externo, que passa a tratar os dados enviados nos \textit{prompts}.
-  \item \textbf{Decisões individuais automatizadas} (artigo~22.º), que conferem ao titular o direito de não ficar sujeito a decisões baseadas exclusivamente em tratamento automatizado que produzam efeitos jurídicos ou o afetem significativamente. Os processos considerados neste trabalho não visam decisões desta natureza, e a supervisão humana reforça essa separação.
-  \item \textbf{Avaliação de impacto sobre a proteção de dados} (\gls{aipd}, artigo~35.º), obrigatória quando o tratamento for suscetível de implicar um elevado risco, nomeadamente com novas tecnologias e categorias especiais de dados.
+  \item \textbf{Principles of processing} (Article~5), in particular purpose limitation, data minimisation and the accountability principle, which requires the controller to be able to demonstrate compliance. For an agent, minimisation means sending the model only the information strictly needed for each task.
+  \item \textbf{Data protection by design and by default} (Article~25), which requires protection measures to be built into the architecture rather than added at the end.
+  \item \textbf{Processors} (Article~28) and \textbf{international transfers} (Chapter~V), relevant when the model is accessed through an external provider's \gls{api}, which then processes the data sent in the prompts.
+  \item \textbf{Automated individual decision-making} (Article~22), which gives the data subject the right not to be subject to decisions based solely on automated processing that produce legal effects or similarly significantly affect them. The processes considered in this work do not aim at decisions of this kind, and human oversight reinforces this separation.
+  \item \textbf{Data protection impact assessment} (\gls{aipd}, Article~35), mandatory when processing is likely to result in a high risk, in particular with new technologies and special categories of data.
 \end{itemize}
-Importa ainda notar que dados pseudonimizados continuam a ser dados pessoais (considerando~26), ao contrário de dados efetivamente anonimizados. Por esta razão, a avaliação prevista nesta dissertação recorre a dados anonimizados ou sintéticos sempre que existam restrições de confidencialidade.
+It should also be noted that pseudonymised data remain personal data (Recital~26), unlike truly anonymised data. For this reason, the evaluation planned in this dissertation uses anonymised or synthetic data whenever there are confidentiality restrictions.
 
-\subsection*{Regulamento da Inteligência Artificial}
+\subsection*{Artificial Intelligence Act}
 
-O \textit{AI Act} \parencite{aiact2024} entrou em vigor a 1 de agosto de 2024, com aplicação faseada das suas disposições. Adota uma abordagem baseada no risco, que distingue práticas proibidas (artigo~5.º), sistemas de risco elevado (artigo~6.º e anexos~I e~III), sistemas sujeitos a obrigações de transparência (artigo~50.º) e os restantes sistemas. Define ainda papéis distintos, entre os quais o de \textit{prestador} (quem desenvolve o sistema) e o de \textit{responsável pela implantação} (quem o utiliza sob a sua autoridade), e estabelece obrigações específicas para os modelos de \gls{ai} de finalidade geral, categoria em que se incluem os \glspl{llm} em que os agentes se baseiam.
+The AI Act \parencite{aiact2024} entered into force on 1 August 2024, with its provisions applying in stages. It takes a risk-based approach that distinguishes prohibited practices (Article~5), high-risk systems (Article~6 and Annexes~I and~III), systems subject to transparency obligations (Article~50) and all other systems. It also defines distinct roles, including that of \textit{provider} (whoever develops the system) and \textit{deployer} (whoever uses it under their authority), and sets specific obligations for general-purpose \gls{ai} models, a category that includes the \glspl{llm} on which agents are based.
 
-São classificados como de risco elevado, entre outros, os sistemas que sejam componentes de segurança de dispositivos médicos abrangidos pela legislação do anexo~I, e os sistemas usados nos domínios enumerados no anexo~III. Um agente que automatiza processos internos de documentação de \gls{id} não parece, em princípio, enquadrar-se em nenhuma destas categorias, o que deverá ser confirmado no contexto concreto da organização. Ainda assim, há obrigações transversais, como a de os prestadores e responsáveis pela implantação assegurarem um nível suficiente de literacia em \gls{ai} do seu pessoal (artigo~4.º). Além disso, os requisitos impostos aos sistemas de risco elevado constituem uma referência de boas práticas que este trabalho adota voluntariamente, em particular a manutenção de registos gerados automaticamente que permitam a rastreabilidade do funcionamento do sistema (artigo~12.º) e a conceção que permita a supervisão humana eficaz, incluindo a capacidade de compreender os resultados, de os ignorar ou reverter e de interromper o sistema (artigo~14.º). O artigo~14.º menciona explicitamente o risco de os utilizadores confiarem de forma excessiva nos resultados do sistema, isto é, o viés de automação, o que estabelece uma ligação direta entre o enquadramento regulatório e a literatura de fatores humanos discutida na Secção~\ref{sec:fundamentos_autonomia}.
+High-risk systems include, among others, systems that are safety components of medical devices covered by the legislation in Annex~I, and systems used in the areas listed in Annex~III. An agent that automates internal \gls{id} documentation processes does not, in principle, appear to fall into any of these categories, which should be confirmed in the organisation's specific context. Even so, there are cross-cutting obligations, such as the requirement for providers and deployers to ensure a sufficient level of \gls{ai} literacy among their staff (Article~4). Moreover, the requirements imposed on high-risk systems are a reference of good practice that this work adopts voluntarily, in particular keeping automatically generated logs that allow the operation of the system to be traced (Article~12) and a design that enables effective human oversight, including the ability to understand the outputs, to disregard or reverse them and to interrupt the system (Article~14). Article~14 explicitly mentions the risk of users over-relying on the system's outputs, that is, automation bias, which establishes a direct link between the regulatory framework and the human factors literature discussed in Section~\ref{sec:fundamentos_autonomia}.
 
 %----------------------------------------------------------------------------------------
-\section{Síntese}
+\section{Synthesis}
 \label{sec:fundamentos_sintese}
 %----------------------------------------------------------------------------------------
 
-Os conceitos apresentados neste capítulo formam um conjunto de capacidades e de restrições que, em conjunto, delimitam o espaço de conceção desta dissertação. Os \glspl{llm} trazem a capacidade de compreender e produzir texto em tarefas abertas, mas não conhecem a informação interna da organização, não são determinísticos e podem alucinar. O \gls{rag} responde à primeira limitação e permite atribuir as respostas a fontes; os agentes com ferramentas permitem passar da geração de texto à execução de tarefas. Essa passagem, contudo, transforma erros de texto em erros de ação e abre novas superfícies de ataque, como a injeção de instruções indireta.
+The concepts presented in this chapter form a set of capabilities and constraints that together delimit the design space of this dissertation. \glspl{llm} bring the ability to understand and produce text in open-ended tasks, but they do not know the organisation's internal information, are not deterministic and can hallucinate. \gls{rag} addresses the first limitation and makes it possible to attribute answers to sources; agents with tools make it possible to move from generating text to carrying out tasks. That move, however, turns text errors into action errors and opens new attack surfaces, such as indirect prompt injection.
 
-A literatura de fatores humanos mostra que a resposta a estes riscos não é escolher entre automação total e trabalho manual, mas graduar a autonomia por tipo de ação e em função do impacto e da reversibilidade. Mostra também que a supervisão humana só é eficaz se for bem desenhada, porque o viés de automação e a complacência podem reduzi-la a uma formalidade. A rastreabilidade torna a supervisão verificável \emph{a posteriori}, e o enquadramento regulatório europeu, embora não classifique previsivelmente esta solução como de risco elevado, aponta na mesma direção. A Tabela~\ref{tab:sintese_implicacoes} resume as implicações destes conceitos para a solução.
+The human factors literature shows that the answer to these risks is not to choose between full automation and manual work, but to grade autonomy by type of action, according to impact and reversibility. It also shows that human oversight is only effective if it is well designed, because automation bias and complacency can reduce it to a formality. Traceability makes oversight verifiable \emph{a posteriori}, and the European regulatory framework, although it is unlikely to classify this solution as high-risk, points in the same direction. Table~\ref{tab:sintese_implicacoes} summarises the implications of these concepts for the solution.
 
 \begin{table}[htbp]
   \centering
-  \caption{Implicações dos fundamentos teóricos para a conceção da solução}
+  \caption{Implications of the theoretical background for the design of the solution}
   \label{tab:sintese_implicacoes}
   \small
   \begin{tabularx}{\textwidth}{@{}p{4.2cm}X@{}}
     \toprule
-    \textbf{Conceito} & \textbf{Implicação para a solução} \\
+    \textbf{Concept} & \textbf{Implication for the solution} \\
     \midrule
-    Limitações dos \glspl{llm} (Sec.~\ref{sec:fundamentos_llm}) & Recorrer a \gls{rag} sobre os documentos internos e registar todas as gerações. \\
-    Uso de ferramentas (Sec.~\ref{sec:fundamentos_agentes}) & Usar o ambiente de execução como ponto único de controlo de todas as ações. \\
-    Fluxos \emph{vs.} agentes (Sec.~\ref{sec:fundamentos_agentes}) & Comparar experimentalmente um fluxo fixo com um agente com ferramentas e \gls{rag}. \\
-    Níveis de automação (Sec.~\ref{sec:fundamentos_autonomia}) & Classificar as ações em autónomas, com aprovação e proibidas, segundo o impacto e a reversibilidade. \\
-    Viés de automação (Sec.~\ref{sec:fundamentos_autonomia}) & Limitar os pedidos de aprovação às ações relevantes e apresentar a justificação e as fontes em cada pedido. \\
-    Alucinações (Sec.~\ref{sec:fundamentos_riscos}) & Combinar validação automática, fundamentação em fontes e revisão humana. \\
-    Injeção e agência excessiva (Sec.~\ref{sec:fundamentos_riscos}) & Aplicar o menor privilégio e excluir as ações proibidas do conjunto de ferramentas. \\
-    Rastreabilidade (Sec.~\ref{sec:fundamentos_rastreabilidade}) & Registar 100\% das ações, decisões humanas e fontes consultadas. \\
-    Avaliação (Sec.~\ref{sec:fundamentos_avaliacao}) & Medir o tempo total (incluindo a revisão), a qualidade, a taxa de deteção de erros injetados, a \gls{sus} e a utilidade percebida. \\
-    Regulação (Sec.~\ref{sec:fundamentos_regulacao}) & Minimizar os dados enviados ao modelo, usar dados anonimizados ou sintéticos e seguir os artigos~12.º e~14.º do \textit{AI Act} como boas práticas. \\
+    Limitations of \glspl{llm} (Sec.~\ref{sec:fundamentos_llm}) & Use \gls{rag} over the internal documents and log every generation. \\
+    Tool use (Sec.~\ref{sec:fundamentos_agentes}) & Use the runtime environment as the single control point for all actions. \\
+    Workflows \emph{vs.} agents (Sec.~\ref{sec:fundamentos_agentes}) & Compare a fixed workflow experimentally with an agent with tools and \gls{rag}. \\
+    Levels of automation (Sec.~\ref{sec:fundamentos_autonomia}) & Classify actions as autonomous, approval-required or prohibited, according to impact and reversibility. \\
+    Automation bias (Sec.~\ref{sec:fundamentos_autonomia}) & Limit approval requests to relevant actions and present the justification and sources in each request. \\
+    Hallucinations (Sec.~\ref{sec:fundamentos_riscos}) & Combine automatic validation, grounding in sources and human review. \\
+    Injection and excessive agency (Sec.~\ref{sec:fundamentos_riscos}) & Apply least privilege and exclude prohibited actions from the toolset. \\
+    Traceability (Sec.~\ref{sec:fundamentos_rastreabilidade}) & Log 100\% of actions, human decisions and sources consulted. \\
+    Evaluation (Sec.~\ref{sec:fundamentos_avaliacao}) & Measure total time (including review), quality, detection rate of injected errors, \gls{sus} and perceived usefulness. \\
+    Regulation (Sec.~\ref{sec:fundamentos_regulacao}) & Minimise the data sent to the model, use anonymised or synthetic data and follow Articles~12 and~14 of the AI Act as good practice. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-O capítulo seguinte analisa, através de uma revisão sistemática da literatura, como estes conceitos têm sido combinados em trabalhos recentes, e identifica as lacunas que esta dissertação procura preencher.
+The next chapter analyses, through a systematic literature review, how these concepts have been combined in recent work, and identifies the gaps this dissertation seeks to fill.

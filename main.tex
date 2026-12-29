@@ -25,7 +25,8 @@
 
 \documentclass[
 11pt,
-portuguese,
+portuguese, % segunda língua: o resumo em português (hifenização)
+english, % língua principal (tem de ser a última)
 singlespacing,
 liststotoc,
 parskip,
@@ -37,6 +38,7 @@ headsepline,
 \usepackage{tabularx}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric,decorations.pathreplacing,calc,fit}
+\usepackage{pgfgantt}
 
 \usepackage[hidelinks]{hyperref}
 
@@ -49,13 +51,13 @@ headsepline,
 %	THESIS INFORMATION
 %----------------------------------------------------------------------------------------
 
-\thesistitle{Agentes baseados em LLM com supervisão humana para automação de processos internos de I\&D em saúde digital}
+\thesistitle{LLM-based agents with human oversight for automating internal R\&D processes in digital health}
 
 \author{Luís \textsc{Santos}}
 
 \subjectarea{Software Engineering}
 
-\coverprogram{Mestrado em Engenharia de Software} % Texto no cabeçalho da capa
+\coverprogram{Master in Software Engineering} % Text in the cover header
 
 \advisor{Prof. Dra. Elsa Maria De Carvalho Ferreira \textsc{Gomes}}
 
@@ -63,7 +65,7 @@ headsepline,
 
 \coadvisor{Prof. Diogo Marcelo Esterlita \textsc{Nogueira}}
 
-\supervisor{Cláudia \textsc{Dias} e Daniel \textsc{Rodrigues}} % Company supervisors (VirtualCare). \supervisors has a bug in the cls (\def\supplural without {}), use \supervisor instead
+\supervisor{Cláudia \textsc{Dias} and Daniel \textsc{Rodrigues}} % Company supervisors (VirtualCare). \supervisors has a bug in the cls (\def\supplural without {}), use \supervisor instead
 
 %\cosupervisor{...} % Co-supervisor: not applicable
 
@@ -79,6 +81,9 @@ headsepline,
 \department{\href{https://www.dei.isep.ipp.pt}{Departamento de Engenharia Informática}}
 
 \thesisdate{Porto, \today}
+
+% Data da capa em inglês (o .cls tem os meses em português, em \cdate)
+\def\cdate{\ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi\ \number\year}
 
 \hypersetup{pdftitle=\ttitle}
 \hypersetup{pdfauthor=\authorname}

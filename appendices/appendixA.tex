@@ -1,15 +1,15 @@
 % Apêndice A
-\chapter{Material Suplementar} % TODO: título provisório
+\chapter{Supplementary Material} % TODO: título provisório
 \label{app:material_suplementar}
 
-\section{\textit{Strings} de Pesquisa da Revisão Sistemática}
+\section{Systematic Review Search Strings}
 \label{sec:app_strings}
 
-Estas são as \textit{strings} exatas usadas em cada base, iguais às do protocolo validado a 10 de dezembro de 2026 (Secção~\ref{sec:estado_arte_metodologia}). Os filtros indicados foram aplicados na interface de cada base, exceto na Web of Science, onde fazem parte da própria \textit{string}.
+These are the exact strings used in each database, identical to those in the protocol validated on 10 December 2026 (Section~\ref{sec:estado_arte_metodologia}). The filters shown were applied in each database's interface, except in Web of Science, where they are part of the string itself.
 
 \lstdefinestyle{pesquisa}{language={}, numbers=none, basicstyle=\footnotesize\ttfamily, columns=fullflexible, breaklines=true, frame=single}
 
-\begin{lstlisting}[style=pesquisa, caption={Pesquisa no IEEE Xplore (\textit{command search}, 2 dez 2026; filtros: 2022 a 2026, conferências e revistas)}, label={lst:string_ieee}]
+\begin{lstlisting}[style=pesquisa, caption={IEEE Xplore search (command search, 2 Dec 2026; filters: 2022 to 2026, conferences and journals)}, label={lst:string_ieee}]
 ("All Metadata":"large language model" OR "All Metadata":LLM OR "All Metadata":"generative AI")
 AND ("All Metadata":agent* OR "All Metadata":"tool use" OR "All Metadata":"function calling")
 AND ("All Metadata":"human-in-the-loop" OR "All Metadata":"human oversight" OR "All Metadata":autonomy
@@ -18,13 +18,13 @@ AND ("All Metadata":"process automation" OR "All Metadata":"workflow automation"
      OR "All Metadata":documentation OR "All Metadata":enterprise OR "All Metadata":"knowledge work")
 \end{lstlisting}
 
-\begin{lstlisting}[style=pesquisa, caption={Pesquisa na ACM Digital Library (\textit{advanced search}, \textit{ACM Full-Text Collection}, 2 dez 2026; filtros: 2022 a 2026, \textit{research article})}, label={lst:string_acm}]
+\begin{lstlisting}[style=pesquisa, caption={ACM Digital Library search (advanced search, ACM Full-Text Collection, 2 Dec 2026; filters: 2022 to 2026, research article)}, label={lst:string_acm}]
 Abstract:(("large language model*" OR LLM* OR "generative AI") AND (agent* OR "tool use" OR "function calling")
 AND ("human-in-the-loop" OR "human oversight" OR autonomy OR approval OR audit* OR traceab* OR accountab*)
 AND ("process automation" OR "workflow automation" OR "business process*" OR documentation OR enterprise OR "knowledge work*"))
 \end{lstlisting}
 
-\begin{lstlisting}[style=pesquisa, caption={Pesquisa na Web of Science (\textit{advanced search}, \textit{Core Collection}, 28 dez 2026)}, label={lst:string_wos}]
+\begin{lstlisting}[style=pesquisa, caption={Web of Science search (advanced search, Core Collection, 28 Dec 2026)}, label={lst:string_wos}]
 TS=( ("large language model*" OR LLM* OR "foundation model*" OR "generative AI" OR GPT*)
  AND (agent* OR agentic OR "tool use" OR "tool-augmented" OR "function calling" OR "multi-agent")
  AND ("human-in-the-loop" OR "human oversight" OR "human supervision" OR "human-AI collaboration" OR "human control"

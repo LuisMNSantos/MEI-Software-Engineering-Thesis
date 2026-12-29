@@ -1,5 +1,5 @@
 % Capítulo 1
-\chapter{Introdução}
+\chapter{Introduction}
 \label{chap:introducao}
 
 % EM ABERTO (a fechar com a VirtualCare e com os orientadores antes da versão final):
@@ -10,45 +10,45 @@
 %  5. Se há restrições aos LLM e APIs que podem ser usados (fornecedor, alojamento, custos).
 % Não escrever resultados neste capítulo: ainda não existem.
 
-Este capítulo apresenta o trabalho desenvolvido nesta dissertação. Começa por descrever o contexto em que surgiu e as razões que o motivam (Secção~\ref{sec:introducao_contexto}), formula o problema a resolver (Secção~\ref{sec:introducao_problema}) e as questões de investigação que dele decorrem (Secção~\ref{sec:introducao_questoes}). Em seguida, define os objetivos e as metas que permitem avaliar o seu cumprimento (Secção~\ref{sec:introducao_objetivos}), descreve a abordagem adotada e as contribuições esperadas (Secção~\ref{sec:introducao_abordagem}) e termina com a organização do resto do documento (Secção~\ref{sec:introducao_estrutura}).
+This chapter introduces the work carried out in this dissertation. It begins by describing the context in which it arose and the reasons behind it (Section~\ref{sec:introducao_contexto}), states the problem to be solved (Section~\ref{sec:introducao_problema}) and the research questions that follow from it (Section~\ref{sec:introducao_questoes}). It then defines the objectives and the targets used to assess whether they are met (Section~\ref{sec:introducao_objetivos}), describes the approach and the expected contributions (Section~\ref{sec:introducao_abordagem}) and ends with the organisation of the rest of the document (Section~\ref{sec:introducao_estrutura}).
 
 %----------------------------------------------------------------------------------------
-\section{Contexto e Motivação}
+\section{Context and Motivation}
 \label{sec:introducao_contexto}
 %----------------------------------------------------------------------------------------
 
-A VirtualCare é uma empresa portuguesa de saúde digital que desenvolve soluções tecnológicas para a prestação de cuidados de saúde. Tal como noutras empresas de base tecnológica, uma parte relevante da sua atividade decorre de projetos de \gls{id}, entendida aqui no sentido do Manual de Frascati: trabalho criativo e sistemático realizado com o objetivo de aumentar o conhecimento disponível e de conceber novas aplicações para esse conhecimento \parencite{oecd2015frascati}. Esta dissertação nasceu de uma proposta da própria empresa, que pretendia explorar a aplicação de \gls{ai} generativa aos seus processos internos.
+VirtualCare is a Portuguese digital health company that develops technological solutions for the delivery of healthcare. As in other technology-based companies, a relevant part of its activity takes place in \gls{id} projects, understood here in the sense of the Frascati Manual: creative and systematic work undertaken to increase the stock of knowledge and to devise new applications of available knowledge \parencite{oecd2015frascati}. This dissertation originated in a proposal from the company itself, which wanted to explore the application of generative \gls{ai} to its internal processes.
 
-Os projetos de \gls{id} geram um volume considerável de trabalho de suporte que não constitui, em si, investigação nem desenvolvimento. Na VirtualCare, a equipa realiza manualmente tarefas como a documentação de projetos, a criação e organização dos espaços de trabalho de cada projeto e a preparação de secções que se repetem de relatório para relatório. Estas tarefas partilham um conjunto de características. São recorrentes e seguem estruturas relativamente estáveis; dependem de informação que já existe, mas que está dispersa por documentos, repositórios e ferramentas diferentes; e exigem rigor, porque os seus resultados são consultados por outras pessoas e, em alguns casos, entregues a entidades externas. Por serem repetitivas, consomem tempo que a equipa poderia dedicar a trabalho de maior valor acrescentado, como a conceção técnica ou a investigação propriamente dita.
+\gls{id} projects generate a considerable amount of support work that is not, in itself, research or development. At VirtualCare, the team carries out tasks such as documenting projects, creating and organising each project's workspaces and preparing sections that recur from one report to the next by hand. These tasks share a set of characteristics. They are recurrent and follow relatively stable structures; they depend on information that already exists but is scattered across different documents, repositories and tools; and they require rigour, because their results are read by other people and, in some cases, delivered to external bodies. Because they are repetitive, they take up time that the team could devote to higher-value work, such as technical design or research itself.
 
-Os avanços recentes em \glspl{llm} vieram alterar o que é possível automatizar neste tipo de trabalho. Modelos treinados sobre grandes volumes de texto conseguem hoje resumir, reescrever, estruturar e gerar documentos a partir de instruções em linguagem natural \parencite{brown2020language,zhao2023survey}. Quando são integrados em arquiteturas de agentes, isto é, sistemas que decidem em ciclo que ação executar a seguir e que podem invocar ferramentas externas, passam também a poder consultar sistemas, criar artefactos e encadear vários passos de um processo \parencite{yao2023react,wang2024survey,xi2023rise}. A técnica de \gls{rag} permite, por sua vez, fundamentar as respostas do modelo em documentação da própria organização, em vez de depender apenas do conhecimento adquirido no treino \parencite{lewis2020retrieval}. Em conjunto, estas técnicas tornam plausível delegar num agente uma parte significativa dos processos descritos acima.
+Recent advances in \glspl{llm} have changed what can be automated in this kind of work. Models trained on large volumes of text can now summarise, rewrite, structure and generate documents from natural language instructions \parencite{brown2020language,zhao2023survey}. When they are integrated into agent architectures, that is, systems that decide in a loop which action to take next and that can call external tools, they can also query systems, create artefacts and chain several steps of a process \parencite{yao2023react,wang2024survey,xi2023rise}. \gls{rag}, in turn, grounds the model's answers in the organisation's own documentation, instead of relying only on the knowledge acquired during training \parencite{lewis2020retrieval}. Together, these techniques make it plausible to delegate a significant part of the processes described above to an agent.
 
-A evidência empírica sobre o impacto destas ferramentas no trabalho de conhecimento é promissora, mas também mostra os seus limites. Num estudo experimental com profissionais em tarefas de escrita, \textcite{noy2023experimental} observaram uma redução substancial do tempo de execução acompanhada de uma melhoria da qualidade avaliada. Num contexto empresarial real, \textcite{brynjolfsson2025generative} registaram ganhos de produtividade num serviço de apoio ao cliente, mais pronunciados nos trabalhadores menos experientes. No entanto, \textcite{dellacqua2023navigating} mostraram que estes ganhos dependem da tarefa: em tarefas fora das capacidades do modelo, os consultores que recorreram à \gls{ai} tiveram um desempenho \emph{pior} do que os que trabalharam sem ela, em parte porque aceitaram respostas incorretas sem as verificar. Estes resultados sugerem que o benefício da automação não é automático. Depende de escolher bem as tarefas a automatizar e de manter mecanismos que permitam detetar e corrigir os erros do modelo.
+The empirical evidence on the impact of these tools on knowledge work is promising, but it also shows their limits. In an experimental study with professionals performing writing tasks, \textcite{noy2023experimental} observed a substantial reduction in completion time together with an improvement in assessed quality. In a real business setting, \textcite{brynjolfsson2025generative} recorded productivity gains in a customer support service, more pronounced among less experienced workers. However, \textcite{dellacqua2023navigating} showed that these gains depend on the task: on tasks outside the model's capabilities, consultants who used \gls{ai} performed \emph{worse} than those who worked without it, partly because they accepted incorrect answers without checking them. These results suggest that the benefit of automation is not automatic. It depends on choosing the right tasks to automate and on keeping mechanisms that make it possible to detect and correct the model's errors.
 
-O setor da saúde acrescenta exigências próprias a esta discussão. Os \glspl{llm} têm sido estudados extensivamente em aplicações clínicas, com resultados notáveis mas também com alertas consistentes sobre a fiabilidade, a segurança e a responsabilização \parencite{singhal2023large,thirunavukarasu2023large}. Os processos considerados neste trabalho não envolvem decisões clínicas, mas decorrem numa organização que trata informação sensível e que está sujeita ao \gls{rgpd} \parencite{rgpd2016} e, progressivamente, ao Regulamento Europeu da Inteligência Artificial \parencite{aiact2024}. Uma solução de automação aceitável neste contexto tem de ser não só eficiente, mas também verificável, controlável e conforme.
+The health sector adds its own requirements to this discussion. \glspl{llm} have been studied extensively in clinical applications, with remarkable results but also with consistent warnings about reliability, safety and accountability \parencite{singhal2023large,thirunavukarasu2023large}. The processes considered in this work do not involve clinical decisions, but they take place in an organisation that handles sensitive information and is subject to the \gls{rgpd} \parencite{rgpd2016} and, progressively, to the European Artificial Intelligence Act \parencite{aiact2024}. An acceptable automation solution in this context must be not only efficient, but also verifiable, controllable and compliant.
 
-A VirtualCare pretende, por isso, perceber se e como agentes baseados em \glspl{llm} podem automatizar estes processos sem comprometer a qualidade do trabalho nem a confiança da equipa nos resultados. Do ponto de vista académico, o tema articula áreas centrais do mestrado em que este trabalho se insere, como a engenharia de requisitos, a arquitetura e a qualidade de software, com o interesse do autor pela aplicação de \gls{ai} à saúde. Trata-se de um problema em que as decisões de engenharia (que ações permitir ao agente, como registar o que faz, como avaliar o resultado) são tão determinantes como a escolha do modelo.
+VirtualCare therefore wants to understand whether and how agents based on \glspl{llm} can automate these processes without compromising the quality of the work or the team's trust in the results. From an academic point of view, the topic brings together core areas of the master's programme in which this work is carried out, such as requirements engineering, software architecture and software quality, with the author's interest in applying \gls{ai} to health. It is a problem in which the engineering decisions (which actions to allow the agent, how to log what it does, how to evaluate the result) are as decisive as the choice of model.
 
 %----------------------------------------------------------------------------------------
-\section{Problema}
+\section{Problem}
 \label{sec:introducao_problema}
 %----------------------------------------------------------------------------------------
 
-Num contexto de saúde digital, automatizar processos com \glspl{llm} obriga a conciliar dois objetivos que tendem a puxar em sentidos opostos. De um lado está a eficiência, que é maior quanto mais trabalho o agente fizer sem intervenção humana. Do outro estão o rigor, a rastreabilidade e a supervisão humana, que exigem que o trabalho do agente seja verificado e que cada ação possa ser explicada e atribuída. O problema que esta dissertação aborda é o de encontrar, para processos concretos, um ponto de equilíbrio entre estes objetivos que seja justificado e mensurável.
+In a digital health setting, automating processes with \glspl{llm} requires reconciling two objectives that tend to pull in opposite directions. On one side is efficiency, which grows with the amount of work the agent does without human intervention. On the other are rigour, traceability and human oversight, which require the agent's work to be checked and every action to be explainable and attributable. The problem addressed by this dissertation is to find, for concrete processes, a balance between these objectives that is justified and measurable.
 
-Este equilíbrio é difícil de alcançar porque a automação com \glspl{llm} introduz riscos que não existem, ou que têm outra forma, nos sistemas de software convencionais:
+This balance is hard to achieve because automation with \glspl{llm} introduces risks that do not exist, or take a different form, in conventional software systems:
 
 \begin{itemize}
-  \item \textbf{Alucinações.} Os \glspl{llm} podem gerar conteúdo fluente e plausível, mas factualmente incorreto ou não suportado pelas fontes disponíveis \parencite{ji2023survey,huang2025survey}. Num documento de projeto ou num relatório, uma afirmação inventada pode passar despercebida precisamente por estar bem escrita.
-  \item \textbf{Outputs incorretos ou incompletos.} Mesmo sem inventar factos, o agente pode omitir informação relevante, interpretar mal uma instrução ou aplicar uma estrutura errada. Quando os resultados são habitualmente bons, os revisores humanos tendem a confiar em excesso e a verificar menos, um fenómeno conhecido como viés de automação \parencite{parasuraman2010complacency,goddard2012automation}.
-  \item \textbf{Ações irreversíveis.} Um agente com acesso a ferramentas não se limita a produzir texto: pode criar, alterar ou apagar conteúdo em sistemas reais. Conceder-lhe mais permissões do que as necessárias, a chamada agência excessiva, é hoje reconhecido como um dos principais riscos das aplicações baseadas em \glspl{llm} \parencite{owasp2024top10}, agravado pela possibilidade de o agente ser manipulado por instruções escondidas nos documentos que processa \parencite{greshake2023not}.
-  \item \textbf{Rastreabilidade.} Para que um erro possa ser detetado, corrigido e atribuído, é necessário saber o que o agente fez, com base em que informação e com que aprovação. Sem registos completos, não há responsabilização possível \parencite{raji2020closing}.
-  \item \textbf{Proteção de dados e conformidade.} O tratamento de dados pessoais por um sistema de \gls{ai}, eventualmente através de serviços externos, tem de respeitar os princípios do \gls{rgpd}, e o Regulamento Europeu da Inteligência Artificial introduz obrigações de registo, transparência e supervisão humana \parencite{rgpd2016,aiact2024}.
+  \item \textbf{Hallucinations.} \glspl{llm} can generate fluent and plausible content that is factually incorrect or not supported by the available sources \parencite{ji2023survey,huang2025survey}. In a project document or a report, an invented claim may go unnoticed precisely because it is well written.
+  \item \textbf{Incorrect or incomplete outputs.} Even without inventing facts, the agent may omit relevant information, misinterpret an instruction or apply the wrong structure. When results are usually good, human reviewers tend to over-trust them and check less, a phenomenon known as automation bias \parencite{parasuraman2010complacency,goddard2012automation}.
+  \item \textbf{Irreversible actions.} An agent with access to tools does not just produce text: it can create, modify or delete content in real systems. Granting it more permissions than it needs, known as excessive agency, is now recognised as one of the main risks of \gls{llm}-based applications \parencite{owasp2024top10}, compounded by the possibility of the agent being manipulated through instructions hidden in the documents it processes \parencite{greshake2023not}.
+  \item \textbf{Traceability.} For an error to be detected, corrected and attributed, it is necessary to know what the agent did, based on what information and with whose approval. Without complete logs, there can be no accountability \parencite{raji2020closing}.
+  \item \textbf{Data protection and compliance.} The processing of personal data by an \gls{ai} system, possibly through external services, must comply with the principles of the \gls{rgpd}, and the European Artificial Intelligence Act introduces logging, transparency and human oversight obligations \parencite{rgpd2016,aiact2024}.
 \end{itemize}
 
-A resposta habitual a estes riscos é manter um humano no circuito de decisão. No paradigma \gls{hitl}, o sistema executa o trabalho, mas um humano valida os passos críticos antes de estes produzirem efeitos \parencite{mosqueira2023human,hleg2019ethics}. O conceito é intuitivo, mas deixa por responder a pergunta prática decisiva: \emph{quais} são os passos críticos. Exigir aprovação para todas as ações anula os ganhos de eficiência e, a prazo, transforma a aprovação num gesto automático; não exigir nenhuma deixa os riscos acima sem controlo. A literatura sobre interação humano-automação oferece modelos conceptuais sólidos para pensar este problema, desde as escalas de níveis de automação \parencite{sheridan1978human,parasuraman2000model} até aos princípios de uma \gls{ai} centrada no ser humano \parencite{shneiderman2020human}. Faltam, contudo, critérios práticos e replicáveis que permitam decidir, ação a ação, o que um agente pode fazer sozinho, o que deve fazer apenas com aprovação humana e o que nunca deve fazer. A revisão sistemática apresentada no Capítulo~\ref{chap:estado_arte} procura confirmar e delimitar esta lacuna.
+The usual response to these risks is to keep a human in the decision loop. In the \gls{hitl} paradigm, the system does the work, but a human validates the critical steps before they take effect \parencite{mosqueira2023human,hleg2019ethics}. The concept is intuitive, but it leaves the decisive practical question unanswered: \emph{which} steps are critical. Requiring approval for every action cancels the efficiency gains and, over time, turns approval into a reflex; requiring none leaves the risks above unchecked. The literature on human-automation interaction offers solid conceptual models for thinking about this problem, from scales of levels of automation \parencite{sheridan1978human,parasuraman2000model} to the principles of human-centred \gls{ai} \parencite{shneiderman2020human}. What is missing, however, are practical and replicable criteria for deciding, action by action, what an agent may do on its own, what it should do only with human approval and what it must never do. The systematic review presented in Chapter~\ref{chap:estado_arte} seeks to confirm and delimit this gap.
 
-A Figura~\ref{fig:espetro_autonomia} resume este compromisso. Num extremo está o processo manual, em que todo o trabalho é feito e verificado por pessoas; no outro, um agente totalmente autónomo, que executa todas as ações sem intervenção humana. Entre os dois existe um espetro de soluções intermédias. Mover a solução para a direita aumenta a eficiência potencial, mas reduz as oportunidades de detetar erros antes de produzirem efeitos; movê-la para a esquerda aumenta o controlo, mas devolve trabalho à equipa. O que esta dissertação procura não é um ponto fixo deste espetro, mas um critério para decidir, em cada ação, de que lado deve ficar.
+Figure~\ref{fig:espetro_autonomia} summarises this trade-off. At one end is the manual process, in which all the work is done and checked by people; at the other, a fully autonomous agent that executes every action without human intervention. Between the two lies a spectrum of intermediate solutions. Moving the solution to the right increases potential efficiency but reduces the opportunities to detect errors before they take effect; moving it to the left increases control but hands work back to the team. What this dissertation seeks is not a fixed point on this spectrum, but a criterion for deciding, for each action, which side it should fall on.
 
 \begin{figure}[htbp]
   \centering
@@ -57,116 +57,120 @@ A Figura~\ref{fig:espetro_autonomia} resume este compromisso. Num extremo está 
       etapa/.style={draw, rounded corners, align=center, minimum height=13mm, text width=29mm, font=\small},
       arr/.style={-{Stealth[length=2.5mm]}, thick}
     ]
-    \node[etapa] (man) {Processo manual\\(\textit{baseline})};
-    \node[etapa, right=of man] (fix) {Fluxo fixo\\com \textit{prompts}};
-    \node[etapa, right=of fix, fill=black!8, very thick] (sel) {Agente com\\supervisão seletiva};
-    \node[etapa, right=of sel] (aut) {Agente com\\autonomia total};
+    \node[etapa] (man) {Manual process\\(baseline)};
+    \node[etapa, right=of man] (fix) {Fixed prompt-based\\workflow};
+    \node[etapa, right=of fix, fill=black!8, very thick] (sel) {Agent with\\selective oversight};
+    \node[etapa, right=of sel] (aut) {Fully\\autonomous agent};
 
-    \draw[arr] ([yshift=5mm]man.north west) -- node[above, font=\footnotesize]{mais autonomia do agente: maior eficiência potencial} ([yshift=5mm]aut.north east);
-    \draw[decorate, decoration={brace, mirror, amplitude=2mm}] ([yshift=-2mm]fix.south west) -- node[below=3mm, font=\footnotesize]{configurações comparadas nesta dissertação} ([yshift=-2mm]aut.south east);
-    \draw[arr] ([yshift=-15mm]aut.south east) -- node[below, font=\footnotesize]{mais intervenção humana: maior controlo e verificabilidade} ([yshift=-15mm]man.south west);
+    \draw[arr] ([yshift=5mm]man.north west) -- node[above, font=\footnotesize]{more agent autonomy: greater potential efficiency} ([yshift=5mm]aut.north east);
+    \draw[decorate, decoration={brace, mirror, amplitude=2mm}] ([yshift=-2mm]fix.south west) -- node[below=3mm, font=\footnotesize]{configurations compared in this dissertation} ([yshift=-2mm]aut.south east);
+    \draw[arr] ([yshift=-15mm]aut.south east) -- node[below, font=\footnotesize]{more human intervention: greater control and verifiability} ([yshift=-15mm]man.south west);
   \end{tikzpicture}
-  \caption[Espetro entre intervenção humana e autonomia do agente]{Espetro entre intervenção humana e autonomia do agente. Os extremos favorecem um objetivo à custa do outro. A configuração destacada concentra a supervisão humana nas ações críticas, de acordo com um modelo de autonomia, e é a que esta dissertação procura conceber e validar.}
+  \caption[Spectrum between human intervention and agent autonomy]{Spectrum between human intervention and agent autonomy. The extremes favour one objective at the expense of the other. The highlighted configuration concentrates human oversight on critical actions, according to an autonomy model, and is the one this dissertation seeks to design and validate.}
   \label{fig:espetro_autonomia}
 \end{figure}
 
-A estas dificuldades junta-se uma restrição concreta do contexto. A confidencialidade dos dados da empresa pode limitar a informação que é possível usar durante o desenvolvimento e os ensaios, bem como o que é possível publicar nesta dissertação. Sempre que necessário, serão usados dados anonimizados ou sintéticos, que permitem reproduzir as características relevantes dos processos sem expor informação sensível.
+A concrete constraint of the context adds to these difficulties. The confidentiality of company data may limit the information that can be used during development and trials, as well as what can be published in this dissertation. Where necessary, anonymised or synthetic data will be used, which reproduce the relevant characteristics of the processes without exposing sensitive information.
 
 %----------------------------------------------------------------------------------------
-\section{Questões de Investigação}
+\section{Research Questions}
 \label{sec:introducao_questoes}
 %----------------------------------------------------------------------------------------
 
-O problema descrito conduz à questão de investigação principal desta dissertação:
+The problem described leads to the main research question of this dissertation:
 
 \begin{description}
-  \item[QP.] Como conceber agentes baseados em \glspl{llm} que automatizem processos internos de \gls{id} em saúde digital, mantendo supervisão humana e rastreabilidade, com ganhos mensuráveis de eficiência sem perda de qualidade nem de confiança por parte da equipa?
+  \item[RQ.] How can agents based on \glspl{llm} be designed to automate internal \gls{id} processes in digital health while keeping human oversight and traceability, achieving measurable efficiency gains without loss of quality or of the team's trust?
 \end{description}
 
-A questão principal é de natureza construtiva: a resposta toma a forma de um artefacto, composto por um modelo de autonomia e por um protótipo que o concretiza, e das orientações que dele se extraem. Para que essa resposta possa ser avaliada, é complementada por uma questão secundária, de natureza empírica:
+The main question is constructive: the answer takes the form of an artefact, made up of an autonomy model and a prototype that implements it, and of the guidelines derived from it. So that this answer can be evaluated, it is broken down into three empirical sub-questions:
 
 \begin{description}
-  \item[QS.] Qual é o impacto dessa automação na eficiência dos processos, na qualidade dos resultados e na aceitação por parte da equipa?
+  \item[SQ1 (efficiency).] To what extent does the agent reduce the total time of each process, including human review, compared with the manual process?
+  \item[SQ2 (quality).] Is the quality of the results maintained, and does oversight catch errors before they take effect?
+  \item[SQ3 (acceptance).] How does the team rate the usability and usefulness of the system?
 \end{description}
 
-A questão secundária decompõe-se em três dimensões, que correspondem aos três eixos de avaliação descritos na Secção~\ref{sec:introducao_abordagem}: a eficiência, medida pelo tempo total necessário para concluir cada processo; a qualidade, medida pela correção e completude dos resultados e pela capacidade de detetar erros; e a aceitação, medida pela usabilidade percebida e pela utilidade atribuída pela equipa. Estas questões distinguem-se das questões da revisão sistemática da literatura (Capítulo~\ref{chap:estado_arte}), que se destinam a caracterizar o conhecimento existente e não a orientar a conceção da solução.
+The three sub-questions correspond to the three evaluation axes described in Section~\ref{sec:introducao_abordagem} and to objectives O4 to O6 (Table~\ref{tab:objetivos}): efficiency, measured by the total time needed to complete each process; quality, measured by the correctness and completeness of the results and by the ability to detect errors; and acceptance, measured by perceived usability and by the usefulness attributed by the team. These questions are distinct from the questions of the systematic literature review (Chapter~\ref{chap:estado_arte}), which aim to characterise existing knowledge rather than to guide the design of the solution.
 
 %----------------------------------------------------------------------------------------
-\section{Objetivos}
+\section{Objectives}
 \label{sec:introducao_objetivos}
 %----------------------------------------------------------------------------------------
 
-O objetivo geral desta dissertação é conceber, implementar e avaliar agentes baseados em \glspl{llm} com supervisão humana para processos internos de \gls{id} da VirtualCare, e extrair desse trabalho orientações replicáveis para a integração deste tipo de agentes em fluxos de trabalho organizacionais sensíveis. Este objetivo concretiza-se nos sete objetivos específicos da Tabela~\ref{tab:objetivos}, cada um associado a um critério que permite verificar o seu cumprimento.
+The general objective of this dissertation is to design, implement and evaluate agents based on \glspl{llm} with human oversight for VirtualCare's internal \gls{id} processes, and to derive from this work replicable guidelines for integrating this type of agent into sensitive organisational workflows. This objective is broken down into the seven specific objectives of Table~\ref{tab:objetivos}, each associated with a criterion that makes it possible to verify whether it has been met.
 
 \begin{table}[htbp]
   \centering
-  \caption{Objetivos específicos e respetivos critérios de cumprimento}
+  \caption{Specific objectives and success criteria}
   \label{tab:objetivos}
   \small
   \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X c@{}}
     \toprule
-    & \textbf{Objetivo} & \textbf{Critério de cumprimento} & \textbf{Cap.} \\
+    & \textbf{Objective} & \textbf{Success criterion} & \textbf{Ch.} \\
     \midrule
-    O1 & Mapear processos de \gls{id} candidatos e selecionar os que serão automatizados & 2 a 3 processos mapeados e 2 selecionados com critérios explícitos (frequência, esforço, risco e qualidade) & \ref{chap:metodologia} \\
+    O1 & Map candidate \gls{id} processes and select those to be automated & 2 to 3 processes mapped and 2 selected using explicit criteria (frequency, effort, risk and quality) & \ref{chap:metodologia} \\
     \addlinespace
-    O2 & Definir um modelo de autonomia para cada processo selecionado & Todas as ações classificadas como autónomas, sujeitas a aprovação ou proibidas, com justificação & \ref{chap:concecao} \\
+    O2 & Define an autonomy model for each selected process & Every action classified as autonomous, requiring approval or prohibited, with a justification; agreement between independent raters $\kappa \geq 0.6$; fewer approval requests than the approve-everything policy, without letting more action errors through & \ref{chap:concecao} \\
     \addlinespace
-    O3 & Implementar um protótipo que concretize o modelo de autonomia & Nenhuma ação irreversível executada sem aprovação; 100\% das ações registadas em \textit{log} de auditoria & \ref{chap:implementacao} \\
+    O3 & Implement a prototype that realises the autonomy model & Requirements: no irreversible action executed without approval; 100\% of actions recorded in the audit log. Evaluation: at least 90\% of claims attributed to the correct source & \ref{chap:implementacao} \\
     \addlinespace
-    O4 & Melhorar a eficiência dos processos & Redução de pelo menos 30\% do tempo total (geração e revisão) face ao processo manual & \ref{chap:avaliacao} \\
+    O4 (SQ1) & Improve process efficiency & Reduction of at least 30\% in total time (generation and review) compared with the manual process & \ref{chap:avaliacao} \\
     \addlinespace
-    O5 & Manter a qualidade dos resultados & Pelo menos 85\% de correção e completude; pelo menos 80\% dos erros injetados detetados & \ref{chap:avaliacao} \\
+    O5 (SQ2) & Maintain output quality & At least 85\% correctness and completeness; at least 80\% of injected errors detected, reported with a 95\% confidence interval & \ref{chap:avaliacao} \\
     \addlinespace
-    O6 & Obter a aceitação da equipa & Pontuação \gls{sus} igual ou superior a 68; utilidade percebida igual ou superior a 4 em 5 & \ref{chap:avaliacao} \\
+    O6 (SQ3) & Achieve team acceptance & \gls{sus} score of 68 or higher; perceived usefulness of 4 out of 5 or higher & \ref{chap:avaliacao} \\
     \addlinespace
-    O7 & Sistematizar orientações replicáveis & Orientações documentadas e validadas com a empresa & \ref{chap:conclusoes} \\
+    O7 & Consolidate replicable guidelines & Guidelines documented and validated with the company & \ref{chap:conclusoes} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Os objetivos O1 a O3 dizem respeito à construção do artefacto e os objetivos O4 a O6 à sua avaliação; o objetivo O7 sintetiza o conhecimento produzido. Algumas metas merecem uma explicação adicional.
+Objectives O1 to O3 concern building the artefact and objectives O4 to O6 its evaluation; objective O7 consolidates the knowledge produced. Some targets deserve further explanation.
 
-A meta de eficiência (O4) refere-se ao \emph{tempo total} do processo, que inclui não só a geração do resultado pelo agente, mas também o tempo que a equipa gasta a rever e a corrigir esse resultado. Esta opção é deliberada: uma solução que gere documentos em segundos, mas que obrigue a uma revisão mais demorada do que a escrita manual, não representa um ganho real. Pela mesma razão, a meta de qualidade (O5) combina duas medidas. A correção e a completude avaliam os resultados produzidos face a uma grelha definida com a equipa. A taxa de deteção de erros injetados avalia a eficácia da supervisão: são introduzidos deliberadamente erros conhecidos nos resultados intermédios e mede-se a proporção que é identificada antes de produzir efeitos, pelas salvaguardas automáticas ou pelos revisores humanos. Esta segunda medida responde diretamente ao risco de viés de automação discutido na Secção~\ref{sec:introducao_problema}.
+Since the autonomy model (O2) is the central contribution, it has its own evaluation criteria. It is not enough for every action to be classified: the classification criterion must be clear enough for different people to arrive at the same class, which is measured by the agreement between independent raters, and it must concentrate oversight where it is useful, asking for fewer approvals than the approve-everything policy without letting more errors through. In the prototype (O3), the absence of irreversible actions without approval and complete logging are requirements that can be verified by construction. Traceability is also evaluated by how accurately the generated claims are attributed to the documents that support them.
 
-A aceitação (O6) é medida com dois instrumentos. O \gls{sus} é um questionário padronizado de dez itens que produz uma pontuação de usabilidade entre 0 e 100 \parencite{brooke1996sus}; o valor de 68 corresponde aproximadamente à média observada em centenas de estudos e é habitualmente usado como limiar de usabilidade aceitável \parencite{bangor2009determining,sauro2011practical}. A utilidade percebida, um dos construtos centrais do modelo de aceitação de tecnologia de \textcite{davis1989perceived}, é medida numa escala de 1 a 5. Os dois instrumentos são apresentados em pormenor no Capítulo~\ref{chap:fundamentos}.
+The efficiency target (O4) refers to the \emph{total time} of the process, which includes not only the generation of the result by the agent but also the time the team spends reviewing and correcting it. This choice is deliberate: a solution that generates documents in seconds but requires a review that takes longer than writing them by hand is not a real gain. For the same reason, the quality target (O5) combines two measures. Correctness and completeness assess the results produced against a rubric defined with the team. The detection rate of injected errors assesses the effectiveness of oversight: known errors are deliberately introduced into intermediate results, and the proportion identified before they take effect, by automatic safeguards or by human reviewers, is measured. This second measure responds directly to the risk of automation bias discussed in Section~\ref{sec:introducao_problema}.
 
-As metas quantitativas foram definidas na proposta desta dissertação com base na literatura e nas expectativas iniciais da empresa. Poderão ser ajustadas depois do levantamento dos processos, caso este revele características que as tornem desadequadas; qualquer ajuste será justificado no Capítulo~\ref{chap:metodologia}, antes do início dos ensaios.
+Acceptance (O6) is measured with two instruments. The \gls{sus} is a standardised ten-item questionnaire that produces a usability score between 0 and 100 \parencite{brooke1996sus}; a score of 68 corresponds approximately to the average observed across hundreds of studies and is commonly used as the threshold of acceptable usability \parencite{bangor2009determining,sauro2011practical}. Perceived usefulness, one of the central constructs of the technology acceptance model of \textcite{davis1989perceived}, is measured on a scale from 1 to 5. Both instruments are presented in detail in Chapter~\ref{chap:fundamentos}.
+
+The quantitative targets were set in the proposal for this dissertation, based on the literature and on the company's initial expectations. They may be adjusted after the process analysis, if it reveals characteristics that make them unsuitable; any adjustment will be justified in Chapter~\ref{chap:metodologia}, before the trials begin.
 % TODO: validar as metas de O4 a O6 com a VirtualCare e com os orientadores antes de as fixar.
 
 %----------------------------------------------------------------------------------------
-\section{Abordagem}
+\section{Approach}
 \label{sec:introducao_abordagem}
 %----------------------------------------------------------------------------------------
 
-O trabalho segue a metodologia \gls{dsr}, que enquadra a investigação como a construção e avaliação de um artefacto concebido para resolver um problema prático relevante \parencite{hevner2004design}. A escolha justifica-se pela natureza da questão principal: o que se pretende não é apenas descrever ou explicar um fenómeno, mas conceber uma solução e demonstrar, com evidência, que ela cumpre os objetivos definidos. Neste trabalho, o artefacto é composto pelo modelo de autonomia e pelo protótipo de agentes que o concretiza. O processo segue as seis atividades propostas por \textcite{peffers2007design}, cuja concretização neste trabalho se resume na Tabela~\ref{tab:dsr_atividades}.
+The work follows the \gls{dsr} methodology, which frames research as the construction and evaluation of an artefact designed to solve a relevant practical problem \parencite{hevner2004design}. The choice is justified by the nature of the main question: the aim is not only to describe or explain a phenomenon, but to design a solution and demonstrate, with evidence, that it meets the defined objectives. In this work, the artefact is made up of the autonomy model and the agent prototype that implements it. The process follows the six activities proposed by \textcite{peffers2007design}, whose application in this work is summarised in Table~\ref{tab:dsr_atividades}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Concretização das atividades da \gls{dsr} neste trabalho}
+  \caption{Application of the \gls{dsr} activities in this work}
   \label{tab:dsr_atividades}
   \small
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X c@{}}
     \toprule
-    \textbf{Atividade} & \textbf{Concretização} & \textbf{Cap.} \\
+    \textbf{Activity} & \textbf{Application} & \textbf{Ch.} \\
     \midrule
-    Identificação do problema e motivação & Contexto da VirtualCare, revisão da literatura e levantamento dos processos por entrevistas à equipa de \gls{id} & \ref{chap:introducao}, \ref{chap:estado_arte}, \ref{chap:metodologia} \\
+    Problem identification and motivation & VirtualCare context, literature review and process analysis through interviews with the \gls{id} team & \ref{chap:introducao}, \ref{chap:estado_arte}, \ref{chap:metodologia} \\
     \addlinespace
-    Definição dos objetivos da solução & Objetivos O1 a O7 e requisitos derivados do levantamento & \ref{chap:introducao}, \ref{chap:metodologia} \\
+    Definition of the objectives of a solution & Objectives O1 to O7 and requirements derived from the process analysis & \ref{chap:introducao}, \ref{chap:metodologia} \\
     \addlinespace
-    Conceção e desenvolvimento & Modelo de autonomia, arquitetura dos agentes e protótipo para os dois processos selecionados & \ref{chap:concecao}, \ref{chap:implementacao} \\
+    Design and development & Autonomy model, agent architecture and prototype for the two selected processes & \ref{chap:concecao}, \ref{chap:implementacao} \\
     \addlinespace
-    Demonstração & Utilização do protótipo pela equipa em casos reais ou representativos dos processos & \ref{chap:implementacao} \\
+    Demonstration & Use of the prototype by the team on real or representative cases of the processes & \ref{chap:implementacao} \\
     \addlinespace
-    Avaliação & Ensaios comparativos nos eixos de eficiência, qualidade e aceitação & \ref{chap:avaliacao} \\
+    Evaluation & Comparative trials on the efficiency, quality and acceptance axes & \ref{chap:avaliacao} \\
     \addlinespace
-    Comunicação & Esta dissertação e as orientações entregues à empresa & \ref{chap:conclusoes} \\
+    Communication & This dissertation and the guidelines delivered to the company & \ref{chap:conclusoes} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Em termos práticos, o trabalho desenvolve-se em quatro passos. Primeiro, é feito o levantamento dos processos candidatos através de entrevistas à equipa de \gls{id}, de modo a descrever cada processo, estimar o esforço que exige e identificar os seus riscos; daqui resulta a seleção dos dois processos a automatizar (O1). Segundo, é desenhado o modelo de autonomia de cada processo, que classifica cada ação possível do agente numa de três categorias: autónoma, sujeita a aprovação ou proibida (O2). É também desenhada a arquitetura dos agentes, incluindo as ferramentas a que têm acesso, a componente de \gls{rag} e o mecanismo de registo. Terceiro, é implementado um protótipo funcional para os dois processos (O3). Quarto, são realizados ensaios comparativos com a equipa (O4 a O6).
+In practical terms, the work unfolds in four steps. First, the candidate processes are analysed through interviews with the \gls{id} team, in order to describe each process, estimate the effort it requires and identify its risks; this leads to the selection of the two processes to automate (O1). Second, the autonomy model for each process is designed, classifying every possible agent action into one of three categories: autonomous, requiring approval or prohibited (O2). The agent architecture is also designed, including the tools the agents can access, the \gls{rag} component and the logging mechanism. Third, a working prototype is implemented for the two processes (O3). Fourth, comparative trials are carried out with the team (O4 to O6).
 
-A Figura~\ref{fig:visao_geral} apresenta a visão geral da solução que resulta destes passos. A equipa formula um pedido e o agente, apoiado na documentação da empresa através de \gls{rag}, planeia o trabalho e propõe as ações necessárias. Nenhuma ação é executada diretamente: cada uma passa primeiro pelo modelo de autonomia, que a encaminha conforme a sua classe. As ações autónomas são executadas de imediato; as ações sujeitas a aprovação aguardam a decisão de um revisor humano; as ações proibidas são bloqueadas. Todas as ações e decisões, incluindo as aprovações e as rejeições, ficam guardadas no registo de auditoria, o que permite reconstituir, a qualquer momento, o que o agente fez, com base em que informação e com a autorização de quem.
+Figure~\ref{fig:visao_geral} gives an overview of the solution that results from these steps. The team makes a request and the agent, supported by the company's documentation through \gls{rag}, plans the work and proposes the necessary actions. No action is executed directly: each one first goes through the autonomy model, which routes it according to its class. Autonomous actions are executed immediately; approval-required actions wait for a human reviewer's decision; prohibited actions are blocked. All actions and decisions, including approvals and rejections, are kept in the audit log, which makes it possible to reconstruct at any time what the agent did, based on what information and with whose authorisation.
 
 \begin{figure}[htbp]
   \centering
@@ -177,74 +181,74 @@ A Figura~\ref{fig:visao_geral} apresenta a visão geral da solução que resulta
       log/.style={-{Stealth[length=2mm]}, dashed},
       lbl/.style={font=\footnotesize}
     ]
-    \node[box] (team) at (0,0) {Equipa de \gls{id}};
-    \node[box, text width=42mm] (agent) at (5,0) {Agente \gls{llm}\\(planeia e propõe ações)};
-    \node[box] (docs) at (10,0) {Documentação\\da empresa};
-    \node[gate] (model) at (5,-2.2) {Modelo de autonomia\\(classifica cada ação proposta)};
-    \node[box] (auto) at (0,-4.4) {Ação autónoma};
-    \node[box] (appr) at (5,-4.4) {Ação sujeita\\a aprovação};
-    \node[box] (forb) at (10,-4.4) {Ação proibida};
-    \node[box] (exec) at (0,-6.6) {Execução nas\\ferramentas e sistemas};
-    \node[box] (human) at (5,-6.6) {Revisor humano\\(aprova ou rejeita)};
-    \node[box] (block) at (10,-6.6) {Bloqueada\\(nunca executada)};
-    \node[draw, rounded corners, align=center, minimum height=9mm, minimum width=130mm, font=\small] (audit) at (5,-8.6) {Registo de auditoria: todas as ações e decisões};
+    \node[box] (team) at (0,0) {\gls{id} team};
+    \node[box, text width=42mm] (agent) at (5,0) {\gls{llm} agent\\(plans and proposes actions)};
+    \node[box] (docs) at (10,0) {Company\\documentation};
+    \node[gate] (model) at (5,-2.2) {Autonomy model\\(classifies each proposed action)};
+    \node[box] (auto) at (0,-4.4) {Autonomous action};
+    \node[box] (appr) at (5,-4.4) {Approval-required\\action};
+    \node[box] (forb) at (10,-4.4) {Prohibited action};
+    \node[box] (exec) at (0,-6.6) {Execution in\\tools and systems};
+    \node[box] (human) at (5,-6.6) {Human reviewer\\(approves or rejects)};
+    \node[box] (block) at (10,-6.6) {Blocked\\(never executed)};
+    \node[draw, rounded corners, align=center, minimum height=9mm, minimum width=130mm, font=\small] (audit) at (5,-8.6) {Audit log: all actions and decisions};
 
-    \draw[arr] (team) -- node[above, lbl]{pedido} (agent);
+    \draw[arr] (team) -- node[above, lbl]{request} (agent);
     \draw[arr] (docs) -- node[above, lbl]{\gls{rag}} (agent);
-    \draw[arr] (agent) -- node[right, lbl]{ação proposta} (model);
+    \draw[arr] (agent) -- node[right, lbl]{proposed action} (model);
     \draw[arr] (model.south) ++(-1.6,0) -- (auto.north east);
     \draw[arr] (model) -- (appr);
     \draw[arr] (model.south) ++(1.6,0) -- (forb.north west);
     \draw[arr] (auto) -- (exec);
     \draw[arr] (appr) -- (human);
     \draw[arr] (forb) -- (block);
-    \draw[arr] (human) -- node[above, lbl]{aprovada} (exec);
+    \draw[arr] (human) -- node[above, lbl]{approved} (exec);
     \draw[log] (exec) -- (exec |- audit.north);
     \draw[log] (human) -- (audit);
     \draw[log] (block) -- (block |- audit.north);
   \end{tikzpicture}
-  \caption[Visão geral da solução proposta]{Visão geral da solução proposta. O agente apenas propõe ações; o modelo de autonomia decide se cada uma é executada de imediato, submetida a um revisor humano ou bloqueada. Todas as ações e decisões ficam no registo de auditoria.}
+  \caption[Overview of the proposed solution]{Overview of the proposed solution. The agent only proposes actions; the autonomy model decides whether each one is executed immediately, submitted to a human reviewer or blocked. All actions and decisions are kept in the audit log.}
   \label{fig:visao_geral}
 \end{figure}
 
-A avaliação assenta em três eixos, que respondem às três dimensões da questão secundária:
+The evaluation rests on three axes, which answer the three sub-questions:
 
 \begin{itemize}
-  \item \textbf{Eficiência:} tempo total de execução de cada processo, incluindo geração e revisão, comparado com o do processo manual.
-  \item \textbf{Qualidade:} correção e completude dos resultados, avaliadas com uma grelha definida em conjunto com a equipa, e taxa de deteção de erros injetados.
-  \item \textbf{Aceitação:} questionário \gls{sus} e inquérito sobre a utilidade percebida e a confiança nos resultados.
+  \item \textbf{Efficiency:} total execution time of each process, including generation and review, compared with that of the manual process.
+  \item \textbf{Quality:} correctness and completeness of the results, assessed with a rubric defined together with the team, and detection rate of injected errors.
+  \item \textbf{Acceptance:} \gls{sus} questionnaire and a survey on perceived usefulness and trust in the results.
 \end{itemize}
 
-Para perceber que fatores explicam os resultados, e não apenas se a solução final funciona, são comparadas pelo menos três configurações com diferentes graus de autonomia: um fluxo fixo baseado em \textit{prompts}, em que a sequência de passos é definida pelo programador e o modelo não decide que ações executar; um agente com ferramentas e \gls{rag}, que decide autonomamente a sequência de ações; e variantes intermédias com diferentes níveis de supervisão humana, obtidas aplicando o modelo de autonomia. Estas configurações correspondem a posições distintas do espetro da Figura~\ref{fig:espetro_autonomia}. O termo de comparação (\textit{baseline}) é o processo manual atualmente seguido pela equipa. Esta comparação permite separar o efeito da tecnologia (o \gls{llm} e o \gls{rag}) do efeito do grau de autonomia concedido, que é a variável central desta dissertação.
+To understand which factors explain the results, and not just whether the final solution works, at least three configurations with different degrees of autonomy are compared: a fixed prompt-based workflow, in which the sequence of steps is defined by the developer and the model does not decide which actions to take; an agent with tools and \gls{rag}, which decides the sequence of actions autonomously; and intermediate variants with different levels of human oversight, obtained by applying the autonomy model. These configurations correspond to different positions on the spectrum of Figure~\ref{fig:espetro_autonomia}. The baseline is the manual process currently followed by the team. This comparison makes it possible to separate the effect of the technology (the \gls{llm} and \gls{rag}) from the effect of the degree of autonomy granted, which is the central variable of this dissertation.
 
-O trabalho está organizado em duas fases. Na primeira, correspondente ao primeiro semestre, realizam-se a revisão do estado da arte, o levantamento dos processos e o desenho do modelo de autonomia e da arquitetura. Na segunda, correspondente ao segundo semestre, realizam-se a implementação do protótipo, os ensaios com a equipa e a conclusão da escrita da dissertação.
+The work is organised in two phases. In the first, corresponding to the first semester, the state-of-the-art review, the process analysis and the design of the autonomy model and the architecture are carried out. In the second, corresponding to the second semester, the prototype is implemented, the trials with the team take place and the writing of the dissertation is completed.
 
-Com esta abordagem, espera-se que o trabalho produza as seguintes contribuições:
+With this approach, the work is expected to produce the following contributions:
 
 \begin{enumerate}
-  \item um \textbf{modelo de autonomia} que classifica as ações de um agente em autónomas, sujeitas a aprovação ou proibidas, com critérios explícitos para essa classificação;
-  \item um \textbf{protótipo} de agentes baseados em \glspl{llm} para dois processos reais de \gls{id}, com supervisão humana nos pontos críticos e registo de auditoria completo;
-  \item \textbf{evidência empírica} sobre a eficiência e a qualidade obtidas com diferentes níveis de autonomia, num contexto organizacional real de saúde digital;
-  \item um conjunto de \textbf{orientações replicáveis} para a integração de agentes baseados em \glspl{llm} em fluxos de trabalho organizacionais sensíveis, validadas com a empresa.
+  \item an \textbf{autonomy model} that classifies an agent's actions as autonomous, requiring approval or prohibited, with explicit criteria for this classification;
+  \item a \textbf{prototype} of agents based on \glspl{llm} for two real \gls{id} processes, with human oversight at critical points and a complete audit log;
+  \item \textbf{empirical evidence} on the efficiency and quality obtained with different levels of autonomy, in a real organisational setting in digital health;
+  \item a set of \textbf{replicable guidelines} for integrating agents based on \glspl{llm} into sensitive organisational workflows, validated with the company.
 \end{enumerate}
 
 %----------------------------------------------------------------------------------------
-\section{Estrutura do Documento}
+\section{Document Structure}
 \label{sec:introducao_estrutura}
 %----------------------------------------------------------------------------------------
 
-Além desta introdução, o documento está organizado em mais sete capítulos.
+In addition to this introduction, the document is organised into seven further chapters.
 
-O Capítulo~\ref{chap:fundamentos}, \textit{Fundamentos Teóricos}, apresenta os conceitos em que o trabalho assenta: os \glspl{llm}, os agentes e o uso de ferramentas, o \gls{rag}, os modelos de autonomia e supervisão humana, os riscos associados, a rastreabilidade, as métricas de avaliação e o enquadramento regulatório europeu.
+Chapter~\ref{chap:fundamentos}, \textit{Theoretical Background}, presents the concepts on which the work is based: \glspl{llm}, agents and tool use, \gls{rag}, models of autonomy and human oversight, the associated risks, traceability, evaluation metrics and the European regulatory framework.
 
-O Capítulo~\ref{chap:estado_arte}, \textit{Estado da Arte}, descreve a revisão sistemática da literatura, conduzida segundo as diretrizes de \textcite{kitchenham2007guidelines} e reportada segundo o \gls{prisma} \parencite{page2021prisma}, e identifica as lacunas a que esta dissertação procura responder.
+Chapter~\ref{chap:estado_arte}, \textit{State of the Art}, describes the systematic literature review, conducted according to the guidelines of \textcite{kitchenham2007guidelines} and reported according to \gls{prisma} \parencite{page2021prisma}, and identifies the gaps this dissertation seeks to address.
 
-O Capítulo~\ref{chap:metodologia}, \textit{Metodologia e Análise do Problema}, detalha a aplicação da \gls{dsr}, apresenta o planeamento do projeto e as considerações éticas e profissionais, declara a utilização de conteúdo gerado por \gls{ai} e descreve o levantamento dos processos na VirtualCare, os requisitos identificados e os critérios que justificam a seleção dos dois processos a automatizar.
+Chapter~\ref{chap:metodologia}, \textit{Methodology and Problem Analysis}, details the application of \gls{dsr}, presents the project planning and the ethical and professional considerations, declares the use of \gls{ai}-generated content and describes the process analysis at VirtualCare, the requirements identified and the criteria that justify the selection of the two processes to automate.
 
-O Capítulo~\ref{chap:concecao}, \textit{Conceção da Solução}, apresenta o modelo de autonomia, a arquitetura dos agentes e os mecanismos de deteção de erros, salvaguarda e rastreabilidade.
+Chapter~\ref{chap:concecao}, \textit{Solution Design}, presents the autonomy model, the agent architecture and the mechanisms for error detection, safeguards and traceability.
 
-O Capítulo~\ref{chap:implementacao}, \textit{Implementação}, descreve o protótipo desenvolvido e a sua integração nos processos selecionados.
+Chapter~\ref{chap:implementacao}, \textit{Implementation}, describes the prototype developed and its integration into the selected processes.
 
-O Capítulo~\ref{chap:avaliacao}, \textit{Avaliação}, define o protocolo de avaliação e as métricas usadas, descreve as configurações comparadas e o \textit{baseline}, e apresenta e discute os resultados obtidos.
+Chapter~\ref{chap:avaliacao}, \textit{Evaluation}, defines the evaluation protocol and the metrics used, describes the configurations compared and the baseline, and presents and discusses the results.
 
-Por fim, o Capítulo~\ref{chap:conclusoes}, \textit{Conclusões e Trabalho Futuro}, responde às questões de investigação, sintetiza as contribuições e as orientações produzidas, discute as limitações do trabalho e aponta direções para trabalho futuro.
+Finally, Chapter~\ref{chap:conclusoes}, \textit{Conclusions and Future Work}, answers the research questions, summarises the contributions and the guidelines produced, discusses the limitations of the work and points to directions for future work.
